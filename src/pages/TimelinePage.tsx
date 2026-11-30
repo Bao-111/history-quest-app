@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Clock, Play, Sparkles } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, BookOpen, Clock, Play, Sparkles } from 'lucide-react';
 import { TIMELINE_EVENTS } from '../data/gameModesData';
 import { getImageAsset } from '../data/imageRegistry';
 import { HistoricalMedia } from '../components/HistoricalMedia';
@@ -9,8 +9,17 @@ import { openQuickAiDrawer } from '../components/QuickAiBar';
 type EraFilter = 'all' | 'ancient' | 'medieval' | 'early-modern' | 'modern';
 
 export function TimelinePage() {
+  const navigate = useNavigate();
   const [eraFilter, setEraFilter] = useState<EraFilter>('all');
   const [activeId, setActiveId] = useState<string>(TIMELINE_EVENTS[0].id);
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
 
   const seaCaveBg = getImageAsset('BG-SEA-CAVE');
 
@@ -46,6 +55,16 @@ export function TimelinePage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
+            <div className="pb-1">
+              <button
+                type="button"
+                onClick={handleBack}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171C29]/90 border border-[#C6A15B]/45 hover:border-[#C6A15B] text-xs font-semibold text-[#F0D08A] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                Quay lại
+              </button>
+            </div>
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F0D08A] text-crisp-shadow">
               DÒNG THỜI GIAN TƯƠNG TÁC · TRẦM TÍCH NHÂN LOẠI
             </p>

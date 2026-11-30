@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
-import { Clock, Compass, Loader2, Play, Search, Sparkles, Swords, Timer } from 'lucide-react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, Clock, Compass, Loader2, Play, Search, Sparkles, Swords, Timer } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { HISTORICAL_CATEGORIES } from '../data/categories';
 import { getImageAsset } from '../data/imageRegistry';
@@ -77,6 +77,7 @@ const MODES: {
 export function ArenaPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
+  const navigate = useNavigate();
   const { effectiveDifficulty, profile } = useAuth();
 
   const navState = (location.state ?? {}) as ArenaLocationState;
@@ -169,6 +170,24 @@ export function ArenaPage() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                if (activeMode) {
+                  handleExitMode();
+                } else if (window.history.length > 1) {
+                  navigate(-1);
+                } else {
+                  navigate('/');
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171C29]/90 hover:bg-[#1e2638] border border-[#806744]/55 hover:border-[#C6A15B] text-xs font-semibold text-[#F0D08A] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              {activeMode ? 'Quay lại chọn trò chơi' : 'Quay lại'}
+            </button>
+          </div>
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F0D08A] text-crisp-shadow">
             ĐẤU TRƯỜNG TRI THỨC LỊCH SỬ
           </p>
@@ -326,7 +345,16 @@ export function ArenaPage() {
                 return (
                   <article
                     key={m.id}
-                    className="group rounded-xl overflow-hidden bg-[#171C29] border border-[#806744]/40 hover:border-[#C6A15B] transition-all flex flex-col"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => handleStartMode(m.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleStartMode(m.id);
+                      }
+                    }}
+                    className="group rounded-xl overflow-hidden bg-[#171C29] border border-[#806744]/40 hover:border-[#C6A15B] hover:-translate-y-0.5 hover:shadow-xl transition-all flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B]"
                   >
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0e1522]">
                       {asset.url && (
@@ -349,14 +377,19 @@ export function ArenaPage() {
 
                     <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                       <div>
-                        <h2 className="font-museum text-xl font-bold text-[#FFFFFF]">{m.title}</h2>
+                        <h2 className="font-museum text-xl font-bold text-[#FFFFFF] group-hover:text-[#F0D08A] transition-colors">
+                          {m.title}
+                        </h2>
                         <p className="text-sm text-[#F4F0E7]/85 mt-2 leading-relaxed">{m.rules}</p>
                       </div>
 
                       <button
                         type="button"
-                        onClick={() => handleStartMode(m.id)}
-                        className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm transition-colors cursor-pointer"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleStartMode(m.id);
+                        }}
+                        className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#C6A15B] group-hover:bg-[#d9b872] text-[#101827] font-bold text-sm transition-colors cursor-pointer"
                       >
                         <Play className="w-4 h-4" />
                         Bắt đầu {m.title}

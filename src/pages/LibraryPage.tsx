@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -29,8 +29,17 @@ import { requestLessonToolkit, type LessonToolkitAction } from '../services/aiSe
 import type { ConcreteDifficulty, HistoricalLesson } from '../types/history';
 
 export function LibraryPage() {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { profile, completeLesson, saveStudyNote } = useAuth();
+
+  const handleBackPage = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
 
   const activeCategory = searchParams.get('category') || 'all';
   const activeLessonId = searchParams.get('lesson') || '';
@@ -535,6 +544,16 @@ export function LibraryPage() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-5">
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={handleBackPage}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171C29]/90 border border-[#C6A15B]/45 hover:border-[#C6A15B] text-xs font-semibold text-[#F0D08A] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Quay lại
+            </button>
+          </div>
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F0D08A] text-crisp-shadow">
             THƯ VIỆN TƯ LIỆU &amp; HÌNH ẢNH LỊCH SỬ
           </p>
@@ -643,7 +662,16 @@ export function LibraryPage() {
               return (
                 <article
                   key={lesson.id}
-                  className="group rounded-xl overflow-hidden bg-[#171C29] border border-[#806744]/35 hover:border-[#C6A15B]/75 transition-all flex flex-col"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleOpenLesson(lesson.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleOpenLesson(lesson.id);
+                    }
+                  }}
+                  className="group cursor-pointer rounded-xl overflow-hidden bg-[#171C29] border border-[#806744]/35 hover:border-[#C6A15B]/75 hover:-translate-y-0.5 transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-[#C6A15B]"
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0e1522]">
                     {asset.kind === 'interactive_map' ? (
@@ -697,7 +725,10 @@ export function LibraryPage() {
                       </span>
                       <button
                         type="button"
-                        onClick={() => handleOpenLesson(lesson.id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleOpenLesson(lesson.id);
+                        }}
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] text-xs font-bold cursor-pointer"
                       >
                         <BookOpen className="w-3.5 h-3.5" />

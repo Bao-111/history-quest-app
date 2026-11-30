@@ -87,7 +87,7 @@ export const HISTORICAL_CATEGORIES: HistoricalCategory[] = [
     region: 'Châu Âu & Đại Tây Dương',
     centuryTag: 'TK XIV – XVIII',
     civilization: 'Châu Âu Phục Hưng & Cận đại',
-    coverImageId: 'MAP-EU-DISCOVERY',
+    coverImageId: 'PLATE-EU-FLORENCE',
     backdropImageId: 'BG-SEA-WAVE',
     shortDescription:
       'Theo dấu những chuyến hải trình vượt đại dương, sự phục sinh nghệ thuật – khoa học ở Florence và chuyển dịch quyền lực toàn cầu.',
@@ -100,7 +100,7 @@ export const HISTORICAL_CATEGORIES: HistoricalCategory[] = [
     region: 'Toàn cầu',
     centuryTag: 'TK XVII – XX',
     civilization: 'Thời đại Cách mạng',
-    coverImageId: 'PLATE-INV-ARCHIVE',
+    coverImageId: 'PLATE-REV-STEAM',
     backdropImageId: 'BG-DAWN-SKY',
     shortDescription:
       'Phân tích nguyên nhân sâu xa của Cách mạng Công nghiệp, Cách mạng Pháp 1789 và phong trào giải phóng dân tộc thế kỷ XX.',

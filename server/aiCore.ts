@@ -37,35 +37,72 @@ export interface GenerateQuizBody {
 
 const VALID_PLATE_AND_MAP_IDS = [
   'PLATE-VN-DONGSON',
+  'PLATE-VN-BACHDANG',
   'BG-VN-DBP',
   'MAP-VN-DBP',
   'PLATE-EG-GIZA',
   'MAP-EG-NILE',
   'PLATE-GR-PARTHENON',
+  'PLATE-GR-AGORA',
   'PLATE-RM-COLOSSEUM',
+  'PLATE-RM-AQUEDUCT',
   'MAP-RM-MEDITERRANEAN',
   'BG-CHINA-SIEGE',
   'MAP-CN-SILKROAD',
   'PLATE-JP-CASTLE',
   'PLATE-INV-ARCHIVE',
+  'PLATE-EU-FLORENCE',
+  'PLATE-EU-CARAVEL',
+  'PLATE-REV-STEAM',
   'MAP-EU-DISCOVERY',
   'BG-ANCIENT-CHARIOT',
   'BG-INK-CAVALRY',
 ] as const;
 
+// Non-map plates & artwork prioritized for visual variety before maps
+const PREFERRED_VISUAL_IDS = [
+  'PLATE-VN-DONGSON',
+  'PLATE-VN-BACHDANG',
+  'BG-VN-DBP',
+  'PLATE-EG-GIZA',
+  'PLATE-GR-PARTHENON',
+  'PLATE-GR-AGORA',
+  'PLATE-RM-COLOSSEUM',
+  'PLATE-RM-AQUEDUCT',
+  'BG-CHINA-SIEGE',
+  'PLATE-JP-CASTLE',
+  'PLATE-INV-ARCHIVE',
+  'PLATE-EU-FLORENCE',
+  'PLATE-EU-CARAVEL',
+  'PLATE-REV-STEAM',
+  'BG-ANCIENT-CHARIOT',
+  'BG-INK-CAVALRY',
+  'MAP-VN-DBP',
+  'MAP-EG-NILE',
+  'MAP-RM-MEDITERRANEAN',
+  'MAP-CN-SILKROAD',
+  'MAP-EU-DISCOVERY',
+] as const;
+
 const IMAGE_TO_BACKDROP: Record<string, string> = {
   'PLATE-VN-DONGSON': 'BG-DAWN-SKY',
+  'PLATE-VN-BACHDANG': 'BG-SEA-WAVE',
   'BG-VN-DBP': 'BG-VN-DBP',
   'MAP-VN-DBP': 'BG-VN-DBP',
   'PLATE-EG-GIZA': 'BG-DAWN-SKY',
   'MAP-EG-NILE': 'BG-DAWN-SKY',
   'PLATE-GR-PARTHENON': 'BG-ANCIENT-CHARIOT',
+  'PLATE-GR-AGORA': 'BG-SEA-WAVE',
   'PLATE-RM-COLOSSEUM': 'BG-ANCIENT-CHARIOT',
+  'PLATE-RM-AQUEDUCT': 'BG-DAWN-SKY',
   'MAP-RM-MEDITERRANEAN': 'BG-SEA-WAVE',
   'BG-CHINA-SIEGE': 'BG-CHINA-SIEGE',
   'MAP-CN-SILKROAD': 'BG-CHINA-SIEGE',
   'PLATE-JP-CASTLE': 'BG-INK-CAVALRY',
   'PLATE-INV-ARCHIVE': 'BG-SEA-WAVE',
+  'PLATE-EU-FLORENCE': 'BG-DAWN-SKY',
+  'PLATE-EU-CARAVEL': 'BG-SEA-WAVE',
+  'PLATE-REV-STEAM': 'BG-DAWN-SKY',
   'MAP-EU-DISCOVERY': 'BG-SEA-WAVE',
   'BG-ANCIENT-CHARIOT': 'BG-ANCIENT-CHARIOT',
   'BG-INK-CAVALRY': 'BG-INK-CAVALRY',
@@ -363,8 +400,12 @@ export async function handleGenerateQuiz(rawBody: unknown): Promise<AiHandlerRes
       [
         `Hãy biên soạn đúng 4 câu hỏi trắc nghiệm lịch sử chất lượng cao bằng tiếng Việt về chủ đề: "${topic}".`,
         `Mức độ: ${diffLabel}.`,
-        `Với mỗi câu hỏi, chọn 1 imageId phù hợp nhất trong danh sách cố định sau: ${VALID_PLATE_AND_MAP_IDS.join(', ')}.`,
-        'Ghi rõ nguồn tham khảo uy tín (ví dụ: Đại Việt Sử Ký Toàn Thư, UNESCO, Bảo tàng Lịch sử Quốc gia, Sử ký Tư Mã Thiên, Encyclopaedia Britannica...).',
+        'QUY TẮC BẮT BUỘC:',
+        '1) 4 câu hỏi phải hoàn toàn KHÁC NHAU về khía cạnh hỏi (câu 1: bối cảnh/nguyên nhân; câu 2: quyết định/bước ngoặt chiến lược; câu 3: đặc trưng văn hóa/kỹ thuật/địa lý; câu 4: hệ quả/ý nghĩa lịch sử). Không hỏi trùng ý.',
+        '2) Câu hỏi (question) và tiêu đề sự kiện (eventTitle) TUYỆT ĐỐI KHÔNG chứa từ khóa đáp án đúng hoặc lặp lại nội dung của options[correctIndex] — người chơi không thể đoán đáp án bằng cách dò chữ trong câu hỏi hay tiêu đề.',
+        '3) 4 phương án trả lời (options) phải khác biệt rõ ràng, không trùng lặp nhau và không trùng văn phong câu hỏi.',
+        `4) Chọn 4 imageId HOÀN TOÀN KHÁC NHAU (tuyệt đối không lặp lại cùng 1 imageId trong 4 câu) từ danh sách: ${VALID_PLATE_AND_MAP_IDS.join(', ')}. Ưu tiên đa dạng tranh/hiện vật/công trình (PLATE-*, BG-*) hơn bản đồ (MAP-*).`,
+        '5) Ghi rõ nguồn tham khảo uy tín (ví dụ: Đại Việt Sử Ký Toàn Thư, UNESCO, Bảo tàng Lịch sử Quốc gia, Sử ký Tư Mã Thiên, Encyclopaedia Britannica...).',
       ].join('\n'),
       {
         responseMimeType: 'application/json',
@@ -446,17 +487,36 @@ export async function handleGenerateQuiz(rawBody: unknown): Promise<AiHandlerRes
     };
 
     const validIdSet = new Set<string>(VALID_PLATE_AND_MAP_IDS);
+    const usedImageIds = new Set<string>();
+    const seenQuestions = new Set<string>();
+
     const questions = (parsed.questions ?? [])
+      .filter((q) => {
+        if (!q.question || !Array.isArray(q.options) || q.options.length < 4) return false;
+        const normQ = q.question.trim().toLowerCase();
+        if (seenQuestions.has(normQ)) return false;
+        seenQuestions.add(normQ);
+        return true;
+      })
       .slice(0, 4)
-      .filter((q) => q.question && Array.isArray(q.options) && q.options.length >= 4)
       .map((q, idx) => {
-        const opts = q.options!.slice(0, 4) as [string, string, string, string];
+        const opts = q.options!.slice(0, 4).map((o) => String(o).trim()) as [string, string, string, string];
         const safeIndex =
           typeof q.correctIndex === 'number' && q.correctIndex >= 0 && q.correctIndex <= 3
             ? q.correctIndex
             : 0;
-        const safeImageId =
-          q.imageId && validIdSet.has(q.imageId) ? q.imageId : 'PLATE-INV-ARCHIVE';
+
+        let safeImageId =
+          q.imageId && validIdSet.has(q.imageId) && !usedImageIds.has(q.imageId)
+            ? q.imageId
+            : '';
+        if (!safeImageId) {
+          safeImageId =
+            PREFERRED_VISUAL_IDS.find((candidate) => !usedImageIds.has(candidate)) ||
+            VALID_PLATE_AND_MAP_IDS[idx % VALID_PLATE_AND_MAP_IDS.length];
+        }
+        usedImageIds.add(safeImageId);
+
         const safeBackdropId = IMAGE_TO_BACKDROP[safeImageId] || 'BG-DAWN-SKY';
 
         return {

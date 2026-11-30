@@ -27,8 +27,8 @@ export const HISTORICAL_LESSONS: HistoricalLesson[] = [
       },
       {
         heading: '02. Di sản nối dài đến tinh thần độc lập tự chủ',
-        body: 'Từ nền tảng cộng đồng nông nghiệp – trị thủy Đông Sơn, ý thức cố kết dân tộc Việt Nam được tôi luyện suốt hơn hai thiên niên kỷ, tạo nên sức mạnh bền bỉ trong các cuộc kháng chiến bảo vệ độc lập từ Bạch Đằng thế kỷ X–XIII đến Điện Biên Phủ năm 1954.',
-        imageId: 'BG-VN-DBP',
+        body: 'Từ nền tảng cộng đồng nông nghiệp – trị thủy Đông Sơn, ý thức cố kết dân tộc Việt Nam được tôi luyện suốt hơn hai thiên niên kỷ, tạo nên sức mạnh bền bỉ trong các cuộc kháng chiến bảo vệ độc lập từ chiến thắng Bạch Đằng thế kỷ X–XIII đến Điện Biên Phủ năm 1954.',
+        imageId: 'PLATE-VN-BACHDANG',
         keyTakeaway:
           'Bản sắc văn hóa Đông Sơn là sợi dây lịch sử xuyên suốt giải thích vì sao dân tộc Việt Nam không bị đồng hóa sau hơn 1.000 năm Bắc thuộc.',
       },
@@ -183,8 +183,8 @@ export const HISTORICAL_LESSONS: HistoricalLesson[] = [
       },
       {
         heading: '02. Dân chủ trực tiếp và giới hạn lịch sử',
-        body: 'Tại Đại hội Công dân (Ecclesia), mọi công dân nam trưởng thành của Athens có quyền trực tiếp thảo luận, bỏ phiếu ban hành luật và quyết định chiến tranh hay hòa bình. Tuy nhiên, cần nhìn nhận khách quan: phụ nữ, ngoại kiều (Metics) và lực lượng đông đảo nô lệ không được hưởng quyền công dân.',
-        imageId: 'MAP-RM-MEDITERRANEAN',
+        body: 'Tại Đại hội Công dân (Ecclesia) và quảng trường Agora, mọi công dân nam trưởng thành của Athens có quyền trực tiếp thảo luận, bỏ phiếu ban hành luật và quyết định chiến tranh hay hòa bình. Tuy nhiên, cần nhìn nhận khách quan: phụ nữ, ngoại kiều (Metics) và lực lượng đông đảo nô lệ không được hưởng quyền công dân.',
+        imageId: 'PLATE-GR-AGORA',
         keyTakeaway:
           'Dân chủ Athens đặt nền móng khái niệm "chủ quyền thuộc về công dân", đồng thời phản ánh rõ ranh giới giai cấp của xã hội chiếm hữu nô lệ cổ đại.',
       },
@@ -237,6 +237,13 @@ export const HISTORICAL_LESSONS: HistoricalLesson[] = [
         imageId: 'MAP-RM-MEDITERRANEAN',
         keyTakeaway:
           'Câu nói "Mọi con đường đều dẫn tới thành Rome" bắt nguồn từ mạng lưới đường quân sự – thương mại chuẩn hóa của La Mã.',
+      },
+      {
+        heading: '03. Cầu dẫn nước Aqueduct — Mạch sống đô thị La Mã',
+        body: 'Để nuôi sống thủ đô hơn 1 triệu dân mà không cần máy bơm điện, các kỹ sư La Mã đã xây dựng hàng trăm kilômét cầu dẫn nước bằng đá theo độ dốc trọng lực chính xác tuyệt đối, cấp nước sạch cho đài phun, nhà tắm công cộng và hệ thống thoát nước đô thị.',
+        imageId: 'PLATE-RM-AQUEDUCT',
+        keyTakeaway:
+          'Hạ tầng nước sạch và đường giao thông là nền tảng vật chất giúp các đô thị La Mã phồn thịnh suốt nhiều thế kỷ.',
       },
     ],
     keyFigures: [
@@ -385,8 +392,8 @@ export const HISTORICAL_LESSONS: HistoricalLesson[] = [
       },
       {
         heading: '02. Kỷ nguyên Phát kiến Địa lý (1488 – 1522)',
-        body: 'Từ Bồ Đào Nha và Tây Ban Nha, Vasco da Gama vòng qua mũi Hảo Vọng tới Ấn Độ (1498), Christopher Columbus đặt chân tới châu Mỹ (1492) và đoàn thám hiểm Ferdinand Magellan – Juan Sebastián Elcano hoàn thành chuyến đi vòng quanh Trái Đất đầu tiên (1519–1522), chứng minh thực nghiệm Trái Đất hình cầu.',
-        imageId: 'MAP-EU-DISCOVERY',
+        body: 'Từ Bồ Đào Nha và Tây Ban Nha, các đội thuyền Caravel kết hợp buồm vuông và buồm tam giác đã đưa Vasco da Gama vòng qua mũi Hảo Vọng tới Ấn Độ (1498), Christopher Columbus tới châu Mỹ (1492) và đoàn thám hiểm Magellan – Elcano đi vòng quanh Trái Đất đầu tiên (1519–1522).',
+        imageId: 'PLATE-EU-CARAVEL',
         keyTakeaway:
           'Phát kiến Địa lý mở ra thương mại toàn cầu và trao đổi cây trồng (Trao đổi Columbus), nhưng đồng thời cũng khởi đầu thời kỳ thực dân hóa đầy biến động đối với các cư dân bản địa.',
       },
@@ -471,7 +478,7 @@ export const HISTORICAL_LESSONS: HistoricalLesson[] = [
     century: 'Thế kỷ XVIII – XIX',
     difficulty: 'medium',
     estimatedMinutes: 6,
-    heroImageId: 'PLATE-INV-ARCHIVE',
+    heroImageId: 'PLATE-REV-STEAM',
     backdropImageId: 'BG-DAWN-SKY',
     introduction:
       'Bắt đầu từ nước Anh vào nửa sau thế kỷ XVIII, Cách mạng Công nghiệp lần thứ nhất đã chuyển nền sản xuất thủ công sang cơ khí hóa chạy bằng động cơ hơi nước, thay đổi tận gốc đời sống nhân loại.',
@@ -486,9 +493,9 @@ export const HISTORICAL_LESSONS: HistoricalLesson[] = [
           'Cải tiến bình ngưng của James Watt giảm tới 75% lượng than tiêu thụ so với máy Newcomen cũ, biến năng lượng nhiệt thành động lực công nghiệp đại trà.',
       },
       {
-        heading: '02. Hai mặt của tăng trưởng và cải cách xã hội',
-        body: 'Năng suất lao động tăng vọt và đô thị hóa bùng nổ, nhưng những thập kỷ đầu cũng kéo theo điều kiện làm việc khắc nghiệt, lao động trẻ em và ô nhiễm đô thị. Chính thực tế này đã thúc đẩy các đạo luật bảo vệ lao động, phổ cập giáo dục và phong trào công đoàn hiện đại.',
-        imageId: 'MAP-EU-DISCOVERY',
+        heading: '02. Đô thị công xưởng, đường sắt và cải cách xã hội',
+        body: 'Năng suất lao động tăng vọt và đô thị hóa bùng nổ quanh các tuyến đường sắt và nhà máy hơi nước, nhưng những thập kỷ đầu cũng kéo theo điều kiện làm việc khắc nghiệt, lao động trẻ em và ô nhiễm đô thị. Chính thực tế này đã thúc đẩy các đạo luật bảo vệ lao động, phổ cập giáo dục và phong trào công đoàn hiện đại.',
+        imageId: 'PLATE-REV-STEAM',
         keyTakeaway:
           'Mọi cuộc cách mạng công nghệ vĩ đại đều đòi hỏi thể chế xã hội và giáo dục đổi mới song hành để đảm bảo tiến bộ nhân văn.',
       },
@@ -571,7 +578,7 @@ export const HISTORICAL_LESSONS: HistoricalLesson[] = [
     century: 'TK XIV – XVI',
     difficulty: 'easy',
     estimatedMinutes: 6,
-    heroImageId: 'MAP-EU-DISCOVERY',
+    heroImageId: 'PLATE-EU-FLORENCE',
     backdropImageId: 'BG-SEA-WAVE',
     introduction:
       'Khởi phát từ các thành bang thương mại giàu có ở miền Bắc nước Ý như Florence và Venice, phong trào Phục Hưng (Renaissance) đã khôi phục tinh thần duy lý Hy Lạp – La Mã và đặt con người vào trung tâm của nghệ thuật, khoa học.',
@@ -581,7 +588,7 @@ export const HISTORICAL_LESSONS: HistoricalLesson[] = [
       {
         heading: '01. Chủ nghĩa Nhân văn và tinh thần "Con người toàn năng"',
         body: 'Khác với quan niệm khép kín trước đó, Chủ nghĩa Nhân văn Phục Hưng đề cao giá trị, trí tuệ và khả năng sáng tạo của con người. Leonardo da Vinci là biểu tượng tiêu biểu nhất: vừa là danh họa vẽ Mona Lisa, vừa nghiên cứu giải phẫu học, thủy lực và phác thảo máy bay, bánh răng cơ khí.',
-        imageId: 'PLATE-INV-ARCHIVE',
+        imageId: 'PLATE-EU-FLORENCE',
         keyTakeaway:
           'Sự kết hợp giữa quan sát thực nghiệm và nghệ thuật tạo nên cuộc cách mạng phương pháp luận khoa học hiện đại.',
       },

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { CheckCircle2, Compass, Lightbulb, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Compass, Lightbulb, RotateCcw, Trophy, XCircle } from 'lucide-react';
 import { ARTIFACT_CASES } from '../../data/gameModesData';
 import { getImageAsset } from '../../data/imageRegistry';
 import { HistoricalMedia } from '../../components/HistoricalMedia';
@@ -76,6 +76,20 @@ export function ArtifactMysteryGame({ difficulty, onExit }: ArtifactMysteryGameP
     setShowCuratorHint(false);
   };
 
+  const handleReplay = () => {
+    setCaseIdx(0);
+    setOriginChoice(null);
+    setEraChoice(null);
+    setPurposeChoice(null);
+    setSubmitted(false);
+    setShowCuratorHint(false);
+    setLifelinesUsed(0);
+    setTotalScore(0);
+    setTotalCorrectFields(0);
+    setFinished(false);
+    startedAtRef.current = Date.now();
+  };
+
   if (finished) {
     return (
       <div className="rounded-2xl border border-[#C6A15B]/50 bg-[#171C29] p-6 sm:p-8 text-center space-y-5">
@@ -89,14 +103,24 @@ export function ArtifactMysteryGame({ difficulty, onExit }: ArtifactMysteryGameP
         <p className="text-sm text-[#F4F0E7]/80">
           Hồ sơ giám định và huy hiệu Giám tuyển Cổ vật đã được cập nhật vào tài khoản của bạn.
         </p>
-        <button
-          type="button"
-          onClick={onExit}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer"
-        >
-          <RotateCcw className="w-4 h-4" />
-          Quay về Đấu trường
-        </button>
+        <div className="flex flex-wrap justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onClick={handleReplay}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#101827] hover:bg-[#1e2638] text-[#F0D08A] border border-[#C6A15B]/55 font-bold text-sm cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            Chơi lại
+          </button>
+          <button
+            type="button"
+            onClick={onExit}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Quay lại chọn trò chơi
+          </button>
+        </div>
       </div>
     );
   }
@@ -145,9 +169,10 @@ export function ArtifactMysteryGame({ difficulty, onExit }: ArtifactMysteryGameP
             <button
               type="button"
               onClick={onExit}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#F4F0E7]/85 bg-[#171C29] border border-[#806744]/40 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#F0D08A] hover:text-[#FFFFFF] bg-[#171C29] border border-[#806744]/50 hover:border-[#C6A15B] cursor-pointer"
             >
-              Thoát
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Quay lại
             </button>
           </div>
         </div>

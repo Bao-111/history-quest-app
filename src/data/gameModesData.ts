@@ -128,8 +128,21 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     categoryId: 'figures',
     summary: 'Hưng Đạo Đại Vương Trần Quốc Tuấn nhử đoàn chiến thuyền Ô Mã Nhi vào bãi cọc ngầm đúng lúc nước triều rút.',
     significance: 'Kết thúc hoàn toàn ba cuộc xâm lược của đế chế Nguyên – Mông, khẳng định hào khí Đông A.',
-    imageId: 'BG-INK-CAVALRY',
+    imageId: 'PLATE-VN-BACHDANG',
     source: 'Đại Việt Sử ký Toàn thư',
+  },
+  {
+    id: 'tl-florence',
+    title: 'Phong trào Phục Hưng bùng nổ tại Florence (Ý)',
+    year: 1436,
+    yearDisplay: '1436 · TK XV',
+    era: 'Thời Phục Hưng',
+    region: 'Florence · Ý',
+    categoryId: 'europe',
+    summary: 'Kiến trúc sư Brunelleschi hoàn tất mái vòm nhà thờ Florence; chủ nghĩa Nhân văn tôn vinh tri thức, hội họa và khoa học thực nghiệm.',
+    significance: 'Đặt nền móng cho sự tái sinh nghệ thuật, giải phẫu học và tư duy khoa học hiện đại.',
+    imageId: 'PLATE-EU-FLORENCE',
+    source: 'UNESCO World Heritage Centre — Florence',
   },
   {
     id: 'tl-gutenberg',
@@ -152,9 +165,9 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     era: 'Kỷ nguyên Phát kiến Địa lý',
     region: 'Toàn cầu · Đại dương',
     categoryId: 'europe',
-    summary: 'Tàu Victoria trở về Tây Ban Nha sau hành trình vượt Đại Tây Dương, Thái Bình Dương và Ấn Độ Dương.',
-    significance: 'Chứng minh thực nghiệm Trái Đất hình cầu và liên thông các đại dương.',
-    imageId: 'MAP-EU-DISCOVERY',
+    summary: 'Các con tàu Caravel và Nao vượt Đại Tây Dương, Thái Bình Dương và Ấn Độ Dương, hoàn tất hành trình liên thông các đại dương.',
+    significance: 'Chứng minh thực nghiệm Trái Đất hình cầu và khởi đầu kết nối hàng hải toàn cầu.',
+    imageId: 'PLATE-EU-CARAVEL',
     source: 'British Library Cartography',
   },
   {
@@ -169,6 +182,19 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     significance: 'Tạo nền tảng xã hội kỷ luật giúp Nhật Bản bứt phá mạnh mẽ vào thời Minh Trị (1868).',
     imageId: 'PLATE-JP-CASTLE',
     source: 'Andrew Gordon, "A Modern History of Japan"',
+  },
+  {
+    id: 'tl-industrial',
+    title: 'Cách mạng Công nghiệp & Kỷ nguyên Đường sắt Hơi nước tại Anh',
+    year: 1825,
+    yearDisplay: '1769 – 1825',
+    era: 'Cách mạng Công nghiệp',
+    region: 'Anh · Châu Âu',
+    categoryId: 'revolutions',
+    summary: 'Từ động cơ hơi nước James Watt (1769) đến tuyến đường sắt công cộng đầu tiên (1825), cơ khí hóa toàn bộ sản xuất và giao thông.',
+    significance: 'Chuyển đổi căn bản nền kinh tế nông nghiệp thủ công sang công nghiệp hiện đại.',
+    imageId: 'PLATE-REV-STEAM',
+    source: 'National Railway Museum UK',
   },
   {
     id: 'tl-dienbienphu',
@@ -340,6 +366,84 @@ export const DETECTIVE_CASES: DetectiveCase[] = [
       sources: ['Tư Mã Thiên, "Sử ký — Đại Uyển liệt truyện"'],
       followUpSuggestions: [
         'Giống "Hãn huyết bảo mã" (ngựa mồ hôi máu) mà Trương Khiên báo cáo về triều đình nhà Hán thực chất là gì?',
+      ],
+    },
+  },
+  {
+    id: 'det-davinci',
+    categoryId: 'europe',
+    difficulty: 'medium',
+    codename: 'Hồ sơ #05 — Bộ óc toàn năng bên mái vòm Florence',
+    imageId: 'PLATE-EU-FLORENCE',
+    backdropImageId: 'BG-DAWN-SKY',
+    clues: [
+      'Manh mối 1 (Phương pháp): Ông viết hàng nghìn trang ghi chép bằng chữ viết ngược (nhìn qua gương) về giải phẫu cơ thể người, dòng chảy nước và quang học.',
+      'Manh mối 2 (Kỹ thuật): Ngoài hội họa, ông phác thảo bánh răng cơ khí, thiết bị bay lượn, cầu xoay dã chiến và xe bọc thép từ thế kỷ XV – XVI.',
+      'Manh mối 3 (Kiệt tác): Bức chân dung người phụ nữ với nụ cười bí ẩn bằng kỹ thuật sfumato của ông hiện là báu vật nổi tiếng nhất tại Bảo tàng Louvre.',
+    ],
+    question: 'Danh nhân thời Phục Hưng nào đang được nhắc tới trong hồ sơ?',
+    options: [
+      'Leonardo da Vinci',
+      'Johannes Gutenberg',
+      'Galileo Galilei',
+      'Christopher Columbus',
+    ],
+    correctIndex: 0,
+    solutionTitle: 'Leonardo da Vinci (1452 – 1519)',
+    deepDive: {
+      whyCorrect:
+        'Các sổ tay giải phẫu viết ngược, bản vẽ cơ khí tiên phong và bức Mona Lisa (kỹ thuật chuyển sắc sfumato) là dấu ấn không thể nhầm lẫn của Leonardo da Vinci.',
+      wrongOptionsContrast:
+        'Gutenberg là thợ kim hoàn Đức chế tạo máy in; Galileo là nhà thiên văn vật lý thế kỷ XVI–XVII; Columbus là nhà hàng hải.',
+      causalChain: {
+        cause: 'Môi trường xưởng nghề nghệ thuật – kỹ thuật cởi mở của Florence thời Phục Hưng.',
+        decisionOrTurningPoint:
+          'Leonardo kết hợp quan sát tự nhiên trực tiếp với toán học phối cảnh và giải phẫu học thực nghiệm.',
+        longTermImpact:
+          'Trở thành biểu tượng bất tử của "Con người toàn năng" (Homo Universalis) và tư duy liên ngành.',
+      },
+      sources: ['Walter Isaacson, "Leonardo da Vinci", Simon & Schuster (2017)'],
+      followUpSuggestions: [
+        'Kỹ thuật vẽ khói mờ Sfumato trong bức Mona Lisa tạo cảm giác nụ cười thay đổi bằng cách nào?',
+      ],
+    },
+  },
+  {
+    id: 'det-watt-rail',
+    categoryId: 'revolutions',
+    difficulty: 'medium',
+    codename: 'Hồ sơ #06 — Cuộc cách mạng từ hơi nước và than đá',
+    imageId: 'PLATE-REV-STEAM',
+    backdropImageId: 'BG-DAWN-SKY',
+    clues: [
+      'Manh mối 1 (Vấn đề kỹ thuật): Đầu thế kỷ XVIII, máy bơm nước trong các hầm mỏ than ở Anh quá cồng kềnh và đốt tốn nhiên liệu vì xi-lanh liên tục bị làm lạnh.',
+      'Manh mối 2 (Đột phá 1769): Vị kỹ sư người Scotland tách riêng một bình ngưng tụ hơi nước, giảm tới ~75% lượng than tiêu thụ và thêm bánh đà quay tròn.',
+      'Manh mối 3 (Di sản đo lường): Tên của ông ngày nay được chọn làm đơn vị quốc tế đo công suất vật lý (ký hiệu là W).',
+    ],
+    question: 'Nhà phát minh nào đã tạo nên bước ngoặt năng lượng trong hồ sơ trên?',
+    options: [
+      'James Watt',
+      'Thomas Edison',
+      'Albert Einstein',
+      'Isaac Newton',
+    ],
+    correctIndex: 0,
+    solutionTitle: 'James Watt (1736 – 1819)',
+    deepDive: {
+      whyCorrect:
+        'Sáng chế bình ngưng tụ tách biệt năm 1769 của James Watt giúp động cơ hơi nước đủ gọn và tiết kiệm để lắp vào nhà máy dệt, tàu thủy và mở đường cho kỷ nguyên đường sắt.',
+      wrongOptionsContrast:
+        'Edison nổi tiếng với điện khí hóa cuối thế kỷ XIX; Newton (thế kỷ XVII) và Einstein (thế kỷ XX) không phát minh động cơ hơi nước.',
+      causalChain: {
+        cause: 'Nước Anh cần giải phóng sản xuất công nghiệp khỏi sự phụ thuộc vào guồng nước ven sông.',
+        decisionOrTurningPoint:
+          'James Watt cải tiến hiệu suất nhiệt và chuyển động quay cho máy hơi nước.',
+        longTermImpact:
+          'Kích hoạt Cách mạng Công nghiệp lần thứ nhất và ngành vận tải đường sắt toàn cầu.',
+      },
+      sources: ['Robert C. Allen, "The Industrial Revolution" (Oxford University Press)'],
+      followUpSuggestions: [
+        'Đầu máy xe lửa hơi nước đầu tiên đã làm thay đổi khái niệm múi giờ thống nhất ở Anh như thế nào?',
       ],
     },
   },
@@ -551,6 +655,110 @@ export const ARTIFACT_CASES: ArtifactCase[] = [
       sources: ['Keith Hopkins & Mary Beard, "The Colosseum" (2005)'],
       followUpSuggestions: [
         'Hệ thống tầng hầm (Hypogeum) bên dưới sàn gỗ Colosseum vận hành thang máy ròng rọc như thế nào?',
+      ],
+    },
+  },
+  {
+    id: 'art-aqueduct',
+    categoryId: 'rome',
+    difficulty: 'medium',
+    accessionNumber: 'ACC. RM-AQU-019',
+    artifactName: 'Cầu dẫn nước vòm đá La Mã (Aqueduct)',
+    imageId: 'PLATE-RM-AQUEDUCT',
+    backdropImageId: 'BG-DAWN-SKY',
+    visualClues:
+      'Dãy cầu vòm nhiều tầng bằng đá travertine ghép chính xác vắt qua thung lũng sâu; phía trên cùng có máng đá lợp kín dẫn dòng nước sạch liên tục theo độ dốc nhẹ.',
+    materialAndDimensions: 'Đá travertine, vữa pozzolana chống thấm · Dài hàng chục km · Độ dốc ~0,2–0,5%',
+    originOptions: [
+      'Đế chế La Mã (kỹ thuật thủy lợi đô thị)',
+      'Văn hóa Đông Sơn (Bắc Bộ Việt Nam)',
+      'Thời Edo Nhật Bản',
+      'Kỷ nguyên Phát kiến Bồ Đào Nha',
+    ],
+    correctOriginIndex: 0,
+    eraOptions: [
+      'Thế kỷ II TCN – Thế kỷ II SCN',
+      'Thế kỷ XIX SCN',
+      'Thế kỷ V TCN (Hy Lạp)',
+      'Thiên niên kỷ IV TCN',
+    ],
+    correctEraIndex: 0,
+    purposeOptions: [
+      'Dẫn nước ngọt tự chảy bằng trọng lực từ suối núi về đô thị phục vụ sinh hoạt, nhà tắm và vệ sinh công cộng',
+      'Đường ray cho tàu hỏa hơi nước chạy bằng than đá',
+      'Tường thành ngăn kỵ binh du mục trên thảo nguyên',
+      'Bến cảng neo đậu thuyền buồm Caravel vượt đại dương',
+    ],
+    correctPurposeIndex: 0,
+    curatorBrief:
+      'Thành Rome cổ đại sở hữu tới 11 tuyến cầu dẫn nước lớn, cung cấp hàng trăm nghìn mét khối nước sạch mỗi ngày chỉ bằng phép đo độ dốc trọng lực cực chuẩn.',
+    deepDive: {
+      whyCorrect:
+        'Cấu trúc vòm đá nhiều tầng dùng để giữ máng nước trên đỉnh duy trì độ dốc thoai thoải đều đặn vượt qua thung lũng sâu mà không cần bất kỳ máy bơm cơ học nào.',
+      wrongOptionsContrast:
+        'Đường sắt hơi nước xuất hiện ở thế kỷ XIX; thuyền Caravel thuộc thế kỷ XV; tường chắn du mục là Vạn Lý Trường Thành ở Đông Á.',
+      causalChain: {
+        cause: 'Dân số các đô thị La Mã tăng nhanh vượt khả năng cung cấp nước giếng và sông tại chỗ.',
+        decisionOrTurningPoint:
+          'Kỹ sư quân sự và thủy lợi La Mã đo đạc độ cao bằng thước Chorobates và xây cầu vòm vượt thung lũng.',
+        longTermImpact:
+          'Đặt chuẩn mực cho kỹ thuật cấp thoát nước đô thị và kiến trúc cầu vòm châu Âu.',
+      },
+      sources: ['UNESCO World Heritage Centre — Pont du Gard & Segovia Aqueduct'],
+      followUpSuggestions: [
+        'Người La Mã dùng ống xi-phông ngược để đưa nước qua những thung lũng quá sâu như thế nào?',
+      ],
+    },
+  },
+  {
+    id: 'art-edo-castle',
+    categoryId: 'japan',
+    difficulty: 'easy',
+    accessionNumber: 'ACC. JP-EDO-1609',
+    artifactName: 'Thiên thủ các Thành cổ phong kiến Nhật Bản',
+    imageId: 'PLATE-JP-CASTLE',
+    backdropImageId: 'BG-INK-CAVALRY',
+    visualClues:
+      'Tháp chính nhiều tầng mái ngói uốn cong thanh thoát phủ vữa trắng sáng, đặt trên nền đá dốc hình quạt cong ghép khít không dùng vữa ở phần móng.',
+    materialAndDimensions: 'Gỗ bách Hinoki, vữa vôi trắng chống cháy, móng đá granite dốc cong · Cao ~46 m',
+    originOptions: [
+      'Nhật Bản thời Azuchi-Momoyama & Edo',
+      'Ai Cập Cổ Vương quốc',
+      'Đế chế La Mã phương Tây',
+      'Thành bang Athens Hy Lạp',
+    ],
+    correctOriginIndex: 0,
+    eraOptions: [
+      'Cuối Thế kỷ XVI – Đầu Thế kỷ XVII',
+      'Thế kỷ V TCN',
+      'Thiên niên kỷ III TCN',
+      'Thế kỷ XX',
+    ],
+    correctEraIndex: 0,
+    purposeOptions: [
+      'Trung tâm phòng thủ chiến lược chống động đất – hỏa công và biểu tượng quyền lực của lãnh chúa Daimyo',
+      'Kim tự tháp lăng mộ của các Pharaoh',
+      'Xưởng in chữ rời của Johannes Gutenberg',
+      'Đấu trường giác đấu ven sông Tiber',
+    ],
+    correctPurposeIndex: 0,
+    curatorBrief:
+      'Khác với lâu đài đá châu Âu, thành cổ Nhật Bản kết hợp khung gỗ dẻo dai chịu rung chấn động đất cùng tường vữa trắng chống cháy và lối vào mê cung.',
+    deepDive: {
+      whyCorrect:
+        'Móng đá cong hình quạt (ishigaki) giúp phân tán lực nén và chống trượt đất khi động đất, còn lớp vữa trắng dày bảo vệ kết cấu gỗ bên trong trước mũi tên lửa.',
+      wrongOptionsContrast:
+        'Lăng mộ Pharaoh là Ai Cập; xưởng in là Đức; đấu trường giác đấu là La Mã.',
+      causalChain: {
+        cause: 'Thời kỳ nội chiến Sengoku thúc đẩy nghệ thuật xây dựng thành trì thích nghi với thiên tai động đất và súng hỏa mai.',
+        decisionOrTurningPoint:
+          'Phát triển kết cấu cột gỗ trụ tâm chống rung và lớp vữa trắng chống hỏa công.',
+        longTermImpact:
+          'Trở thành kiệt tác kiến trúc gỗ – đá đặc sắc bậc nhất châu Á (tiêu biểu là thành Himeji).',
+      },
+      sources: ['UNESCO World Heritage Centre — Himeji-jo'],
+      followUpSuggestions: [
+        'Vì sao nền đá của các tòa thành Nhật Bản lại uốn cong vào trong thay vì dựng thẳng đứng?',
       ],
     },
   },

@@ -58,12 +58,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     categoryId: 'vietnam',
     lessonId: 'lesson-vn-dongson',
     difficulty: 'easy',
-    eventTitle: 'Văn hóa Đông Sơn · Bảo vật Quốc gia',
+    eventTitle: 'Kiệt tác Kim khí Cổ đại Việt Nam',
     era: 'TK III – II TCN',
     question:
-      'Quan sát hiện vật Trống đồng Ngọc Lũ: Hình ảnh trung tâm trên mặt trống (ngôi sao nhiều cánh) và vòng chim Lạc bay xung quanh phản ánh đặc trưng nào của cư dân Việt cổ?',
+      'Quan sát hiện vật cổ trên bàn trưng bày: Ngôi sao nhiều cánh ở trung tâm và vòng chim Lạc bay xung quanh phản ánh đặc trưng văn hóa nào của cư dân Việt cổ?',
     options: [
-      'Tín ngưỡng thờ Mặt Trời gắn với nông nghiệp lúa nước và trình độ đúc đồng tinh xảo của văn minh Đông Sơn',
+      'Tín ngưỡng sùng bái Mặt Trời gắn với nông nghiệp lúa nước và kỹ thuật đúc đồng bậc thầy thời Đông Sơn',
       'Ảnh hưởng trực tiếp từ nghệ thuật điêu khắc đá cẩm thạch của Hy Lạp cổ đại',
       'Vũ khí phòng thủ được dùng thay cho khiên sắt trong thời nhà Nguyễn thế kỷ XIX',
       'Bản đồ hàng hải vượt Đại Tây Dương của người Bồ Đào Nha thế kỷ XV',
@@ -71,7 +71,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctIndex: 0,
     imageId: 'PLATE-VN-DONGSON',
     backdropImageId: 'BG-DAWN-SKY',
-    relatedImageId: 'PLATE-VN-DONGSON',
+    relatedImageId: 'PLATE-VN-BACHDANG',
     lifelines: {
       documentClue:
         'Cư dân trồng lúa nước vùng nhiệt đới phụ thuộc trực tiếp vào ánh sáng Mặt Trời và chu kỳ mưa nắng; trống đồng vừa là nhạc khí nghi lễ cầu mùa vừa là biểu tượng quyền lực thủ lĩnh.',
@@ -152,6 +152,54 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
   },
   {
+    id: 'q-vn-bachdang-tides',
+    categoryId: 'vietnam',
+    lessonId: 'lesson-vn-dongson',
+    difficulty: 'medium',
+    eventTitle: 'Thủy chiến trên sông Bạch Đằng',
+    era: 'Nhà Trần · Năm 1288',
+    question:
+      'Quan sát bức tranh thủy chiến trên cửa sông vùng núi đá vôi: Yếu tố tự nhiên nào đã được quân dân Đại Việt tính toán chuẩn xác để biến trận địa cọc ngầm thành cái bẫy hủy diệt hạm đội địch?',
+    options: [
+      'Quy luật thủy triều lên xuống mạnh — dụ thuyền địch tiến vào lúc nước lớn che kín cọc rồi phản công khi triều rút đột ngột',
+      'Hiện tượng đóng băng hoàn toàn mặt sông vào mùa hè để bộ binh chạy bộ ra đánh thuyền',
+      'Sóng thần từ giữa Thái Bình Dương ập thẳng vào kinh thành Thăng Long',
+      'Nước sông đổi chiều chảy từ biển Đông ngược lên thượng nguồn suốt cả năm',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-VN-BACHDANG',
+    backdropImageId: 'BG-SEA-WAVE',
+    relatedImageId: 'BG-INK-CAVALRY',
+    lifelines: {
+      documentClue:
+        'Trần Hưng Đạo cho đóng cọc gỗ lim bịt đầu sắt ở các cửa lạch sâu: ban sáng nước dâng cao che khuất đầu cọc để nhử hạm đội Ô Mã Nhi đi qua dễ dàng.',
+      chronologyGeoHint:
+        'Ngày 9/4/1288 tại cửa sông Bạch Đằng (Quảng Ninh – Hải Phòng), nơi biên độ nước lên xuống giữa lúc triều cường và triều kiệt chênh lệch tới 2–3 mét.',
+    },
+    shortExplanation:
+      'Quân dân nhà Trần lợi dụng biên độ thủy triều lớn ở cửa sông Bạch Đằng: giấu cọc dưới nước khi triều lên để nhử địch, rồi tổng phản công khi triều rút khiến thuyền giặc va vào cọc vỡ đắm.',
+    deepDive: {
+      whyCorrect:
+        'Sự thiên tài của trận Bạch Đằng (cả năm 938 lẫn năm 1288) nằm ở việc biến nhịp điệu thiên nhiên thành vũ khí: đội thuyền nhẹ Đại Việt giả thua dụ chiến thuyền đáy sâu nặng nề của địch vượt qua bãi cọc vào đúng thời điểm thủy triều bắt đầu rút nhanh. Khi nước hạ, các mũi cọc nhọn trồi lên xé toạc đáy thuyền và khóa chặt đường thoát ra biển.',
+      wrongOptionsContrast:
+        'Sông Bạch Đằng thuộc vùng nhiệt đới ẩm nên không bao giờ đóng băng; chiến thắng dựa trên nhịp thủy triều nhật triều đều đặn chứ không phải sóng thần.',
+      causalChain: {
+        cause: 'Thủy quân Ô Mã Nhi rút chạy ra biển sau khi mất nguồn lương thực tại Vân Đồn.',
+        decisionOrTurningPoint:
+          'Bố trí trận địa cọc ngầm dọc sông Đá Bạc – Bạch Đằng và canh đúng giờ triều rút để khóa đầu – đánh hậu.',
+        longTermImpact:
+          'Bắt sống Ô Mã Nhi, đập tan hoàn toàn mưu đồ xâm lược Đại Việt lần thứ 3 của đế chế Nguyên – Mông.',
+      },
+      sources: [
+        'Ngô Sĩ Liên, "Đại Việt Sử ký Toàn thư — Kỷ nhà Trần"',
+        'Bảo tàng Lịch sử Quân sự Việt Nam',
+      ],
+      followUpSuggestions: [
+        'Trận Bạch Đằng năm 1288 kế thừa và mở rộng quy mô thế nào so với trận Bạch Đằng năm 938 của Ngô Quyền?',
+      ],
+    },
+  },
+  {
     id: 'q-eg-giza-builders',
     categoryId: 'egypt',
     lessonId: 'lesson-egypt-giza',
@@ -206,14 +254,14 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     categoryId: 'egypt',
     lessonId: 'lesson-egypt-giza',
     difficulty: 'easy',
-    eventTitle: 'Địa lý Văn minh Sông Nile',
+    eventTitle: 'Địa lý Vương quốc Sông Nile',
     era: 'Ai Cập cổ đại',
     question:
-      'Quan sát bản đồ sông Nile: Vì sao vùng đất ở phía Nam Ai Cập lại được gọi là "Thượng Ai Cập" (Upper Egypt), còn vùng châu thổ phía Bắc lại gọi là "Hạ Ai Cập" (Lower Egypt)?',
+      'Quan sát lược đồ dòng chảy sông Nile: Vì sao vùng đất phía Nam Ai Cập cổ đại được gọi là "Thượng Ai Cập", trong khi miền Bắc ven Địa Trung Hải lại gọi là "Hạ Ai Cập"?',
     options: [
-      'Vì sông Nile chảy từ cao nguyên phía Nam (thượng nguồn) đổ lên phía Bắc (hạ lưu) ra biển Địa Trung Hải',
+      'Vì dòng sông bắt nguồn từ cao nguyên phía Nam đổ xuôi về vùng trũng ven biển phía Bắc theo độ dốc địa hình',
       'Vì người Ai Cập cổ đại luôn vẽ bản đồ quay ngược hướng Đông lên trên',
-      'Vì Hạ Ai Cập nằm ở độ cao lớn hơn trên dãy núi Alps',
+      'Vì Hạ Ai Cập nằm trên đỉnh núi cao nhất của dãy Alps châu Âu',
       'Vì tên gọi được đặt ngẫu nhiên theo thứ tự các vị Pharaoh lên ngôi',
     ],
     correctIndex: 0,
@@ -222,9 +270,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     relatedImageId: 'PLATE-EG-GIZA',
     lifelines: {
       documentClue:
-        'Hãy chú ý mũi tên dòng chảy trên bản đồ: "Thượng" là thượng nguồn nơi nước bắt đầu chảy xuống, "Hạ" là hạ lưu nơi sông chia nhánh thành châu thổ đổ ra biển.',
+        'Hãy chú ý mũi tên dòng chảy trên bản đồ: "Thượng" là thượng nguồn nơi nước bắt đầu chảy xuống, "Hạ" là hạ lưu nơi sông chia nhánh đổ ra biển.',
       chronologyGeoHint:
-        'Biển Địa Trung Hải nằm ở phía Bắc Ai Cập; các nhánh sông Nile đổ vào vùng châu thổ phía Bắc này.',
+        'Biển Địa Trung Hải nằm ở phía Bắc Ai Cập; các nhánh sông Nile đổ vào biển lớn ở hướng này.',
     },
     shortExplanation:
       'Tên gọi dựa vào địa hình và chiều chảy của sông Nile: nước chảy từ vùng đất cao phía Nam (Thượng) xuôi về vùng châu thổ thấp phía Bắc (Hạ) ra Địa Trung Hải.',
@@ -259,7 +307,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Chiêm ngưỡng hàng cột đá cẩm thạch của Đền Parthenon trên đỉnh Acropolis: Vì sao các kiến trúc sư Hy Lạp cố tình làm thân cột hơi phình nhẹ (entasis) và nền đền hơi vồng lên ở giữa thay vì xây thẳng tắp tuyệt đối?',
     options: [
-      'Để hiệu chỉnh ảo giác quang học của mắt người, giúp công trình nhìn từ xa trông hoàn toàn thẳng, cân đối và giàu sức sống',
+      'Để hiệu chỉnh ảo giác quang học của mắt người, giúp công trình nhìn từ xa trông cân đối, vững chãi và giàu sức sống',
       'Do kỹ thuật đẽo đá cổ đại chưa đủ chính xác nên đá bị cong khi lắp ghép',
       'Để tạo độ dốc làm đường trượt cho xe ngựa đi vào bên trong đền',
       'Do yêu cầu của Đế quốc Ba Tư sau khi chiếm đóng Athens',
@@ -267,7 +315,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctIndex: 0,
     imageId: 'PLATE-GR-PARTHENON',
     backdropImageId: 'BG-SEA-WAVE',
-    relatedImageId: 'PLATE-GR-PARTHENON',
+    relatedImageId: 'PLATE-GR-AGORA',
     lifelines: {
       documentClue:
         'Mắt người khi nhìn một đường ngang quá dài hoặc hàng cột thẳng đứng trên nền trời sáng thường có ảo giác đường ngang bị võng xuống và cột bị lõm vào ở giữa.',
@@ -303,20 +351,20 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     categoryId: 'greece',
     lessonId: 'lesson-greece-athens',
     difficulty: 'easy',
-    eventTitle: 'Nền Dân chủ Trực tiếp Athens',
+    eventTitle: 'Thành bang Athens Cổ điển',
     era: 'Thế kỷ V TCN',
     question:
-      'Tại thành bang Athens thời Pericles (thế kỷ V TCN), cơ chế "Dân chủ trực tiếp" vận hành khác biệt thế nào so với hầu hết nền dân chủ đại diện hiện đại?',
+      'Quan sát sinh hoạt công dân tại quảng trường Agora dưới chân đồi Acropolis: Thể chế chính trị tại Athens thời Pericles vận hành khác biệt cốt lõi ở điểm nào so với mô hình nghị viện đại diện hiện đại?',
     options: [
-      'Công dân đủ điều kiện trực tiếp họp tại Đại hội Công dân (Ecclesia) để tranh luận và biểu quyết luật pháp, không chỉ qua nghị sĩ đại diện',
+      'Công dân đủ điều kiện tự mình họp tại Đại hội (Ecclesia) để trực tiếp tranh luận và giơ tay biểu quyết luật pháp, không chỉ bầu người thay mặt',
       'Mọi cư dân bao gồm phụ nữ và nô lệ đều được bỏ phiếu trực tuyến hàng tuần',
       'Chỉ duy nhất Hoàng đế có quyền ban hành mọi đạo luật mà không cần họp',
       'Các đạo luật được quyết định hoàn toàn bằng đấu kiếm trên đấu trường',
     ],
     correctIndex: 0,
-    imageId: 'PLATE-GR-PARTHENON',
+    imageId: 'PLATE-GR-AGORA',
     backdropImageId: 'BG-SEA-WAVE',
-    relatedImageId: 'MAP-RM-MEDITERRANEAN',
+    relatedImageId: 'PLATE-GR-PARTHENON',
     lifelines: {
       documentClue:
         'Từ "Demokratia" gồm "demos" (nhân dân/công dân) và "kratos" (quyền lực); hàng nghìn công dân nam Athens tự tập trung tại đồi Pnyx để giơ tay biểu quyết.',
@@ -441,6 +489,54 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       followUpSuggestions: [
         'Vì sao sau năm 117 SCN, Hoàng đế Hadrian lại quyết định ngừng mở rộng và cho xây Bức tường Hadrian ở Anh?',
         'Hệ thống cầu dẫn nước Aqueduct của La Mã hoạt động mà không cần máy bơm điện bằng cách nào?',
+      ],
+    },
+  },
+  {
+    id: 'q-rm-aqueduct-network',
+    categoryId: 'rome',
+    lessonId: 'lesson-rome-empire',
+    difficulty: 'medium',
+    eventTitle: 'Hạ tầng Thủy lợi Đô thị Cổ đại',
+    era: 'Thế kỷ II TCN – Thế kỷ II SCN',
+    question:
+      'Quan sát công trình cầu vòm đá nhiều tầng bắc qua thung lũng: Người La Mã cổ đại làm thế nào để đưa hàng trăm nghìn mét khối nước sạch từ núi cao về thành phố mỗi ngày khi chưa hề có máy bơm điện?',
+    options: [
+      'Xây máng dẫn nước nghiêng đều theo độ dốc trọng lực chính xác suốt hàng chục kilômét xuyên núi và vượt thung lũng trên các tầng vòm đá',
+      'Dùng hàng trăm nghìn binh sĩ xách từng xô nước xếp hàng nối tiếp nhau',
+      'Chờ mưa lớn làm ngập toàn bộ đường phố rồi dự trữ lại',
+      'Dùng động cơ hơi nước đốt than đá để bơm nước biển lọc mặn',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-RM-AQUEDUCT',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'PLATE-RM-COLOSSEUM',
+    lifelines: {
+      documentClue:
+        'Các kỹ sư La Mã dùng thước thủy chuẩn Chorobates để giữ độ dốc cực nhỏ nhưng đều đặn (chỉ vài chục centimet mỗi kilômét), giúp dòng nước tự chảy liên tục.',
+      chronologyGeoHint:
+        'Kỹ thuật xây dựng thời Cộng hòa muộn – Đế chế La Mã (những thế kỷ quanh công nguyên), trước động cơ hơi nước hơn 1.500 năm.',
+    },
+    shortExplanation:
+      'Cầu dẫn nước (Aqueduct) vận hành hoàn toàn bằng nguyên lý trọng lực nhờ độ dốc tính toán cực chuẩn, kết hợp hầm xuyên núi và cầu vòm vượt thung lũng.',
+    deepDive: {
+      whyCorrect:
+        'Để nước không chảy quá chậm (gây lắng bùn tắc nghẽn) và cũng không quá dốc (làm xói mòn đá), kỹ sư La Mã đo đạc độ cao cực kỳ tỉ mỉ bằng dụng cụ Chorobates và Dioptra. Khi gặp thung lũng sâu, họ dựng 2–3 tầng vòm cuốn xếp chồng để nâng máng nước giữ nguyên độ dốc tự chảy về các bể lắng, đài phun và nhà tắm công cộng tại đô thị.',
+      wrongOptionsContrast:
+        'Động cơ hơi nước mãi đến thế kỷ XVIII mới ra đời; sức người không thể đáp ứng nhu cầu nước của một siêu đô thị hơn 1 triệu dân như Rome.',
+      causalChain: {
+        cause: 'Dân số Rome tăng nhanh khiến nước sông Tiber ô nhiễm và các giếng địa phương không đủ dùng.',
+        decisionOrTurningPoint:
+          'Xây dựng 11 tuyến Aqueduct dẫn nước suối sạch từ vùng đồi cách thành phố tới 90 km.',
+        longTermImpact:
+          'Cải thiện vệ sinh công cộng, giảm dịch bệnh và trở thành hình mẫu quy hoạch hạ tầng đô thị phương Tây.',
+      },
+      sources: [
+        'Frontinus, "De Aquaeductu" (Thế kỷ I SCN)',
+        'UNESCO World Heritage Centre — Pont du Gard',
+      ],
+      followUpSuggestions: [
+        'Nhà tắm công cộng La Mã (Thermae) đóng vai trò văn hóa – xã hội gì bên cạnh việc tắm rửa?',
       ],
     },
   },
@@ -645,20 +741,20 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     categoryId: 'europe',
     lessonId: 'lesson-europe-inventions',
     difficulty: 'medium',
-    eventTitle: 'Kỷ nguyên Phát kiến Địa lý (1488 – 1522)',
+    eventTitle: 'Hải trình Vượt Đại dương (1488 – 1522)',
     era: 'Cuối TK XV – Đầu TK XVI',
     question:
-      'Quan sát bản đồ các tuyến hải trình thế kỷ XV–XVI: Động lực kinh tế – địa chính trị trực tiếp nào thúc đẩy Bồ Đào Nha và Tây Ban Nha mạo hiểm mở đường biển vượt đại dương tới phương Đông?',
+      'Quan sát đội thuyền buồm Caravel rẽ sóng ra khơi: Động lực kinh tế – địa chính trị trực tiếp nào đã thúc đẩy Bồ Đào Nha và Tây Ban Nha mạo hiểm mở tuyến hàng hải vượt đại dương tới phương Đông?',
     options: [
-      'Tuyến đường bộ buôn gia vị và tơ lụa qua Trung Đông bị kiểm soát chặt và đánh thuế nặng sau khi Đế quốc Ottoman kiểm soát Constantinople (1453)',
+      'Tuyến đường bộ buôn gia vị và tơ lụa qua Trung Đông bị kiểm soát chặt và đánh thuế nặng sau khi Đế quốc Ottoman nắm giữ Constantinople (1453)',
       'Châu Âu đã hoàn toàn cạn kiệt nguồn nước ngọt nên phải ra khơi tìm nước',
       'Họ muốn tìm tuyến đường sắt xuyên Thái Bình Dương',
       'Các vua châu Âu muốn di dời toàn bộ dân cư sang Nam Cực',
     ],
     correctIndex: 0,
-    imageId: 'MAP-EU-DISCOVERY',
+    imageId: 'PLATE-EU-CARAVEL',
     backdropImageId: 'BG-SEA-WAVE',
-    relatedImageId: 'PLATE-INV-ARCHIVE',
+    relatedImageId: 'MAP-EU-DISCOVERY',
     lifelines: {
       documentClue:
         'Gia vị (tiêu, đinh hương, nhục đậu khấu) lúc bấy giờ quý như vàng vì dùng bảo quản thực phẩm và dược liệu; ai nắm được tuyến biển trực tiếp tới Ấn Độ và Đông Nam Á sẽ nắm nguồn lợi khổng lồ.',
@@ -743,12 +839,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     categoryId: 'figures',
     lessonId: 'lesson-figures-leadership',
     difficulty: 'easy',
-    eventTitle: 'Hưng Đạo Đại Vương & Chiến thắng Bạch Đằng',
-    era: 'Nhà Trần · Thế kỷ XIII (1288)',
+    eventTitle: 'Hội nghị Diên Hồng & Kế sách Giữ nước',
+    era: 'Nhà Trần · Thế kỷ XIII',
     question:
-      'Trước kỵ binh Nguyên – Mông từng chinh phục khắp Á – Âu, chiến lược cốt lõi nào giúp quân dân nhà Trần dưới sự chỉ huy của Trần Hưng Đạo giành toàn thắng năm 1288?',
+      'Trước sức mạnh áp đảo của kỵ binh Nguyên – Mông, kế sách chính trị – xã hội cốt lõi nào đã giúp triều Trần dưới sự dẫn dắt của Trần Hưng Đạo tạo nên sức mạnh toàn dân bất khả chiến bại?',
     options: [
-      'Kết hợp "vườn không nhà trống", đánh vào đoàn thuyền lương hậu cần (Vân Đồn) và dụ địch vào trận địa cọc ngầm theo thủy triều sông Bạch Đằng',
+      'Gác lại hiềm khích nội bộ, triệu tập bô lão Hội nghị Diên Hồng thống nhất ý chí và thực thi tư tưởng "Khoan thư sức dân để làm kế sâu rễ bền gốc"',
       'Đối đầu trực diện bằng kỵ binh nặng trên thảo nguyên rộng lớn suốt mùa đông',
       'Xây tường thành đá cao 50 mét bao quanh toàn bộ bờ biển',
       'Cầu viện đội tàu chiến từ Tây Ban Nha',
@@ -756,15 +852,15 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctIndex: 0,
     imageId: 'BG-INK-CAVALRY',
     backdropImageId: 'BG-INK-CAVALRY',
-    relatedImageId: 'PLATE-VN-DONGSON',
+    relatedImageId: 'PLATE-VN-BACHDANG',
     lifelines: {
       documentClue:
-        'Chiến công của Trần Khánh Dư tại Vân Đồn đã đốt sạch đoàn thuyền lương của Trương Văn Hổ, khiến đại quân Thoát Hoan và Ô Mã Nhi rơi vào cảnh đói lương buộc phải rút quân.',
+        'Trước khi mất năm 1300, Hưng Đạo Đại Vương căn dặn vua Trần Anh Tông câu nói bất hủ về việc nới nhẹ gánh nặng cho dân để bồi đắp gốc rễ quốc gia.',
       chronologyGeoHint:
-        'Năm 1288 (thế kỷ XIII); trận quyết chiến diễn ra trên cửa sông Bạch Đằng lợi dụng quy luật nước triều lên – xuống.',
+        'Thế kỷ XIII (1284–1288) tại Đại Việt — nơi triều đình lắng nghe tiếng nói đại diện trăm họ trước giờ xuất quân.',
     },
     shortExplanation:
-      'Nhà Trần tránh chỗ mạnh (kỵ binh xung kích) và đánh trúng chỗ yếu (hậu cần lương thực, thủy chiến địa hình sông nước), kết liễu địch bằng trận địa cọc Bạch Đằng.',
+      'Khối đại đoàn kết hoàng tộc – toàn dân (Hội nghị Diên Hồng) cùng di huấn "Khoan thư sức dân" là cội nguồn sức mạnh giúp Đại Việt 3 lần chiến thắng đế chế Nguyên – Mông.',
     deepDive: {
       whyCorrect:
         'Kỵ binh Mông Cổ gần như vô địch trên bình nguyên thoáng nhưng gặp bất lợi lớn trong khí hậu nhiệt đới ẩm, địa hình sông rạch chằng chịt và đường tiếp tế xa xôi. Chủ trương rút khỏi Thăng Long thực hiện "thanh dã" (vườn không nhà trống) kết hợp tiêu diệt đoàn thuyền lương Vân Đồn đã bẻ gãy hoàn toàn khả năng bám trụ của địch, đẩy thủy quân Ô Mã Nhi vào cái bẫy thủy triều đã tính toán sẵn trên sông Bạch Đằng.',
@@ -791,18 +887,18 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     categoryId: 'revolutions',
     lessonId: 'lesson-revolutions-industrial',
     difficulty: 'medium',
-    eventTitle: 'Cách mạng Công nghiệp lần thứ nhất',
-    era: 'Cuối TK XVIII · Anh',
+    eventTitle: 'Đột phá Năng lượng & Giao thông Cơ giới',
+    era: 'Cuối TK XVIII – Đầu TK XIX · Anh',
     question:
-      'Trong Cách mạng Công nghiệp lần thứ nhất, cải tiến động cơ hơi nước của James Watt (1769–1784) tạo ra bước ngoặt quyết định nào cho vị trí và quy mô của các nhà máy?',
+      'Quan sát khung cảnh nhà máy hơi nước và cầu đường sắt thời kỳ đầu: Cải tiến bình ngưng và chuyển động quay của James Watt (1769–1784) tạo ra bước ngoặt quyết định nào cho vị trí và quy mô sản xuất công nghiệp?',
     options: [
-      'Giải phóng nhà máy khỏi sự phụ thuộc vào sức nước bên bờ sông, cho phép đặt xí nghiệp tại đô thị, gần mỏ than và cảng biển với hiệu suất cao',
+      'Giải phóng xí nghiệp khỏi sự phụ thuộc vào sức nước ven sông, cho phép tập trung nhà máy tại đô thị, gần mỏ than và cảng biển với hiệu suất vượt trội',
       'Giúp tàu vũ trụ bay lên Mặt Trăng vào năm 1789',
       'Thay thế hoàn toàn than đá bằng năng lượng mặt trời',
       'Xóa bỏ hoàn toàn nhu cầu vận tải đường sắt',
     ],
     correctIndex: 0,
-    imageId: 'PLATE-INV-ARCHIVE',
+    imageId: 'PLATE-REV-STEAM',
     backdropImageId: 'BG-DAWN-SKY',
     relatedImageId: 'PLATE-INV-ARCHIVE',
     lifelines: {
@@ -839,18 +935,18 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     categoryId: 'europe',
     lessonId: 'lesson-europe-renaissance',
     difficulty: 'easy',
-    eventTitle: 'Phong trào Phục Hưng (Renaissance)',
-    era: 'Thế kỷ XIV – XVI · Ý',
+    eventTitle: 'Thành bang Florence · Thế kỷ XIV–XVI',
+    era: 'Ý · Thời kỳ Tái sinh Văn hóa',
     question:
-      'Tinh thần cốt lõi của Chủ nghĩa Nhân văn (Humanism) trong thời kỳ Phục Hưng khởi phát tại nước Ý là gì?',
+      'Quan sát xưởng nghiên cứu giải phẫu, phối cảnh và kiến trúc mái vòm Florence: Tinh thần cốt lõi của trào lưu tư tưởng khởi phát tại đây đề cao điều gì?',
     options: [
-      'Đề cao giá trị, trí tuệ, khả năng sáng tạo của con người và khuyến khích quan sát thực nghiệm, kế thừa tinh hoa cổ điển Hy Lạp – La Mã',
+      'Tôn vinh giá trị, trí tuệ, khả năng sáng tạo của con người và khuyến khích quan sát thực nghiệm, kế thừa tinh hoa Hy Lạp – La Mã',
       'Từ bỏ hoàn toàn nghệ thuật hội họa và âm nhạc',
       'Đóng cửa tất cả các trường đại học tại châu Âu',
       'Cấm dịch sách từ tiếng Hy Lạp cổ đại',
     ],
     correctIndex: 0,
-    imageId: 'PLATE-INV-ARCHIVE',
+    imageId: 'PLATE-EU-FLORENCE',
     backdropImageId: 'BG-SEA-WAVE',
     relatedImageId: 'PLATE-GR-PARTHENON',
     lifelines: {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, BookOpen, Clock, Compass, Search, Sparkles, Swords, Timer, Zap } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { HISTORICAL_CATEGORIES } from '../data/categories';
@@ -53,6 +53,7 @@ const GAME_PREVIEWS = [
 ];
 
 export function HomePage() {
+  const navigate = useNavigate();
   const { profile, effectiveDifficulty } = useAuth();
   const heroBg = getImageAsset('BG-DAWN-SKY');
 
@@ -232,7 +233,16 @@ export function HomePage() {
             return (
               <article
                 key={cat.id}
-                className="group rounded-xl overflow-hidden bg-[#171C29] border border-[#806744]/35 hover:border-[#C6A15B]/75 transition-all duration-200 flex flex-col"
+                role="button"
+                tabIndex={0}
+                onClick={() => navigate(`/library?category=${cat.id}`)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate(`/library?category=${cat.id}`);
+                  }
+                }}
+                className="group cursor-pointer rounded-xl overflow-hidden bg-[#171C29] border border-[#806744]/35 hover:border-[#C6A15B]/75 hover:-translate-y-0.5 transition-all duration-200 flex flex-col focus:outline-none focus:ring-2 focus:ring-[#C6A15B]"
               >
                 {/* Prominent Historical Image Header */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0e1522]">
@@ -284,6 +294,7 @@ export function HomePage() {
                   <div className="pt-3 border-t border-[#806744]/25 flex items-center justify-between gap-3">
                     <Link
                       to={`/library?category=${cat.id}`}
+                      onClick={(e) => e.stopPropagation()}
                       className="inline-flex items-center gap-1.5 text-sm font-bold text-[#C6A15B] hover:text-[#f0d08a]"
                     >
                       <BookOpen className="w-4 h-4" />
@@ -291,6 +302,7 @@ export function HomePage() {
                     </Link>
                     <Link
                       to={`/arena?mode=arena&topic=${cat.id}`}
+                      onClick={(e) => e.stopPropagation()}
                       className="text-xs font-semibold text-[#F4F0E7]/80 hover:text-[#FFFFFF] whitespace-nowrap"
                     >
                       Thử thách →

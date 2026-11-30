@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   CheckCircle2,
   Clock,
   Compass,
@@ -55,20 +56,42 @@ export function ArenaQuizGame({
   const [replaySeed, setReplaySeed] = useState(0);
 
   const questionDeck = useMemo(() => {
+    const deduplicateByImage = (list: QuizQuestion[]): QuizQuestion[] => {
+      const seenImages = new Set<string>();
+      const uniqueFirst: QuizQuestion[] = [];
+      const overflow: QuizQuestion[] = [];
+      for (const q of list) {
+        if (!seenImages.has(q.imageId)) {
+          seenImages.add(q.imageId);
+          uniqueFirst.push(q);
+        } else {
+          overflow.push(q);
+        }
+      }
+      return [...uniqueFirst, ...overflow];
+    };
+
     if (customQuestions && customQuestions.length > 0) {
-      return customQuestions;
+      return deduplicateByImage(customQuestions);
     }
-    let pool = QUIZ_QUESTIONS.filter((q) => topicId === 'all' || q.categoryId === topicId);
-    if (pool.length < 4) {
-      // Top up from full bank while prioritizing chosen topic first
-      const others = QUIZ_QUESTIONS.filter((q) => !pool.some((p) => p.id === q.id));
-      pool = [...pool, ...shuffle(others)];
-    }
-    // Sort preferred difficulty to front while keeping rich variety
-    const matching = shuffle(pool.filter((q) => q.difficulty === difficulty));
-    const rest = shuffle(pool.filter((q) => q.difficulty !== difficulty));
-    const ordered = [...matching, ...rest];
-    return variant === 'arena' ? ordered.slice(0, Math.min(8, ordered.length)) : ordered;
+
+    const topicFiltered = QUIZ_QUESTIONS.filter(
+      (q) => topicId === 'all' || q.categoryId === topicId
+    );
+    const topicOthers = QUIZ_QUESTIONS.filter(
+      (q) => !topicFiltered.some((p) => p.id === q.id)
+    );
+
+    const sortByDiff = (items: QuizQuestion[]) => [
+      ...shuffle(items.filter((q) => q.difficulty === difficulty)),
+      ...shuffle(items.filter((q) => q.difficulty !== difficulty)),
+    ];
+
+    const prioritizedPool = [...sortByDiff(topicFiltered), ...sortByDiff(topicOthers)];
+    const uniqueVisualDeck = deduplicateByImage(prioritizedPool);
+    return variant === 'arena'
+      ? uniqueVisualDeck.slice(0, Math.min(8, uniqueVisualDeck.length))
+      : uniqueVisualDeck;
   }, [customQuestions, topicId, difficulty, variant, replaySeed]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -342,7 +365,8 @@ export function ArenaQuizGame({
                 onClick={onExit}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer"
               >
-                Chọn thử thách khác
+                <ArrowLeft className="w-4 h-4" />
+                Quay lại chọn trò chơi
               </button>
             </div>
           </div>
@@ -506,9 +530,10 @@ export function ArenaQuizGame({
             <button
               type="button"
               onClick={onExit}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#F4F0E7]/80 hover:text-[#FFFFFF] bg-[#171C29] border border-[#806744]/40 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#F0D08A] hover:text-[#FFFFFF] bg-[#171C29] border border-[#806744]/50 hover:border-[#C6A15B] cursor-pointer"
             >
-              Thoát
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Quay lại
             </button>
           </div>
         </div>

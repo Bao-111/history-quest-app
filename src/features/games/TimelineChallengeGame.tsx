@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, CheckCircle2, Lightbulb, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, CheckCircle2, Lightbulb, RotateCcw, Trophy, XCircle } from 'lucide-react';
 import { TIMELINE_EVENTS } from '../../data/gameModesData';
 import { getImageAsset } from '../../data/imageRegistry';
 import { useAuth } from '../../contexts/AuthContext';
@@ -156,9 +156,10 @@ export function TimelineChallengeGame({ difficulty, onExit }: TimelineChallengeG
             <button
               type="button"
               onClick={onExit}
-              className="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#F4F0E7]/85 bg-[#171C29] border border-[#806744]/40 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-[#F0D08A] hover:text-[#FFFFFF] bg-[#171C29] border border-[#806744]/50 hover:border-[#C6A15B] cursor-pointer"
             >
-              Thoát
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Quay lại
             </button>
           </div>
         </div>
@@ -290,14 +291,24 @@ export function TimelineChallengeGame({ difficulty, onExit }: TimelineChallengeG
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={handleReplay}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Thử bộ sự kiện mới
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onExit}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#101827] hover:bg-[#1e2638] text-[#F0D08A] border border-[#C6A15B]/55 font-bold text-sm cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Quay lại
+              </button>
+              <button
+                type="button"
+                onClick={handleReplay}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                Thử bộ sự kiện mới
+              </button>
+            </div>
           </div>
         )}
       </div>

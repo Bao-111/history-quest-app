@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Award, BookOpen, CheckCircle2, Lock, Swords, Trophy } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Award, BookOpen, CheckCircle2, Lock, Swords, Trophy } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { BADGE_DEFINITIONS } from '../data/categories';
 import { getImageAsset } from '../data/imageRegistry';
@@ -15,8 +15,17 @@ const MODE_LABELS: Record<string, string> = {
 };
 
 export function AchievementsPage() {
+  const navigate = useNavigate();
   const { profile, sessions } = useAuth();
   const hallBg = getImageAsset('BG-DAWN-SKY');
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
 
   const xp = profile?.xp ?? 0;
   const level = profile?.level ?? 1;
@@ -45,6 +54,16 @@ export function AchievementsPage() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+          <div>
+            <button
+              type="button"
+              onClick={handleBack}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171C29]/90 border border-[#C6A15B]/45 hover:border-[#C6A15B] text-xs font-semibold text-[#F0D08A] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Quay lại
+            </button>
+          </div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F0D08A] text-crisp-shadow">

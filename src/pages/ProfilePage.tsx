@@ -1,12 +1,22 @@
 import React, { useState } from 'react';
-import { Bookmark, Check, Loader2, Save, Trash2, User as UserIcon } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft, Bookmark, Check, Loader2, Save, Trash2, User as UserIcon } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { AVATAR_PRESETS, HISTORICAL_CATEGORIES } from '../data/categories';
 import { getImageAsset } from '../data/imageRegistry';
 import type { AgeGroup, ChallengeDifficulty, KnowledgeLevel } from '../types/history';
 
 export function ProfilePage() {
+  const navigate = useNavigate();
   const { profile, notes, updatePreferences, deleteStudyNote } = useAuth();
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
 
   const [displayName, setDisplayName] = useState(profile?.displayName ?? '');
   const [avatarPreset, setAvatarPreset] = useState(profile?.avatarPreset ?? 'dongson');
@@ -54,7 +64,17 @@ export function ProfilePage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div>
+        <button
+          type="button"
+          onClick={handleBack}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171C29] border border-[#C6A15B]/45 hover:border-[#C6A15B] text-xs font-semibold text-[#F0D08A] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Quay lại
+        </button>
+      </div>
       <div className="flex flex-col sm:flex-row sm:items-center gap-5 border-b border-[#806744]/35 pb-6">
         <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#C6A15B] bg-[#171C29] shrink-0">
           {avatarAsset.url ? (
