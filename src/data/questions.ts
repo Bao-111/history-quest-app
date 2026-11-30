@@ -1,0 +1,885 @@
+import type { QuizQuestion } from '../types/history';
+
+export const QUIZ_QUESTIONS: QuizQuestion[] = [
+  {
+    id: 'q-vn-dbp-strategy',
+    categoryId: 'vietnam',
+    lessonId: 'lesson-vn-dienbienphu',
+    difficulty: 'medium',
+    eventTitle: 'Chiến dịch Điện Biên Phủ (1954)',
+    era: 'Thế kỷ XX · 1954',
+    question:
+      'Quan sát bản đồ địa hình lòng chảo Mường Thanh: Vì sao ngày 26/1/1954, Đại tướng Võ Nguyên Giáp quyết định chuyển phương châm từ "Đánh nhanh, giải quyết nhanh" sang "Đánh chắc, tiến chắc"?',
+    options: [
+      'Do địch đã củng cố tập đoàn cứ điểm dày đặc 49 cứ điểm, bộ đội ta chưa đủ điều kiện đánh công kiên ban ngày trên địa hình trống trải',
+      'Do quân Pháp đã chủ động rút toàn bộ pháo binh về Hà Nội ngay trước giờ nổ súng',
+      'Do Hiệp định Genève đã được ký kết trước ngày 26/1/1954',
+      'Do bộ đội Việt Nam muốn chờ mùa mưa kết thúc vào cuối năm 1955 mới tiến công',
+    ],
+    correctIndex: 0,
+    imageId: 'MAP-VN-DBP',
+    backdropImageId: 'BG-VN-DBP',
+    relatedImageId: 'BG-VN-DBP',
+    lifelines: {
+      documentClue:
+        'Tư liệu hồi ký "Điện Biên Phủ — Điểm hẹn lịch sử" ghi rõ: khi kiểm tra thực địa, địch không còn ở trạng thái "lâm thời phòng ngự" mà đã trở thành tập đoàn cứ điểm phòng ngự kiên cố bậc nhất Đông Dương.',
+      chronologyGeoHint:
+        'Địa bàn: Lòng chảo Mường Thanh rộng lớn ở Tây Bắc, xung quanh là núi cao; thời điểm: cuối tháng 1/1954 trước khi nổ súng đợt 1 (13/3/1954).',
+    },
+    shortExplanation:
+      'Chuyển sang "Đánh chắc, tiến chắc" giúp ta tránh thương vong lớn khi đánh ồ ạt ban ngày, đào hệ thống hào bao vây siết chặt từng cứ điểm và vô hiệu hóa ưu thế hỏa lực – không quân của Pháp.',
+    deepDive: {
+      whyCorrect:
+        'Nếu đánh nhanh trong 3 đêm 2 ngày vào cuối tháng 1/1954, bộ đội Việt Nam phải vượt qua cánh đồng Mường Thanh trống trải dưới hỏa lực pháo binh và máy bay ném bom dày đặc của Pháp khi chưa có hệ thống hào che chắn. Chuyển sang "Đánh chắc, tiến chắc" biến nhược điểm của Pháp (bị cô lập hoàn toàn giữa núi rừng, chỉ sống bằng cầu hàng không) thành tử huyệt.',
+      wrongOptionsContrast:
+        'Pháp không hề rút pháo (trái lại còn tự tin hỏa lực mạnh đến mức viên chỉ huy pháo binh Piroth tuyên bố sẽ khóa họng pháo Việt Minh); Hiệp định Genève chỉ họp từ tháng 5 và ký ngày 21/7/1954 sau chiến thắng; chiến dịch kết thúc ngay ngày 7/5/1954.',
+      causalChain: {
+        cause: 'Pháp xây xong 49 cứ điểm liên hoàn với yểm trợ không quân – pháo binh mạnh tại lòng chảo Mường Thanh.',
+        decisionOrTurningPoint:
+          '26/1/1954: Đại tướng Võ Nguyên Giáp lệnh kéo pháo ra, chuyển sang bao vây đánh lấn bằng hàng trăm km giao thông hào.',
+        longTermImpact:
+          'Làm nên chiến thắng 7/5/1954, buộc Pháp ký Hiệp định Genève chấm dứt chiến tranh xâm lược Đông Dương.',
+      },
+      historiographicalDebate:
+        'Các nhà sử học quân sự quốc tế (như Bernard Fall, Fredrik Logevall) đều đánh giá quyết định ngày 26/1/1954 là một trong những quyết định táo bạo và chính xác nhất lịch sử quân sự thế kỷ XX.',
+      sources: [
+        'Võ Nguyên Giáp, "Điện Biên Phủ — Điểm hẹn lịch sử", NXB QĐND (2000)',
+        'Bảo tàng Chiến thắng Lịch sử Điện Biên Phủ — Hồ sơ chiến dịch 1954',
+      ],
+      followUpSuggestions: [
+        'Nếu ngày 26/1/1954 vẫn giữ phương án "Đánh nhanh, thắng nhanh" thì điều gì có thể xảy ra?',
+        'Vì sao Pháp lại chọn lòng chảo Điện Biên Phủ dù nơi đó bị núi cao bao quanh?',
+        'Hệ thống xe đạp thồ và hậu cần đã đóng vai trò quyết định như thế nào?',
+      ],
+    },
+  },
+  {
+    id: 'q-vn-dongson-drum',
+    categoryId: 'vietnam',
+    lessonId: 'lesson-vn-dongson',
+    difficulty: 'easy',
+    eventTitle: 'Văn hóa Đông Sơn · Bảo vật Quốc gia',
+    era: 'TK III – II TCN',
+    question:
+      'Quan sát hiện vật Trống đồng Ngọc Lũ: Hình ảnh trung tâm trên mặt trống (ngôi sao nhiều cánh) và vòng chim Lạc bay xung quanh phản ánh đặc trưng nào của cư dân Việt cổ?',
+    options: [
+      'Tín ngưỡng thờ Mặt Trời gắn với nông nghiệp lúa nước và trình độ đúc đồng tinh xảo của văn minh Đông Sơn',
+      'Ảnh hưởng trực tiếp từ nghệ thuật điêu khắc đá cẩm thạch của Hy Lạp cổ đại',
+      'Vũ khí phòng thủ được dùng thay cho khiên sắt trong thời nhà Nguyễn thế kỷ XIX',
+      'Bản đồ hàng hải vượt Đại Tây Dương của người Bồ Đào Nha thế kỷ XV',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-VN-DONGSON',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'PLATE-VN-DONGSON',
+    lifelines: {
+      documentClue:
+        'Cư dân trồng lúa nước vùng nhiệt đới phụ thuộc trực tiếp vào ánh sáng Mặt Trời và chu kỳ mưa nắng; trống đồng vừa là nhạc khí nghi lễ cầu mùa vừa là biểu tượng quyền lực thủ lĩnh.',
+      chronologyGeoHint:
+        'Niên đại khoảng thế kỷ III – II TCN, lưu vực sông Hồng – sông Mã, thời đại Văn Lang – Âu Lạc.',
+    },
+    shortExplanation:
+      'Ngôi sao 14 cánh ở tâm mặt trống tượng trưng cho Mặt Trời — nguồn sống của cư dân nông nghiệp lúa nước Đông Sơn — cùng kỹ nghệ đúc đồng bản địa đạt trình độ bậc thầy.',
+    deepDive: {
+      whyCorrect:
+        'Đối với nền văn minh nông nghiệp lúa nước sơ khai, ánh sáng Mặt Trời và nguồn nước quyết định trực tiếp mùa màng. Việc khắc hình Mặt Trời 14 tia ở trung tâm, bao quanh bởi sinh hoạt giã gạo, chèo thuyền, nhà sàn mái cong và đàn chim Lạc cho thấy thế giới quan hài hòa giữa con người và tự nhiên của người Việt cổ.',
+      wrongOptionsContrast:
+        'Trống đồng Đông Sơn hình thành hoàn toàn bản địa ở Đông Nam Á trước khi có giao lưu trực tiếp với Địa Trung Hải hay châu Âu cận đại; trống cũng không phải vũ khí sắt thời nhà Nguyễn.',
+      causalChain: {
+        cause: 'Cư dân sông Hồng định cư trồng lúa nước và làm chủ kỹ thuật luyện kim hợp kim đồng – thiếc – chì.',
+        decisionOrTurningPoint:
+          'Sáng tạo hệ thống trống đồng quy mô lớn để hiệu triệu cộng đồng trong lễ hội, nghi lễ cầu mùa và chiến trận.',
+        longTermImpact:
+          'Trở thành biểu tượng bản sắc văn hóa Việt Nam bền vững suốt hơn 2.000 năm lịch sử.',
+      },
+      sources: [
+        'Bảo tàng Lịch sử Quốc gia Việt Nam — Hồ sơ Bảo vật Quốc gia Trống đồng Ngọc Lũ',
+        'Hà Văn Tấn (chủ biên), "Văn hóa Đông Sơn ở Việt Nam"',
+      ],
+      followUpSuggestions: [
+        'Vì sao người Đông Sơn có thể đúc được chiếc trống mỏng đều và hoa văn sắc nét như vậy khi chưa có máy móc hiện đại?',
+        'Vì sao đàn chim Lạc trên mặt trống lại bay ngược chiều kim đồng hồ?',
+      ],
+    },
+  },
+  {
+    id: 'q-vn-dbp-flag',
+    categoryId: 'vietnam',
+    lessonId: 'lesson-vn-dienbienphu',
+    difficulty: 'easy',
+    eventTitle: 'Toàn thắng Điện Biên Phủ',
+    era: '7/5/1954',
+    question:
+      'Bức tranh tái hiện khoảnh khắc lịch sử các chiến sĩ phất cao lá cờ trên nóc hầm chỉ huy Tập đoàn cứ điểm Điện Biên Phủ vào chiều 7/5/1954. Sự kiện này trực tiếp dẫn tới kết quả ngoại giao nào ngay sau đó?',
+    options: [
+      'Mở đường ký kết Hiệp định Genève (21/7/1954), chấm dứt ách thống trị thực dân Pháp tại Đông Dương',
+      'Ký kết Hiệp ước Versailles kết thúc Chiến tranh Thế giới thứ nhất',
+      'Thành lập Hội Quốc Liên tại châu Âu',
+      'Mở đầu cuộc Cách mạng Công nghiệp lần thứ nhất tại Đông Nam Á',
+    ],
+    correctIndex: 0,
+    imageId: 'BG-VN-DBP',
+    backdropImageId: 'BG-VN-DBP',
+    relatedImageId: 'MAP-VN-DBP',
+    lifelines: {
+      documentClue:
+        'Chỉ đúng một ngày sau chiến thắng Điện Biên Phủ (8/5/1954), Hội nghị quốc tế về lập lại hòa bình ở Đông Dương chính thức bước vào phiên thảo luận vấn đề Đông Dương tại Thụy Sĩ.',
+      chronologyGeoHint:
+        'Thời điểm: Mùa hè năm 1954; địa điểm hội nghị ngoại giao: Thành phố Genève, Thụy Sĩ.',
+    },
+    shortExplanation:
+      'Chiến thắng ngày 7/5/1954 làm sụp đổ ý chí tiếp tục chiến tranh của thực dân Pháp, tạo ưu thế quyết định tại bàn đàm phán dẫn tới Hiệp định Genève (21/7/1954).',
+    deepDive: {
+      whyCorrect:
+        'Trên bàn ngoại giao, tương quan lực lượng thực tế trên chiến trường là nhân tố quyết định. Trước 7/5/1954, phía Pháp vẫn hy vọng giữ được ưu thế quân sự để ép điều kiện tại Genève. Việc toàn bộ Tập đoàn cứ điểm Điện Biên Phủ thất thủ ngay trước ngày khai mạc phiên bàn về Đông Dương (8/5/1954) đã buộc các cường quốc phải công nhận độc lập, chủ quyền và toàn vẹn lãnh thổ của Việt Nam, Lào, Campuchia.',
+      wrongOptionsContrast:
+        'Hiệp ước Versailles và Hội Quốc Liên diễn ra năm 1919 sau Thế chiến I; Cách mạng Công nghiệp lần thứ nhất bắt đầu ở Anh cuối thế kỷ XVIII.',
+      causalChain: {
+        cause: 'Quân đội Nhân dân Việt Nam tiêu diệt hoàn toàn tập đoàn cứ điểm mạnh nhất của Pháp tại Đông Dương ngày 7/5/1954.',
+        decisionOrTurningPoint:
+          '8/5/1954: Hội nghị Genève bước vào đàm phán Đông Dương trong thế chủ động thuộc về phái đoàn Việt Nam Dân chủ Cộng hòa.',
+        longTermImpact:
+          'Hiệp định Genève 21/7/1954 giải phóng hoàn toàn miền Bắc và tạo làn sóng giải phóng dân tộc khắp châu Phi, châu Á.',
+      },
+      sources: [
+        'Văn kiện Hội nghị Genève về Đông Dương (1954)',
+        'Fredrik Logevall, "Embers of War", Random House (2012)',
+      ],
+      followUpSuggestions: [
+        'Vì sao Hiệp định Genève lại quy định vĩ tuyến 17 chỉ là giới tuyến quân sự tạm thời?',
+        'Chiến thắng Điện Biên Phủ đã ảnh hưởng thế nào tới các thuộc địa của Pháp ở châu Phi như Algeria?',
+      ],
+    },
+  },
+  {
+    id: 'q-eg-giza-builders',
+    categoryId: 'egypt',
+    lessonId: 'lesson-egypt-giza',
+    difficulty: 'medium',
+    eventTitle: 'Quần thể Kim tự tháp Giza',
+    era: 'Cổ Vương quốc · k. 2560 TCN',
+    question:
+      'Dựa trên các bằng chứng khảo cổ học hiện đại tại cao nguyên Giza, lực lượng chính đã xây dựng Đại Kim tự tháp Khufu là ai và vì sao họ có thể tham gia xây dựng quy mô lớn như vậy?',
+    options: [
+      'Đội ngũ thợ thủ công chuyên nghiệp và nông dân lao dịch theo mùa nước ngập sông Nile, được nhà nước cấp lương thực và nơi ở',
+      'Hoàn toàn là tù binh La Mã bị bắt sau chiến tranh Punic',
+      'Lực lượng lính đánh thuê Hy Lạp được Alexander Đại đế phái sang',
+      'Các thương nhân dọc Con đường Tơ lụa tình nguyện đóng góp',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-EG-GIZA',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'MAP-EG-NILE',
+    lifelines: {
+      documentClue:
+        'Khai quật tại khu làng thợ Heit el-Ghurab gần Giza phát hiện lò bánh mì công suất lớn, xương gia súc giàu đạm và nghĩa trang danh dự cho công nhân — chứng tỏ họ là lao động tự do có tổ chức.',
+      chronologyGeoHint:
+        'Thời điểm: khoảng 2560 TCN (trước Đế chế La Mã và Alexander Đại đế hơn 2.000 năm!).',
+    },
+    shortExplanation:
+      'Khảo cổ học chứng minh Kim tự tháp được xây bởi thợ lành nghề kết hợp nông dân Ai Cập vào mùa nước sông Nile dâng ngập ruộng (mùa Akhet), được nuôi dưỡng đầy đủ.',
+    deepDive: {
+      whyCorrect:
+        'Mỗi năm sông Nile dâng ngập cánh đồng từ tháng 7 đến tháng 10 (mùa Akhet), khiến nông dân tạm thời không thể canh tác nhưng lại rất thuận lợi để chở đá nặng bằng sà lan sát cao nguyên Giza. Nhà nước Pharaoh tận dụng chính khoảng thời gian nông nhàn này để huy động nhân lực có tổ chức, vừa tạo việc làm, vừa củng cố niềm tin tôn giáo và quyền lực trung ương.',
+      wrongOptionsContrast:
+        'Chiến tranh Punic (TK III–II TCN), Alexander Đại đế (332 TCN) và Con đường Tơ lụa (TK II TCN) đều diễn ra sau khi Đại Kim tự tháp Khufu hoàn thành tới hơn hai thiên niên kỷ.',
+      causalChain: {
+        cause: 'Mùa lũ sông Nile định kỳ tạo ra 3–4 tháng nông nhàn mỗi năm cùng đường thủy chở đá thuận tiện.',
+        decisionOrTurningPoint:
+          'Triều đại thứ IV tổ chức hệ thống hậu cần nhà nước, làng thợ và đội ngũ kiến trúc sư chuyên trách.',
+        longTermImpact:
+          'Dựng nên kỳ quan tồn tại hơn 4.500 năm — công trình duy nhất trong Bảy Kỳ quan Thế giới Cổ đại còn đứng vững.',
+      },
+      historiographicalDebate:
+        'Truyền thuyết "100.000 nô lệ xây Kim tự tháp" xuất phát từ ghi chép muộn của sử gia Herodotus (thế kỷ V TCN, tức 2.000 năm sau khi công trình hoàn tất) và hiện đã được khảo cổ học hiện đại điều chỉnh.',
+      sources: [
+        'Mark Lehner & Zahi Hawass, "Giza and the Pyramids", Thames & Hudson (2017)',
+      ],
+      followUpSuggestions: [
+        'Làm thế nào người Ai Cập cổ đại căn chỉnh 4 cạnh Kim tự tháp Khufu đúng hướng Đông – Tây – Nam – Bắc gần như tuyệt đối?',
+        'Bên trong Đại Kim tự tháp Khufu thực sự chứa gì khi các nhà khảo cổ bước vào?',
+      ],
+    },
+  },
+  {
+    id: 'q-eg-nile-map',
+    categoryId: 'egypt',
+    lessonId: 'lesson-egypt-giza',
+    difficulty: 'easy',
+    eventTitle: 'Địa lý Văn minh Sông Nile',
+    era: 'Ai Cập cổ đại',
+    question:
+      'Quan sát bản đồ sông Nile: Vì sao vùng đất ở phía Nam Ai Cập lại được gọi là "Thượng Ai Cập" (Upper Egypt), còn vùng châu thổ phía Bắc lại gọi là "Hạ Ai Cập" (Lower Egypt)?',
+    options: [
+      'Vì sông Nile chảy từ cao nguyên phía Nam (thượng nguồn) đổ lên phía Bắc (hạ lưu) ra biển Địa Trung Hải',
+      'Vì người Ai Cập cổ đại luôn vẽ bản đồ quay ngược hướng Đông lên trên',
+      'Vì Hạ Ai Cập nằm ở độ cao lớn hơn trên dãy núi Alps',
+      'Vì tên gọi được đặt ngẫu nhiên theo thứ tự các vị Pharaoh lên ngôi',
+    ],
+    correctIndex: 0,
+    imageId: 'MAP-EG-NILE',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'PLATE-EG-GIZA',
+    lifelines: {
+      documentClue:
+        'Hãy chú ý mũi tên dòng chảy trên bản đồ: "Thượng" là thượng nguồn nơi nước bắt đầu chảy xuống, "Hạ" là hạ lưu nơi sông chia nhánh thành châu thổ đổ ra biển.',
+      chronologyGeoHint:
+        'Biển Địa Trung Hải nằm ở phía Bắc Ai Cập; các nhánh sông Nile đổ vào vùng châu thổ phía Bắc này.',
+    },
+    shortExplanation:
+      'Tên gọi dựa vào địa hình và chiều chảy của sông Nile: nước chảy từ vùng đất cao phía Nam (Thượng) xuôi về vùng châu thổ thấp phía Bắc (Hạ) ra Địa Trung Hải.',
+    deepDive: {
+      whyCorrect:
+        'Khái niệm "Thượng – Hạ" trong địa lý cổ đại luôn gắn với độ cao địa hình và chiều chảy dòng sông chứ không theo hướng Bắc – Nam trên bản đồ hiện đại. Nhờ dòng chảy xuôi về Bắc kết hợp gió mậu dịch thường thổi ngược về Nam, thuyền Ai Cập có thể thả trôi xuôi dòng đi Bắc và giương buồm đi ngược về Nam — tạo thành tuyến cao tốc tự nhiên gắn kết cả vương quốc.',
+      wrongOptionsContrast:
+        'Ai Cập không liên quan đến dãy Alps (châu Âu), và tên gọi phản ánh trực tiếp địa hình lưu vực sông chứ không phải đặt ngẫu nhiên.',
+      causalChain: {
+        cause: 'Sông Nile chảy Nam → Bắc còn gió thổi chủ đạo Bắc → Nam.',
+        decisionOrTurningPoint:
+          'Người Ai Cập khai thác giao thông thủy hai chiều thuận lợi để thống nhất hành chính và vận chuyển lương thực, đá xây dựng.',
+        longTermImpact:
+          'Tạo nên một quốc gia thống nhất sớm và ổn định bậc nhất thế giới cổ đại.',
+      },
+      sources: [
+        'Toby Wilkinson, "The Rise and Fall of Ancient Egypt", Bloomsbury (2010)',
+      ],
+      followUpSuggestions: [
+        'Vì sao vương miện kép của Pharaoh Ai Cập lại kết hợp cả màu đỏ và màu trắng?',
+        'Vì sao Thung lũng các vị Vua lại được chọn ở Thượng Ai Cập thay vì tiếp tục xây Kim tự tháp ở Giza?',
+      ],
+    },
+  },
+  {
+    id: 'q-gr-parthenon-optics',
+    categoryId: 'greece',
+    lessonId: 'lesson-greece-athens',
+    difficulty: 'hard',
+    eventTitle: 'Đền Parthenon · Kiến trúc Cổ điển',
+    era: '447 – 432 TCN',
+    question:
+      'Chiêm ngưỡng hàng cột đá cẩm thạch của Đền Parthenon trên đỉnh Acropolis: Vì sao các kiến trúc sư Hy Lạp cố tình làm thân cột hơi phình nhẹ (entasis) và nền đền hơi vồng lên ở giữa thay vì xây thẳng tắp tuyệt đối?',
+    options: [
+      'Để hiệu chỉnh ảo giác quang học của mắt người, giúp công trình nhìn từ xa trông hoàn toàn thẳng, cân đối và giàu sức sống',
+      'Do kỹ thuật đẽo đá cổ đại chưa đủ chính xác nên đá bị cong khi lắp ghép',
+      'Để tạo độ dốc làm đường trượt cho xe ngựa đi vào bên trong đền',
+      'Do yêu cầu của Đế quốc Ba Tư sau khi chiếm đóng Athens',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-GR-PARTHENON',
+    backdropImageId: 'BG-SEA-WAVE',
+    relatedImageId: 'PLATE-GR-PARTHENON',
+    lifelines: {
+      documentClue:
+        'Mắt người khi nhìn một đường ngang quá dài hoặc hàng cột thẳng đứng trên nền trời sáng thường có ảo giác đường ngang bị võng xuống và cột bị lõm vào ở giữa.',
+      chronologyGeoHint:
+        'Xây dựng năm 447–432 TCN thời Pericles — sau khi Hy Lạp đã đánh bại Ba Tư và đang ở đỉnh cao nghệ thuật.',
+    },
+    shortExplanation:
+      'Người Hy Lạp chủ động dùng kỹ thuật hiệu chỉnh quang học (entasis, độ vồng nền stylobate) để triệt tiêu ảo giác thị giác, tạo cảm giác hoàn mỹ tuyệt đối cho mắt nhìn.',
+    deepDive: {
+      whyCorrect:
+        'Kiến trúc sư Ictinus và Callicrates hiểu rõ sinh lý thị giác: nếu xây nền phẳng tuyệt đối dài gần 70 m, mắt người nhìn từ dưới đồi Acropolis sẽ thấy phần giữa như bị võng xuống. Do đó, họ cho nền đền vồng nhẹ vài centimet và các cột góc hơi dày hơn, nghiêng nhẹ vào trong — đòi hỏi sai số cắt đá ở mức milimet, chứng tỏ trình độ hình học xuất sắc chứ hoàn toàn không phải lỗi thi công.',
+      wrongOptionsContrast:
+        'Parthenon được xây sau chiến thắng trước Ba Tư để tôn vinh Athena và khẳng định vị thế Athens; nền đền cao dốc không phải đường cho xe ngựa.',
+      causalChain: {
+        cause: 'Các công trình đá lớn trước đó cho thấy đường thẳng hình học đôi khi gây cảm giác cứng nhắc hoặc bị võng trước mắt người.',
+        decisionOrTurningPoint:
+          'Áp dụng hàng loạt điều chỉnh cong tinh vi cho từng khối đá cẩm thạch Pentelic riêng biệt.',
+        longTermImpact:
+          'Định lập chuẩn mực vàng của kiến trúc cổ điển phương Tây kéo dài hơn 2.400 năm.',
+      },
+      sources: [
+        'Mary Beard, "The Parthenon", Harvard University Press (2003)',
+        'UNESCO World Heritage Centre — Acropolis, Athens',
+      ],
+      followUpSuggestions: [
+        'Đền Parthenon ban đầu có màu trắng tinh như hiện nay hay từng được sơn nhiều màu rực rỡ?',
+        'Vì sao phần mái và một phần cột của đền Parthenon bị hư hại nặng vào thế kỷ XVII?',
+      ],
+    },
+  },
+  {
+    id: 'q-gr-democracy',
+    categoryId: 'greece',
+    lessonId: 'lesson-greece-athens',
+    difficulty: 'easy',
+    eventTitle: 'Nền Dân chủ Trực tiếp Athens',
+    era: 'Thế kỷ V TCN',
+    question:
+      'Tại thành bang Athens thời Pericles (thế kỷ V TCN), cơ chế "Dân chủ trực tiếp" vận hành khác biệt thế nào so với hầu hết nền dân chủ đại diện hiện đại?',
+    options: [
+      'Công dân đủ điều kiện trực tiếp họp tại Đại hội Công dân (Ecclesia) để tranh luận và biểu quyết luật pháp, không chỉ qua nghị sĩ đại diện',
+      'Mọi cư dân bao gồm phụ nữ và nô lệ đều được bỏ phiếu trực tuyến hàng tuần',
+      'Chỉ duy nhất Hoàng đế có quyền ban hành mọi đạo luật mà không cần họp',
+      'Các đạo luật được quyết định hoàn toàn bằng đấu kiếm trên đấu trường',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-GR-PARTHENON',
+    backdropImageId: 'BG-SEA-WAVE',
+    relatedImageId: 'MAP-RM-MEDITERRANEAN',
+    lifelines: {
+      documentClue:
+        'Từ "Demokratia" gồm "demos" (nhân dân/công dân) và "kratos" (quyền lực); hàng nghìn công dân nam Athens tự tập trung tại đồi Pnyx để giơ tay biểu quyết.',
+      chronologyGeoHint:
+        'Thế kỷ V TCN tại thành bang Athens — quy mô dân số nhỏ hơn nhiều so với quốc gia hiện đại nên có thể họp trực tiếp.',
+    },
+    shortExplanation:
+      'Ở Athens cổ đại, công dân nam trưởng thành trực tiếp tụ họp tại Ecclesia để thảo luận, bỏ phiếu luật và thậm chí bốc thăm đảm nhiệm chức vụ hành chính.',
+    deepDive: {
+      whyCorrect:
+        'Vì thành bang Athens có quy mô vừa phải (khoảng 30.000–50.000 công dân nam trưởng thành), họ có thể tổ chức Đại hội trực tiếp trên đồi Pnyx khoảng 40 lần mỗi năm. Để tránh tình trạng nhóm giàu thao túng bầu cử, nhiều chức vụ hành chính và bồi thẩm đoàn còn được chọn bằng phương pháp bốc thăm ngẫu nhiên (kleroterion).',
+      wrongOptionsContrast:
+        'Dân chủ Athens vẫn mang giới hạn lịch sử sâu sắc: phụ nữ, người ngoại tỉnh (Metics) và nô lệ không có quyền bỏ phiếu; và Athens không có chế độ Hoàng đế độc tài vào thời Pericles.',
+      causalChain: {
+        cause: 'Mâu thuẫn gay gắt giữa quý tộc đất đai và tầng lớp bình dân, thương nhân, thủy thủ đóng góp lớn cho hải quân Athens.',
+        decisionOrTurningPoint:
+          'Cải cách của Solon, Cleisthenes và Pericles mở rộng quyền tham chính và trả phụ cấp cho công dân nghèo đi họp.',
+        longTermImpact:
+          'Khai sinh khái niệm nhà nước pháp quyền, trách nhiệm giải trình và văn hóa tranh luận công khai.',
+      },
+      sources: [
+        'Aristotle, "Hiến pháp thành Athens" (Athenaion Politeia)',
+        'Josiah Ober, "Democracy and Knowledge", Princeton University Press (2008)',
+      ],
+      followUpSuggestions: [
+        'Vì sao triết gia Socrates và Plato lại có những phê phán gay gắt đối với nền dân chủ Athens?',
+        'Hình thức "bỏ phiếu mảnh gốm" (Ostracism) ở Athens dùng để làm gì?',
+      ],
+    },
+  },
+  {
+    id: 'q-rm-colosseum-engineering',
+    categoryId: 'rome',
+    lessonId: 'lesson-rome-empire',
+    difficulty: 'medium',
+    eventTitle: 'Kỹ thuật Xây dựng La Mã · Colosseum',
+    era: '72 – 80 SCN',
+    question:
+      'Quan sát kiến trúc nhiều tầng vòm của Đấu trường Colosseum: Yếu tố kỹ thuật nào giúp người La Mã xây dựng công trình đồ sộ sức chứa hơn 50.000 người đứng vững suốt gần 2.000 năm?',
+    options: [
+      'Kết hợp hệ thống vòm cuốn phân tán lực và bê tông La Mã trộn tro núi lửa (pozzolana) có độ kết dính siêu bền',
+      'Sử dụng khung thép không gỉ nhập khẩu từ châu Mỹ',
+      'Chạm khắc toàn bộ đấu trường từ một ngọn núi đá hoa cương nguyên khối',
+      'Xây hoàn toàn bằng gỗ tuyết tùng ghép mộng không dùng vữa',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-RM-COLOSSEUM',
+    backdropImageId: 'BG-ANCIENT-CHARIOT',
+    relatedImageId: 'MAP-RM-MEDITERRANEAN',
+    lifelines: {
+      documentClue:
+        'Người La Mã sử dụng loại đá nhẹ hơn (đá bọt) ở các tầng trên cao và đá travertine cứng chắc ở tầng nền, liên kết bằng vữa trộn tro núi lửa vùng Pozzuoli.',
+      chronologyGeoHint:
+        'Thế kỷ I SCN tại trung tâm thành Rome; thép hiện đại và tiếp xúc châu Mỹ phải hơn 1.400 năm sau mới có.',
+    },
+    shortExplanation:
+      'Kết cấu vòm cuốn (arch & vault) phân bổ trọng lượng xuống móng kết hợp bê tông trộn tro núi lửa pozzolana là bí quyết trường tồn của kiến trúc La Mã.',
+    deepDive: {
+      whyCorrect:
+        'Khác với kiến trúc cột – dầm ngang kiểu Hy Lạp bị giới hạn khẩu độ, hệ thống vòm cuốn của La Mã truyền lực nén xuống các trụ đá dày, cho phép xây công trình nhiều tầng rỗng thoáng mà vẫn cực kỳ vững chắc. Đặc biệt, bê tông La Mã trộn tro núi lửa và vôi sống có khả năng tự kết tinh lấp vi nứt khi gặp ẩm — điều mà khoa học vật liệu hiện đại vẫn đang học hỏi.',
+      wrongOptionsContrast:
+        'Thép công nghiệp chỉ xuất hiện từ thế kỷ XIX; Colosseum được xây lắp trên nền hồ nhân tạo cũ của cung điện Nero chứ không đục từ núi đá nguyên khối.',
+      causalChain: {
+        cause: 'Triều đại Flavian muốn xây một công trình công cộng vĩ đại trả lại đất trung tâm Rome cho dân chúng sau thời Nero.',
+        decisionOrTurningPoint:
+          'Ứng dụng đồng bộ vòm cuốn, bê tông pozzolana và 80 lối thoát hiểm (vomitoria) khoa học.',
+        longTermImpact:
+          'Trở thành nguyên mẫu cho thiết kế sân vận động hiện đại trên toàn thế giới ngày nay.',
+      },
+      sources: [
+        'Keith Hopkins & Mary Beard, "The Colosseum", Harvard University Press (2005)',
+      ],
+      followUpSuggestions: [
+        'Mái che nắng khổng lồ (Velarium) của Colosseum được vận hành như thế nào?',
+        'Vì sao Hoàng đế Vespasian lại chọn xây Colosseum đúng trên hồ nước cũ của cung điện Nero?',
+      ],
+    },
+  },
+  {
+    id: 'q-rm-mare-nostrum',
+    categoryId: 'rome',
+    lessonId: 'lesson-rome-empire',
+    difficulty: 'medium',
+    eventTitle: 'Cực thịnh Đế chế La Mã (117 SCN)',
+    era: 'Thời Hoàng đế Trajan',
+    question:
+      'Quan sát bản đồ Đế chế La Mã năm 117 SCN: Vì sao người La Mã gọi Địa Trung Hải là "Mare Nostrum" (Biển của chúng ta) và vùng biển này đóng vai trò gì đối với sự tồn tại của đế chế?',
+    options: [
+      'Vì toàn bộ bờ biển bao quanh Địa Trung Hải thuộc quyền kiểm soát của La Mã, biến nó thành tuyến vận tải lương thực và quân sự nhanh, rẻ nhất đế chế',
+      'Vì Địa Trung Hải là hồ nước ngọt cung cấp nước uống duy nhất cho thành Rome',
+      'Vì La Mã không bao giờ mở rộng lãnh thổ ra khỏi bán đảo Ý',
+      'Vì người La Mã cấm hoàn toàn tàu buôn đi lại trên biển này',
+    ],
+    correctIndex: 0,
+    imageId: 'MAP-RM-MEDITERRANEAN',
+    backdropImageId: 'BG-SEA-WAVE',
+    relatedImageId: 'PLATE-RM-COLOSSEUM',
+    lifelines: {
+      documentClue:
+        'Vận chuyển ngũ cốc từ Ai Cập và Bắc Phi bằng tàu buồm qua Địa Trung Hải về cảng Ostia (Rome) rẻ hơn gấp hàng chục lần so với chở bằng xe bò đường bộ.',
+      chronologyGeoHint:
+        'Sau khi đánh bại Carthage và sáp nhập Ai Cập, mọi hải cảng lớn quanh Địa Trung Hải đều nằm trong lãnh thổ La Mã.',
+    },
+    shortExplanation:
+      'Khi kiểm soát toàn bộ vành đai Địa Trung Hải và dẹp sạch hải tặc, La Mã biến vùng biển này thành mạch máu kinh tế chở ngũ cốc từ Ai Cập nuôi sống thủ đô hơn 1 triệu dân.',
+    deepDive: {
+      whyCorrect:
+        'Thành Rome thời đỉnh cao có hơn 1 triệu dân — vượt xa khả năng tự cung cấp lương thực của vùng đất xung quanh. Kiểm soát tuyệt đối Địa Trung Hải giúp đoàn tàu ngũ cốc (annona) từ Ai Cập và Bắc Phi cập cảng Ostia đều đặn, đồng thời giúp các quân đoàn cơ động nhanh giữa châu Âu, Bắc Phi và Cận Đông.',
+      wrongOptionsContrast:
+        'Địa Trung Hải là biển nước mặn (Rome lấy nước ngọt bằng hệ thống cầu dẫn nước Aqueduct từ núi); La Mã khuyến khích mạnh mẽ thương mại đường biển.',
+      causalChain: {
+        cause: 'Thắng lợi trong Chiến tranh Punic trước Carthage và sáp nhập vựa lúa Ai Cập (30 TCN).',
+        decisionOrTurningPoint:
+          'Xây dựng hải quân tuần tra dẹp cướp biển, mở rộng hải cảng Ostia và áp dụng đồng tiền chung Denarius.',
+        longTermImpact:
+          'Tạo nên thị trường thống nhất xuyên lục địa suốt thời kỳ Pax Romana.',
+      },
+      sources: [
+        'Mary Beard, "SPQR: A History of Ancient Rome" (2015)',
+        'Oxford Classical Atlas',
+      ],
+      followUpSuggestions: [
+        'Vì sao sau năm 117 SCN, Hoàng đế Hadrian lại quyết định ngừng mở rộng và cho xây Bức tường Hadrian ở Anh?',
+        'Hệ thống cầu dẫn nước Aqueduct của La Mã hoạt động mà không cần máy bơm điện bằng cách nào?',
+      ],
+    },
+  },
+  {
+    id: 'q-cn-silkroad-map',
+    categoryId: 'china',
+    lessonId: 'lesson-china-silkroad',
+    difficulty: 'easy',
+    eventTitle: 'Khai thông Con đường Tơ lụa',
+    era: 'Nhà Tây Hán · 138 TCN',
+    question:
+      'Quan sát bản đồ Con đường Tơ lụa: Mục đích ban đầu của Hán Vũ Đế khi cử sứ giả Trương Khiên đi về phía Tây (Tây Vực) năm 138 TCN là gì?',
+    options: [
+      'Tìm liên minh quân sự với tộc Đại Nguyệt Chi để cùng đối phó thế lực Hung Nô ở biên giới phía Bắc',
+      'Tìm đường biển vượt Thái Bình Dương sang châu Mỹ',
+      'Mua máy in chữ rời từ nước Đức',
+      'Xây dựng Đấu trường Colosseum tại Trường An',
+    ],
+    correctIndex: 0,
+    imageId: 'MAP-CN-SILKROAD',
+    backdropImageId: 'BG-CHINA-SIEGE',
+    relatedImageId: 'BG-CHINA-SIEGE',
+    lifelines: {
+      documentClue:
+        'Con đường thương mại nổi tiếng nhất lịch sử cổ đại thực chất lại khởi nguồn từ một nhiệm vụ ngoại giao – quân sự đầy gian truân kéo dài 13 năm.',
+      chronologyGeoHint:
+        'Thời Tây Hán (138 TCN), biên cương phía Bắc Trung Hoa chịu sức ép rất lớn từ kỵ binh Hung Nô.',
+    },
+    shortExplanation:
+      'Trương Khiên ban đầu được cử đi liên kết với Đại Nguyệt Chi chống Hung Nô; tuy không đạt liên minh quân sự, thông tin địa lý ông mang về đã khai mở Con đường Tơ lụa.',
+    deepDive: {
+      whyCorrect:
+        'Lịch sử thường có những hệ quả ngoài dự tính đầy thú vị: mục tiêu trực tiếp của chuyến đi năm 138 TCN là chiến lược an ninh biên giới. Dù Đại Nguyệt Chi đã ổn định cuộc sống mới và từ chối quay lại đánh Hung Nô, bản báo cáo chi tiết của Trương Khiên về các vương quốc phồn thịnh ở Trung Á (Fergana, Sogdiana, Parthia) đã thôi thúc nhà Hán bảo vệ hành lang Hà Tây và mở tuyến giao thương nối Trường An với phương Tây.',
+      wrongOptionsContrast:
+        'Châu Mỹ, máy in Gutenberg (1450) hay Colosseum (80 SCN) đều không tồn tại hoặc chưa được biết tới vào năm 138 TCN.',
+      causalChain: {
+        cause: 'Áp lực quân sự từ liên minh bộ lạc Hung Nô buộc Tây Hán tìm đối trọng ngoại giao ở phía Tây.',
+        decisionOrTurningPoint:
+          'Chuyến đi 13 năm của Trương Khiên (138–126 TCN) lập bản đồ địa lý – thương mại vùng Tây Vực.',
+        longTermImpact:
+          'Mở ra hơn 1.500 năm giao lưu hàng hóa, công nghệ (giấy, tơ lụa), tôn giáo (Phật giáo) và tri thức Á – Âu.',
+      },
+      sources: [
+        'Tư Mã Thiên, "Sử ký — Đại Uyển liệt truyện"',
+        'UNESCO Silk Roads Programme',
+      ],
+      followUpSuggestions: [
+        'Ngoài tơ lụa, những phát minh và tôn giáo nào đã lan truyền mạnh nhất qua Con đường Tơ lụa?',
+        'Vì sao đến thế kỷ XV Con đường Tơ lụa trên bộ suy giảm và nhường chỗ cho tuyến hàng hải?',
+      ],
+    },
+  },
+  {
+    id: 'q-cn-unification',
+    categoryId: 'china',
+    lessonId: 'lesson-china-silkroad',
+    difficulty: 'medium',
+    eventTitle: 'Thống nhất Trung Hoa (221 TCN)',
+    era: 'Thời Tần · 221 TCN',
+    question:
+      'Nhìn vào quy mô chiến tranh phân tranh thời Chiến Quốc: Sau khi thống nhất Trung Hoa năm 221 TCN, vì sao Tần Thủy Hoàng đặc biệt ưu tiên chuẩn hóa chữ viết, đơn vị đo lường và chiều rộng trục bánh xe trên toàn quốc?',
+    options: [
+      'Để xóa bỏ rào cản vùng miền giữa 6 nước cũ, bảo đảm mệnh lệnh hành chính, thu thuế và vận tải quân sự – thương mại thông suốt',
+      'Để ngăn cản người dân đọc sách và học nghề nông',
+      'Vì các nước cũ chưa từng có chữ viết trước năm 221 TCN',
+      'Để xuất khẩu xe ngựa sang Nhật Bản',
+    ],
+    correctIndex: 0,
+    imageId: 'BG-CHINA-SIEGE',
+    backdropImageId: 'BG-CHINA-SIEGE',
+    relatedImageId: 'MAP-CN-SILKROAD',
+    lifelines: {
+      documentClue:
+        'Trước năm 221 TCN, mỗi nước chư hầu dùng một kiểu chữ, tiền xu, cân đong và khổ đường xe khác nhau — xe nước này không đi vừa vết bánh xe đường đất nước kia.',
+      chronologyGeoHint:
+        'Chính sách nổi tiếng trong sử sách: "Thư đồng văn, xa đồng quỹ" (Chữ cùng một kiểu, xe cùng một khổ trục).',
+    },
+    shortExplanation:
+      'Chuẩn hóa văn tự, tiền tệ, đo lường và khổ trục xe ("thư đồng văn, xa đồng quỹ") giúp hợp nhất hành chính, kinh tế và giao thông của một đế chế rộng lớn.',
+    deepDive: {
+      whyCorrect:
+        'Chinh phục bằng quân sự chỉ là bước đầu; để một lãnh thổ rộng lớn từng chia cắt suốt hàng trăm năm không tan rã trở lại, bộ máy trung ương bắt buộc phải thống nhất "hệ điều hành" xã hội. Cùng một hệ chữ viết giúp sắc lệnh từ Hàm Dương đọc hiểu được ở mọi địa phương bất kể phương ngữ nói khác nhau; cùng khổ trục xe giúp xe lương và xe quân sự chạy xuyên suốt đường cái quan.',
+      wrongOptionsContrast:
+        'Sáu nước thời Chiến Quốc đều có hệ chữ viết phát triển rực rỡ nhưng khác biệt nhau; chính sách chuẩn hóa nhằm tăng hiệu quả quản trị và giao thương nội địa.',
+      causalChain: {
+        cause: 'Hơn 500 năm chia cắt thời Xuân Thu – Chiến Quốc tạo ra hàng chục chuẩn chữ viết, tiền tệ và đo lường rời rạc.',
+        decisionOrTurningPoint:
+          '221 TCN: Thừa tướng Lý Tư và Tần Thủy Hoàng thực thi chuẩn hóa toàn quốc về văn tự (Tiểu triện), tiền đồng (Bán lạng) và giao thông.',
+        longTermImpact:
+          'Tạo nền tảng văn hóa – hành chính thống nhất kéo dài suốt hai thiên niên kỷ lịch sử Trung Hoa.',
+      },
+      sources: [
+        'Tư Mã Thiên, "Sử ký — Tần Thủy Hoàng bản kỷ"',
+      ],
+      followUpSuggestions: [
+        'Vì sao nhà Tần thống nhất thành công nhưng lại sụp đổ rất nhanh chỉ sau 15 năm?',
+        'Vai trò của chữ viết thống nhất đối với việc truyền bá văn hóa Đông Á lớn đến mức nào?',
+      ],
+    },
+  },
+  {
+    id: 'q-jp-edo-castle',
+    categoryId: 'japan',
+    lessonId: 'lesson-japan-edo',
+    difficulty: 'medium',
+    eventTitle: 'Thành cổ Nhật Bản & Mạc phủ Tokugawa',
+    era: 'Thời Edo · 1603 – 1868',
+    question:
+      'Quan sát kiến trúc thành cổ phong kiến Nhật Bản trên nền đá cao: Bên cạnh hệ thống thành trì kiên cố, Mạc phủ Tokugawa đã áp dụng biện pháp chính trị thông minh nào để duy trì hơn 260 năm hòa bình nội địa?',
+    options: [
+      'Chính sách "Tham cần giao đại" (Sankin-kōtai), buộc các lãnh chúa Daimyo định kỳ đến chầu ở Edo và để gia đình ở lại thủ đô',
+      'Xóa bỏ hoàn toàn các lãnh địa và trao toàn quyền cho thương nhân châu Âu',
+      'Cấm xây dựng trường học trên toàn lãnh thổ Nhật Bản',
+      'Di dời thủ đô Nhật Bản sang đảo Java',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-JP-CASTLE',
+    backdropImageId: 'BG-INK-CAVALRY',
+    relatedImageId: 'PLATE-JP-CASTLE',
+    lifelines: {
+      documentClue:
+        'Biện pháp này vừa giám sát lòng trung thành của các lãnh chúa địa phương, vừa khiến họ tiêu tốn tài chính vào việc đi lại và duy trì dinh thự tại Edo nên khó tích tụ binh lực nổi loạn.',
+      chronologyGeoHint:
+        'Áp dụng từ thế kỷ XVII dưới thời Tướng quân Tokugawa Iemitsu tại kinh đô Edo (Tokyo ngày nay).',
+    },
+    shortExplanation:
+      'Chế độ "Tham cần giao đại" (Sankin-kōtai) kiểm soát các lãnh chúa địa phương, ngăn nội chiến đồng thời vô tình thúc đẩy mạnh mẽ hệ thống đường bộ, thương mại và đô thị hóa Edo.',
+    deepDive: {
+      whyCorrect:
+        'Sau hàng trăm năm nội chiến đẫm máu thời Sengoku, bài toán sống còn của Mạc phủ Tokugawa là ngăn các Daimyo hùng mạnh nổi dậy mà không cần liên tục dùng vũ lực. Sankin-kōtai vừa giữ vợ con Daimyo ở Edo làm bảo đảm chính trị, vừa tiêu hao ngân khố quân sự của họ vào chi phí hành trình rầm rộ — biến tiềm năng chiến tranh thành dòng tiền nuôi sống mạng lưới trạm dịch, quán trọ và thương nhân khắp nước Nhật.',
+      wrongOptionsContrast:
+        'Thời Edo thực hiện kiểm soát ngoại thương chặt chẽ (Sakoku), không trao quyền cho châu Âu; trái lại giáo dục (trường chùa Terakoya) phát triển rất rộng rãi.',
+      causalChain: {
+        cause: 'Nguy cơ các lãnh chúa địa phương nổi dậy tái diễn nội chiến sau trận Sekigahara (1600).',
+        decisionOrTurningPoint:
+          'Luật hóa chế độ Sankin-kōtai cùng quy định "Nhất quốc nhất thành" (mỗi phiên chỉ giữ một tòa thành chính).',
+        longTermImpact:
+          'Tạo hơn 260 năm hòa bình, biến Edo thành một trong những thành phố đông dân nhất thế giới thế kỷ XVIII và tạo nền móng cho Minh Trị Duy Tân.',
+      },
+      sources: [
+        'Andrew Gordon, "A Modern History of Japan", Oxford University Press (2019)',
+      ],
+      followUpSuggestions: [
+        'Vì sao Nhật Bản thời Minh Trị (1868) lại hiện đại hóa nhanh hơn nhiều quốc gia châu Á khác cùng thời?',
+        'Vì sao nền đá thành cổ Nhật Bản thường có độ cong thoai thoải hình chiếc quạt?',
+      ],
+    },
+  },
+  {
+    id: 'q-inv-gutenberg',
+    categoryId: 'inventions',
+    lessonId: 'lesson-europe-inventions',
+    difficulty: 'easy',
+    eventTitle: 'Cách mạng In ấn Gutenberg',
+    era: 'Khoảng 1450 · Mainz, Đức',
+    question:
+      'Quan sát bộ khuôn chữ in rời trên bàn trưng bày bảo tàng: Vì sao máy in chữ rời kim loại của Johannes Gutenberg (khoảng 1450) được coi là chất xúc tác vĩ đại nhất cho thời Phục Hưng và Cách mạng Khoa học?',
+    options: [
+      'Giảm mạnh giá thành và thời gian sản xuất sách, giúp tri thức khoa học – tư tưởng lan truyền rộng rãi vượt khỏi độc quyền của thiểu số',
+      'Vì đây là phát minh đầu tiên trên thế giới tạo ra giấy từ vỏ cây',
+      'Vì máy in chạy bằng động cơ điện một chiều ngay từ thế kỷ XV',
+      'Vì máy in chỉ được dùng để in tiền giấy cho Đế chế La Mã',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-INV-ARCHIVE',
+    backdropImageId: 'BG-SEA-CAVE',
+    relatedImageId: 'MAP-EU-DISCOVERY',
+    lifelines: {
+      documentClue:
+        'Trước Gutenberg, chép tay một cuốn Kinh Thánh mất khoảng một năm; sau Gutenberg, trong vòng 50 năm châu Âu đã in hơn 15–20 triệu bản sách!',
+      chronologyGeoHint:
+        'Giữa thế kỷ XV tại Đức; giấy được phát minh ở Trung Quốc từ thời Hán (105 SCN), còn điện lực chỉ xuất hiện thế kỷ XIX.',
+    },
+    shortExplanation:
+      'Kỹ thuật đúc chữ rời kim loại kết hợp máy ép giúp nhân bản sách nhanh, rẻ và chính xác, tạo nên cuộc bùng nổ tri thức và tranh luận khoa học khắp châu Âu.',
+    deepDive: {
+      whyCorrect:
+        'Sự đột phá của Gutenberg không chỉ nằm ở chữ rời (Trung Quốc với Tất Thăng thế kỷ XI và Triều Tiên thế kỷ XIII đã có chữ rời đất nung và kim loại), mà ở hệ thống đồng bộ phù hợp với bảng chữ cái Latinh ít ký tự: khuôn đúc hợp kim chì-thiếc-antimon chính xác, mực gốc dầu bám kim loại và máy ép cơ học. Khi sách rẻ hơn hàng chục lần, nhà khoa học có thể đối chiếu, phản biện và kế thừa công trình của nhau thay vì làm lại từ đầu.',
+      wrongOptionsContrast:
+        'Giấy có nguồn gốc từ Trung Quốc thời Hán; máy in Gutenberg vận hành hoàn toàn bằng sức tay cơ học, không có điện.',
+      causalChain: {
+        cause: 'Nhu cầu tri thức tăng mạnh tại các đại học và đô thị châu Âu thời Phục Hưng trong khi chép tay quá đắt đỏ và dễ sai sót.',
+        decisionOrTurningPoint:
+          'Khoảng 1450: Gutenberg hoàn thiện dây chuyền in chữ rời kim loại tại Mainz.',
+        longTermImpact:
+          'Thúc đẩy phong trào Nhân văn, Cải cách Tôn giáo, phổ biến chữ quốc ngữ châu Âu và Cách mạng Khoa học.',
+      },
+      historiographicalDebate:
+        'Sử học hiện đại luôn nhấn mạnh đóng góp tiên phong về nghề in khắc gỗ và chữ rời của Đông Á (Tất Thăng thời Tống năm 1040, sách Jikji của Triều Tiên năm 1377) bên cạnh cuộc cách mạng cơ khí hóa in ấn của Gutenberg.',
+      sources: [
+        'Elizabeth Eisenstein, "The Printing Press as an Agent of Change", Cambridge University Press',
+        'Gutenberg Museum Mainz Archives',
+      ],
+      followUpSuggestions: [
+        'Vì sao chữ rời phát minh sớm ở Trung Quốc và Triều Tiên nhưng lại bùng nổ đại trà nhanh hơn ở châu Âu thế kỷ XV?',
+        'Máy in đã tác động thế nào đến sự ra đời của khoa học thực nghiệm?',
+      ],
+    },
+  },
+  {
+    id: 'q-eu-discovery-map',
+    categoryId: 'europe',
+    lessonId: 'lesson-europe-inventions',
+    difficulty: 'medium',
+    eventTitle: 'Kỷ nguyên Phát kiến Địa lý (1488 – 1522)',
+    era: 'Cuối TK XV – Đầu TK XVI',
+    question:
+      'Quan sát bản đồ các tuyến hải trình thế kỷ XV–XVI: Động lực kinh tế – địa chính trị trực tiếp nào thúc đẩy Bồ Đào Nha và Tây Ban Nha mạo hiểm mở đường biển vượt đại dương tới phương Đông?',
+    options: [
+      'Tuyến đường bộ buôn gia vị và tơ lụa qua Trung Đông bị kiểm soát chặt và đánh thuế nặng sau khi Đế quốc Ottoman kiểm soát Constantinople (1453)',
+      'Châu Âu đã hoàn toàn cạn kiệt nguồn nước ngọt nên phải ra khơi tìm nước',
+      'Họ muốn tìm tuyến đường sắt xuyên Thái Bình Dương',
+      'Các vua châu Âu muốn di dời toàn bộ dân cư sang Nam Cực',
+    ],
+    correctIndex: 0,
+    imageId: 'MAP-EU-DISCOVERY',
+    backdropImageId: 'BG-SEA-WAVE',
+    relatedImageId: 'PLATE-INV-ARCHIVE',
+    lifelines: {
+      documentClue:
+        'Gia vị (tiêu, đinh hương, nhục đậu khấu) lúc bấy giờ quý như vàng vì dùng bảo quản thực phẩm và dược liệu; ai nắm được tuyến biển trực tiếp tới Ấn Độ và Đông Nam Á sẽ nắm nguồn lợi khổng lồ.',
+      chronologyGeoHint:
+        'Mốc lịch sử quan trọng ngay trước thời kỳ này: Constantinople thất thủ năm 1453.',
+    },
+    shortExplanation:
+      'Việc tuyến thương mại đường bộ qua Địa Trung Hải – Trung Đông trở nên đắt đỏ và bị độc quyền đã buộc các quốc gia ven Đại Tây Dương tìm hải trình trực tiếp tới châu Á.',
+    deepDive: {
+      whyCorrect:
+        'Ở châu Âu thế kỷ XV, gia vị từ Ấn Độ và quần đảo Maluku (Indonesia) phải đi qua nhiều trung gian Ả Rập, Ottoman và thương nhân Venice, khiến giá đội lên hàng chục lần. Bồ Đào Nha và Tây Ban Nha nằm ở rìa Tây châu Âu lại sẵn kỹ thuật đóng tàu Caravel, la bàn và thước Astrolabe nên đã chọn hướng đột phá ra đại dương — mở ra kỷ nguyên kết nối toàn cầu.',
+      wrongOptionsContrast:
+        'Đường sắt thế kỷ XIX chưa hề tồn tại; Nam Cực mãi đến năm 1820 mới được phát hiện.',
+      causalChain: {
+        cause: 'Ách tắc và chi phí trung gian quá cao trên tuyến thương mại gia vị truyền thống sau 1453.',
+        decisionOrTurningPoint:
+          'Bồ Đào Nha đi vòng châu Phi (Vasco da Gama 1498), Tây Ban Nha đi về phía Tây (Columbus 1492, Magellan 1519).',
+        longTermImpact:
+          'Kết nối năm châu lục, tạo ra "Trao đổi Columbus" về cây trồng – vật nuôi, đồng thời mở đầu thời kỳ thực dân hóa toàn cầu.',
+      },
+      sources: [
+        'Felipe Fernández-Armesto, "Pathfinders: A Global History of Exploration"',
+        'British Library Cartographic Archives',
+      ],
+      followUpSuggestions: [
+        '"Trao đổi Columbus" đã đưa những loại cây trồng nào từ châu Mỹ trở thành món ăn quen thuộc ở Việt Nam và châu Á?',
+        'Tàu Caravel có thiết kế cánh buồm gì đặc biệt giúp đi ngược gió tốt hơn tàu cổ?',
+      ],
+    },
+  },
+  {
+    id: 'q-wars-kadesh-chariot',
+    categoryId: 'wars',
+    lessonId: 'lesson-wars-chariots-cavalry',
+    difficulty: 'hard',
+    eventTitle: 'Chiến xa cổ đại & Trận Kadesh',
+    era: '1274 TCN · Cận Đông',
+    question:
+      'Quan sát hình ảnh chiến trường chiến xa cổ đại: Trận Kadesh (1274 TCN) giữa Ai Cập (Ramesses II) và Đế quốc Hittite nổi tiếng không chỉ vì quy mô hàng nghìn chiến xa, mà còn dẫn tới văn kiện lịch sử độc nhất nào?',
+    options: [
+      'Hòa ước Ai Cập – Hittite (1259 TCN) — hiệp ước hòa bình thành văn song phương cổ nhất thế giới còn lưu giữ đến nay',
+      'Hiến chương Liên Hợp Quốc tại San Francisco',
+      'Bản Tuyên ngôn Nhân quyền và Dân quyền của Pháp',
+      'Hiệp ước Bạch Đằng thời nhà Trần',
+    ],
+    correctIndex: 0,
+    imageId: 'BG-ANCIENT-CHARIOT',
+    backdropImageId: 'BG-ANCIENT-CHARIOT',
+    relatedImageId: 'PLATE-EG-GIZA',
+    lifelines: {
+      documentClue:
+        'Bản sao khắc chữ hình nêm của văn kiện này hiện được trưng bày trang trọng tại Trụ sở Liên Hợp Quốc ở New York như biểu tượng sớm nhất của ngoại giao hòa bình.',
+      chronologyGeoHint:
+        'Thời gian: thế kỷ XIII TCN, giữa hai siêu cường Thời đại Đồ đồng ở vùng Levant (Syria ngày nay).',
+    },
+    shortExplanation:
+      'Sau trận Kadesh bất phân thắng bại với tổn thất nặng nề, Ai Cập và Hittite đã ký Hòa ước Kadesh (1259 TCN) — hiệp ước hòa bình thành văn cổ nhất còn nguyên vẹn.',
+    deepDive: {
+      whyCorrect:
+        'Sau nhiều năm giằng co tốn kém ở Syria và trước mối đe dọa mới từ đế quốc Assyria đang trỗi dậy, cả Pharaoh Ramesses II lẫn vua Hattusili III đều nhận ra chiến tranh không thể tiêu diệt hoàn toàn đối phương. Họ ký kết Hòa ước 1259 TCN bằng cả tiếng Ai Cập và tiếng Akkadian (ngôn ngữ ngoại giao quốc tế lúc đó), cam kết không xâm lược, tương trợ phòng thủ và dẫn độ tội phạm.',
+      wrongOptionsContrast:
+        'Hiến chương LHQ (1945) và Tuyên ngôn Pháp (1789) diễn ra hơn 3.000 năm sau.',
+      causalChain: {
+        cause: 'Trận chiến xa khốc liệt tại Kadesh (1274 TCN) dẫn tới thế cân bằng kiệt sức giữa hai đế chế.',
+        decisionOrTurningPoint:
+          '1259 TCN: Ký kết Hòa ước Kadesh song ngữ trên bảng bạc và khắc trên tường đền Karnak.',
+        longTermImpact:
+          'Mở ra hàng thập kỷ hòa bình, hôn nhân ngoại giao và đặt nền móng cho luật pháp quốc tế cổ đại.',
+      },
+      sources: [
+        'Trevor Bryce, "The Kingdom of the Hittites", Oxford University Press',
+        'United Nations — Treaty of Kadesh Replica Exhibition',
+      ],
+      followUpSuggestions: [
+        'Vì sao cả Ai Cập lẫn Hittite trong các bản khắc cổ của mình đều tự nhận mình thắng ở trận Kadesh?',
+        'Chiến xa của Ai Cập (2 người) khác chiến xa của Hittite (3 người) ở điểm chiến thuật nào?',
+      ],
+    },
+  },
+  {
+    id: 'q-figures-tranhungdao',
+    categoryId: 'figures',
+    lessonId: 'lesson-figures-leadership',
+    difficulty: 'easy',
+    eventTitle: 'Hưng Đạo Đại Vương & Chiến thắng Bạch Đằng',
+    era: 'Nhà Trần · Thế kỷ XIII (1288)',
+    question:
+      'Trước kỵ binh Nguyên – Mông từng chinh phục khắp Á – Âu, chiến lược cốt lõi nào giúp quân dân nhà Trần dưới sự chỉ huy của Trần Hưng Đạo giành toàn thắng năm 1288?',
+    options: [
+      'Kết hợp "vườn không nhà trống", đánh vào đoàn thuyền lương hậu cần (Vân Đồn) và dụ địch vào trận địa cọc ngầm theo thủy triều sông Bạch Đằng',
+      'Đối đầu trực diện bằng kỵ binh nặng trên thảo nguyên rộng lớn suốt mùa đông',
+      'Xây tường thành đá cao 50 mét bao quanh toàn bộ bờ biển',
+      'Cầu viện đội tàu chiến từ Tây Ban Nha',
+    ],
+    correctIndex: 0,
+    imageId: 'BG-INK-CAVALRY',
+    backdropImageId: 'BG-INK-CAVALRY',
+    relatedImageId: 'PLATE-VN-DONGSON',
+    lifelines: {
+      documentClue:
+        'Chiến công của Trần Khánh Dư tại Vân Đồn đã đốt sạch đoàn thuyền lương của Trương Văn Hổ, khiến đại quân Thoát Hoan và Ô Mã Nhi rơi vào cảnh đói lương buộc phải rút quân.',
+      chronologyGeoHint:
+        'Năm 1288 (thế kỷ XIII); trận quyết chiến diễn ra trên cửa sông Bạch Đằng lợi dụng quy luật nước triều lên – xuống.',
+    },
+    shortExplanation:
+      'Nhà Trần tránh chỗ mạnh (kỵ binh xung kích) và đánh trúng chỗ yếu (hậu cần lương thực, thủy chiến địa hình sông nước), kết liễu địch bằng trận địa cọc Bạch Đằng.',
+    deepDive: {
+      whyCorrect:
+        'Kỵ binh Mông Cổ gần như vô địch trên bình nguyên thoáng nhưng gặp bất lợi lớn trong khí hậu nhiệt đới ẩm, địa hình sông rạch chằng chịt và đường tiếp tế xa xôi. Chủ trương rút khỏi Thăng Long thực hiện "thanh dã" (vườn không nhà trống) kết hợp tiêu diệt đoàn thuyền lương Vân Đồn đã bẻ gãy hoàn toàn khả năng bám trụ của địch, đẩy thủy quân Ô Mã Nhi vào cái bẫy thủy triều đã tính toán sẵn trên sông Bạch Đằng.',
+      wrongOptionsContrast:
+        'Đại Việt không đánh trận dàn hàng ngang trên thảo nguyên sở trường của địch, cũng không có sự liên hệ nào với Tây Ban Nha thế kỷ XIII.',
+      causalChain: {
+        cause: 'Quân Nguyên – Mông sang xâm lược lần thứ 3 (1287–1288) với quy mô lớn gồm cả bộ binh lẫn thủy quân chở lương.',
+        decisionOrTurningPoint:
+          'Triệt nguồn lương thực địch (thanh dã + thắng trận Vân Đồn) rồi nhử thủy quân rút lui vào bãi cọc Bạch Đằng lúc nước triều rút (9/4/1288).',
+        longTermImpact:
+          'Đập tan hoàn toàn mưu đồ xâm lược Đại Việt của đế chế Nguyên – Mông, giữ vững độc lập lâu dài.',
+      },
+      sources: [
+        'Ngô Sĩ Liên, "Đại Việt Sử ký Toàn thư — Kỷ nhà Trần"',
+      ],
+      followUpSuggestions: [
+        'Trận Bạch Đằng năm 1288 của Trần Hưng Đạo đã kế thừa và phát triển điều gì so với trận Bạch Đằng năm 938 của Ngô Quyền?',
+        'Hội nghị Diên Hồng mang ý nghĩa chính trị – xã hội đặc biệt gì trong lịch sử Việt Nam?',
+      ],
+    },
+  },
+  {
+    id: 'q-rev-industrial-watt',
+    categoryId: 'revolutions',
+    lessonId: 'lesson-revolutions-industrial',
+    difficulty: 'medium',
+    eventTitle: 'Cách mạng Công nghiệp lần thứ nhất',
+    era: 'Cuối TK XVIII · Anh',
+    question:
+      'Trong Cách mạng Công nghiệp lần thứ nhất, cải tiến động cơ hơi nước của James Watt (1769–1784) tạo ra bước ngoặt quyết định nào cho vị trí và quy mô của các nhà máy?',
+    options: [
+      'Giải phóng nhà máy khỏi sự phụ thuộc vào sức nước bên bờ sông, cho phép đặt xí nghiệp tại đô thị, gần mỏ than và cảng biển với hiệu suất cao',
+      'Giúp tàu vũ trụ bay lên Mặt Trăng vào năm 1789',
+      'Thay thế hoàn toàn than đá bằng năng lượng mặt trời',
+      'Xóa bỏ hoàn toàn nhu cầu vận tải đường sắt',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-INV-ARCHIVE',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'PLATE-INV-ARCHIVE',
+    lifelines: {
+      documentClue:
+        'Trước James Watt, máy dệt chạy bằng guồng nước nên nhà máy bắt buộc phải dựng ven suối thác ở vùng nông thôn hẻo lánh.',
+      chronologyGeoHint:
+        'Nửa sau thế kỷ XVIII tại Anh — thời kỳ động lực chủ đạo là than đá và hơi nước.',
+    },
+    shortExplanation:
+      'Động cơ hơi nước cải tiến với bình ngưng tụ tách biệt và chuyển động quay giúp đặt nhà máy ở bất cứ đâu có than đá, kích hoạt đô thị hóa và cơ giới hóa giao thông.',
+    deepDive: {
+      whyCorrect:
+        'Máy hơi nước sơ khai của Thomas Newcomen (1712) rất tốn than và chỉ bơm được nước thẳng đứng trong hầm mỏ. Khi James Watt tách riêng bình ngưng để giữ xi-lanh luôn nóng (tiết kiệm ~75% than) và thêm cơ cấu biến chuyển động tịnh tiến thành chuyển động quay tròn, động cơ hơi nước lập tức trở thành "trái tim" vận hành máy dệt, luyện kim, tàu thủy và đầu máy xe lửa.',
+      wrongOptionsContrast:
+        'Động cơ hơi nước ngược lại đã khai sinh ngành đường sắt và đẩy mạnh tiêu thụ than đá; tàu vũ trụ chỉ xuất hiện giữa thế kỷ XX.',
+      causalChain: {
+        cause: 'Ngành dệt may và khai thác than ở Anh cần nguồn cơ năng ổn định, không bị cạn nước mùa khô hay đóng băng mùa đông.',
+        decisionOrTurningPoint:
+          'James Watt kết hợp với nhà đầu tư Matthew Boulton thương mại hóa động cơ hơi nước quay tròn.',
+        longTermImpact:
+          'Mở kỷ nguyên sản xuất công nghiệp đại trà, hình thành đô thị công nghiệp và tái cấu trúc kinh tế toàn cầu.',
+      },
+      sources: [
+        'Robert C. Allen, "The Industrial Revolution: A Very Short Introduction", Oxford University Press',
+      ],
+      followUpSuggestions: [
+        'Vì sao Cách mạng Công nghiệp lại khởi phát đầu tiên ở nước Anh chứ không phải Pháp hay Trung Quốc thế kỷ XVIII?',
+        'Cách mạng Công nghiệp đã thay đổi khái niệm "thời gian làm việc" của con người như thế nào?',
+      ],
+    },
+  },
+  {
+    id: 'q-eu-renaissance-humanism',
+    categoryId: 'europe',
+    lessonId: 'lesson-europe-renaissance',
+    difficulty: 'easy',
+    eventTitle: 'Phong trào Phục Hưng (Renaissance)',
+    era: 'Thế kỷ XIV – XVI · Ý',
+    question:
+      'Tinh thần cốt lõi của Chủ nghĩa Nhân văn (Humanism) trong thời kỳ Phục Hưng khởi phát tại nước Ý là gì?',
+    options: [
+      'Đề cao giá trị, trí tuệ, khả năng sáng tạo của con người và khuyến khích quan sát thực nghiệm, kế thừa tinh hoa cổ điển Hy Lạp – La Mã',
+      'Từ bỏ hoàn toàn nghệ thuật hội họa và âm nhạc',
+      'Đóng cửa tất cả các trường đại học tại châu Âu',
+      'Cấm dịch sách từ tiếng Hy Lạp cổ đại',
+    ],
+    correctIndex: 0,
+    imageId: 'PLATE-INV-ARCHIVE',
+    backdropImageId: 'BG-SEA-WAVE',
+    relatedImageId: 'PLATE-GR-PARTHENON',
+    lifelines: {
+      documentClue:
+        'Tên gọi "Renaissance" nghĩa là "Tái sinh" — tái sinh niềm tin vào lý trí con người và vẻ đẹp cân đối của văn minh cổ đại.',
+      chronologyGeoHint:
+        'Bắt đầu từ thế kỷ XIV tại Florence (Ý), tiêu biểu với Leonardo da Vinci, Michelangelo và Galileo.',
+    },
+    shortExplanation:
+      'Chủ nghĩa Nhân văn Phục Hưng tôn vinh phẩm giá, tư duy độc lập và óc quan sát khoa học của con người, mở đường cho nghệ thuật và khoa học hiện đại.',
+    deepDive: {
+      whyCorrect:
+        'Tại các đô thị thương mại năng động như Florence, Venice, tầng lớp thị dân mới khao khát tri thức thực tế về giải phẫu, phối cảnh hình học, toán học thương mại và đạo đức công dân. Việc tìm lại và dịch rộng rãi các tác phẩm Hy Lạp – La Mã cổ đại giúp các nghệ sĩ và học giả không chỉ sao chép quá khứ mà còn bứt phá sang phương pháp thực nghiệm khoa học.',
+      wrongOptionsContrast:
+        'Thời Phục Hưng chính là thời kỳ bùng nổ rực rỡ nhất của hội họa, điêu khắc, dịch thuật và các trường đại học châu Âu.',
+      causalChain: {
+        cause: 'Sự phồn thịnh của các thành bang thương mại Ý và luồng học giả mang bản thảo cổ đại hội tụ về Tây Âu.',
+        decisionOrTurningPoint:
+          'Nghệ sĩ và học giả chuyển sang quan sát tự nhiên trực tiếp, dùng phối cảnh toán học và thực nghiệm.',
+        longTermImpact:
+          'Đặt nền tảng trực tiếp cho Cách mạng Khoa học thế kỷ XVII và tư tưởng tự do học thuật.',
+      },
+      sources: [
+        'Jacob Burckhardt, "The Civilization of the Renaissance in Italy"',
+      ],
+      followUpSuggestions: [
+        'Gia tộc Medici tại Florence đã bảo trợ nghệ thuật như thế nào để biến Florence thành cái nôi Phục Hưng?',
+        'Nghệ thuật vẽ phối cảnh một điểm tụ đã thay đổi cách con người nhìn không gian ra sao?',
+      ],
+    },
+  },
+];

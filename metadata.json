@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "HISTORY QUEST",
+  "description": "Nền tảng khám phá lịch sử tương tác cao cấp kết hợp bảo tàng kỹ thuật số, thư viện hình ảnh lịch sử và trò chơi giáo dục.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

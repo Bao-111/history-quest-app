@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, learning preferences, progression stats, and unlocked badges for HISTORY QUEST.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "avatarPreset": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "ageGroup": {
+          "type": "string",
+          "enum": ["under-15", "15-22", "23-40", "40+"]
+        },
+        "knowledgeLevel": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced", "scholar"]
+        },
+        "interests": {
+          "type": "array",
+          "description": "List of preferred historical category IDs (max 12)"
+        },
+        "challengeDifficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard", "adaptive"]
+        },
+        "recommendedDifficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"]
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "totalGamesPlayed": {
+          "type": "integer"
+        },
+        "totalCorrectAnswers": {
+          "type": "integer"
+        },
+        "totalQuestionsAnswered": {
+          "type": "integer"
+        },
+        "bestStreak": {
+          "type": "integer"
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "List of completed lesson IDs (max 100)"
+        },
+        "unlockedBadges": {
+          "type": "array",
+          "description": "List of unlocked badge IDs (max 50)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "avatarPreset",
+        "ageGroup",
+        "knowledgeLevel",
+        "interests",
+        "challengeDifficulty",
+        "recommendedDifficulty",
+        "onboardingCompleted",
+        "xp",
+        "level",
+        "totalGamesPlayed",
+        "totalCorrectAnswers",
+        "totalQuestionsAnswered",
+        "bestStreak",
+        "completedLessonIds",
+        "unlockedBadges",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "Completed historical challenge session owned by a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["arena", "timeline", "detective", "blitz60", "artifact"]
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"]
+        },
+        "score": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "lifelinesUsed": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "mode",
+        "topicId",
+        "difficulty",
+        "score",
+        "correctCount",
+        "totalQuestions",
+        "xpEarned",
+        "durationSeconds",
+        "lifelinesUsed",
+        "createdAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Personal bookmark or study reflection saved by a user for a lesson, question, or artifact.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["lesson", "question", "artifact"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "targetType",
+        "targetId",
+        "title",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile and progression record for each authenticated HISTORY QUEST explorer."
+    },
+    "/users/{userId}/gameSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Immutable history of completed game sessions belonging to the parent user."
+    },
+    "/users/{userId}/studyNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Personal study bookmarks and historical deep-dive notes saved by the parent user."
+    }
+  }
+}

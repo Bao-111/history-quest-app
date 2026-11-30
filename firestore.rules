@@ -1,0 +1,270 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net — default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidStringList(list, maxLen) {
+      return list is list
+        && list.size() <= maxLen
+        && (list.size() == 0 || (list[0] is string && list[0].size() >= 1 && list[0].size() <= 64));
+    }
+
+    function isValidAgeGroup(val) {
+      return val is string && val in ['under-15', '15-22', '23-40', '40+'];
+    }
+
+    function isValidKnowledgeLevel(val) {
+      return val is string && val in ['beginner', 'intermediate', 'advanced', 'scholar'];
+    }
+
+    function isValidChallengeDifficulty(val) {
+      return val is string && val in ['easy', 'medium', 'hard', 'adaptive'];
+    }
+
+    function isValidRecommendedDifficulty(val) {
+      return val is string && val in ['easy', 'medium', 'hard'];
+    }
+
+    function isValidGameMode(val) {
+      return val is string && val in ['arena', 'timeline', 'detective', 'blitz60', 'artifact'];
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'email', 'displayName', 'avatarPreset',
+          'ageGroup', 'knowledgeLevel', 'interests',
+          'challengeDifficulty', 'recommendedDifficulty',
+          'onboardingCompleted', 'xp', 'level',
+          'totalGamesPlayed', 'totalCorrectAnswers',
+          'totalQuestionsAnswered', 'bestStreak',
+          'completedLessonIds', 'unlockedBadges',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'avatarPreset',
+          'ageGroup', 'knowledgeLevel', 'interests',
+          'challengeDifficulty', 'recommendedDifficulty',
+          'onboardingCompleted', 'xp', 'level',
+          'totalGamesPlayed', 'totalCorrectAnswers',
+          'totalQuestionsAnswered', 'bestStreak',
+          'completedLessonIds', 'unlockedBadges',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.avatarPreset is string && data.avatarPreset.size() >= 1 && data.avatarPreset.size() <= 40
+        && isValidAgeGroup(data.ageGroup)
+        && isValidKnowledgeLevel(data.knowledgeLevel)
+        && isValidStringList(data.interests, 12)
+        && isValidChallengeDifficulty(data.challengeDifficulty)
+        && isValidRecommendedDifficulty(data.recommendedDifficulty)
+        && data.onboardingCompleted is bool
+        && data.xp is int && data.xp >= 0 && data.xp <= 10000000
+        && data.level is int && data.level >= 1 && data.level <= 100
+        && data.totalGamesPlayed is int && data.totalGamesPlayed >= 0 && data.totalGamesPlayed <= 100000
+        && data.totalCorrectAnswers is int && data.totalCorrectAnswers >= 0 && data.totalCorrectAnswers <= 1000000
+        && data.totalQuestionsAnswered is int && data.totalQuestionsAnswered >= 0 && data.totalQuestionsAnswered <= 1000000
+        && data.totalCorrectAnswers <= data.totalQuestionsAnswered
+        && data.bestStreak is int && data.bestStreak >= 0 && data.bestStreak <= 10000
+        && isValidStringList(data.completedLessonIds, 100)
+        && isValidStringList(data.unlockedBadges, 50)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGameSession(data) {
+      return data.keys().hasAll([
+          'uid', 'mode', 'topicId', 'difficulty',
+          'score', 'correctCount', 'totalQuestions',
+          'xpEarned', 'durationSeconds', 'lifelinesUsed', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'mode', 'topicId', 'difficulty',
+          'score', 'correctCount', 'totalQuestions',
+          'xpEarned', 'durationSeconds', 'lifelinesUsed', 'createdAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && isValidGameMode(data.mode)
+        && data.topicId is string && data.topicId.size() >= 1 && data.topicId.size() <= 64
+        && isValidRecommendedDifficulty(data.difficulty)
+        && data.score is int && data.score >= 0 && data.score <= 100000
+        && data.correctCount is int && data.correctCount >= 0 && data.correctCount <= 500
+        && data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 500
+        && data.correctCount <= data.totalQuestions
+        && data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 10000
+        && data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 7200
+        && data.lifelinesUsed is int && data.lifelinesUsed >= 0 && data.lifelinesUsed <= 20
+        && data.createdAt is timestamp;
+    }
+
+    function isValidStudyNote(data) {
+      return data.keys().hasAll([
+          'uid', 'targetType', 'targetId', 'title', 'note', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'targetType', 'targetId', 'title', 'note', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.targetType is string && data.targetType in ['lesson', 'question', 'artifact']
+        && data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 80
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.note is string && data.note.size() <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Collection: users/{userId} (Strict PII Isolation)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().xp == 0
+        && incoming().level == 1
+        && incoming().totalGamesPlayed == 0
+        && incoming().totalCorrectAnswers == 0
+        && incoming().totalQuestionsAnswered == 0
+        && incoming().bestStreak == 0;
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Complete Onboarding or Update Profile Preferences
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'avatarPreset', 'ageGroup', 'knowledgeLevel',
+            'interests', 'challengeDifficulty', 'onboardingCompleted', 'updatedAt'
+          ])
+          ||
+          // Action 2: Record Lesson Completion & Progression
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'completedLessonIds', 'xp', 'level', 'unlockedBadges', 'updatedAt'
+            ])
+            && incoming().xp >= existing().xp
+            && incoming().xp <= existing().xp + 500
+          )
+          ||
+          // Action 3: Record Game Session Progression & Adaptive Difficulty
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'xp', 'level', 'totalGamesPlayed', 'totalCorrectAnswers',
+              'totalQuestionsAnswered', 'bestStreak', 'recommendedDifficulty',
+              'unlockedBadges', 'updatedAt'
+            ])
+            && incoming().xp >= existing().xp
+            && incoming().xp <= existing().xp + 2500
+            && incoming().totalGamesPlayed == existing().totalGamesPlayed + 1
+            && incoming().totalQuestionsAnswered >= existing().totalQuestionsAnswered
+            && incoming().totalCorrectAnswers >= existing().totalCorrectAnswers
+          )
+        );
+
+      allow delete: if false;
+
+      // 5. Subcollection: users/{userId}/gameSessions/{sessionId}
+      match /gameSessions/{sessionId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(sessionId)
+          && isOwner(userId);
+
+        allow list: if isSignedIn()
+          && isOwner(userId)
+          && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(sessionId)
+          && isOwner(userId)
+          && isValidGameSession(incoming())
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // 6. Subcollection: users/{userId}/studyNotes/{noteId}
+      match /studyNotes/{noteId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(noteId)
+          && isOwner(userId);
+
+        allow list: if isSignedIn()
+          && isOwner(userId)
+          && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(noteId)
+          && isOwner(userId)
+          && isValidStudyNote(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(noteId)
+          && isOwner(userId)
+          && isValidStudyNote(incoming())
+          && incoming().uid == existing().uid
+          && incoming().targetType == existing().targetType
+          && incoming().targetId == existing().targetId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'note', 'updatedAt']);
+
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(noteId)
+          && isOwner(userId);
+      }
+    }
+  }
+}
