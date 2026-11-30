@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { LogOut, MailCheck, Menu, RefreshCw, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { QuickAiBar } from './QuickAiBar';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Khám phá', end: true },
@@ -193,6 +194,8 @@ export function AppShell() {
           <p>Tư liệu biên soạn đối chiếu từ UNESCO, Bảo tàng Lịch sử Quốc gia & học thuật quốc tế</p>
         </div>
       </footer>
+
+      <QuickAiBar />
     </div>
   );
 }

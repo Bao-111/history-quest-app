@@ -24,6 +24,8 @@ interface ArenaQuizGameProps {
   topicId: string;
   difficulty: ConcreteDifficulty;
   onExit: () => void;
+  customQuestions?: QuizQuestion[];
+  customTopicLabel?: string;
 }
 
 interface AnsweredLog {
@@ -41,10 +43,21 @@ function shuffle<T>(arr: T[]): T[] {
   return copy;
 }
 
-export function ArenaQuizGame({ variant, topicId, difficulty, onExit }: ArenaQuizGameProps) {
+export function ArenaQuizGame({
+  variant,
+  topicId,
+  difficulty,
+  onExit,
+  customQuestions,
+  customTopicLabel,
+}: ArenaQuizGameProps) {
   const { recordGameResult } = useAuth();
+  const [replaySeed, setReplaySeed] = useState(0);
 
   const questionDeck = useMemo(() => {
+    if (customQuestions && customQuestions.length > 0) {
+      return customQuestions;
+    }
     let pool = QUIZ_QUESTIONS.filter((q) => topicId === 'all' || q.categoryId === topicId);
     if (pool.length < 4) {
       // Top up from full bank while prioritizing chosen topic first
@@ -56,7 +69,7 @@ export function ArenaQuizGame({ variant, topicId, difficulty, onExit }: ArenaQui
     const rest = shuffle(pool.filter((q) => q.difficulty !== difficulty));
     const ordered = [...matching, ...rest];
     return variant === 'arena' ? ordered.slice(0, Math.min(8, ordered.length)) : ordered;
-  }, [topicId, difficulty, variant]);
+  }, [customQuestions, topicId, difficulty, variant, replaySeed]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -100,7 +113,7 @@ export function ArenaQuizGame({ variant, topicId, difficulty, onExit }: ArenaQui
         const durationSeconds = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
         const res = await recordGameResult({
           mode: variant,
-          topicId,
+          topicId: customQuestions?.length ? 'ai-custom' : topicId,
           difficulty,
           score: finalScore,
           correctCount,
@@ -231,6 +244,69 @@ export function ArenaQuizGame({ variant, topicId, difficulty, onExit }: ArenaQui
     setLifelinesUsedCount((c) => c + 1);
   };
 
+  const handleReplay = () => {
+    setReplaySeed((s) => s + 1);
+    setCurrentIndex(0);
+    setScore(0);
+    setStreak(0);
+    setMaxStreak(0);
+    setSelectedOption(null);
+    setAnswered(false);
+    setTimeLeft(variant === 'arena' ? 35 : 60);
+    setFinished(false);
+    setLogs([]);
+    setEliminatedIndices([]);
+    setShowDocClue(false);
+    setShowGeoHint(false);
+    setFiftyRemaining(variant === 'arena' ? 2 : 1);
+    setClueRemaining(variant === 'arena' ? 2 : 1);
+    setGeoRemaining(variant === 'arena' ? 2 : 1);
+    setTimeBoostRemaining(1);
+    setLifelinesUsedCount(0);
+    setSavedBadges([]);
+    setSavedRecommendation(null);
+    startedAtRef.current = Date.now();
+    savedOnceRef.current = false;
+  };
+
+  // Keyboard shortcuts for minimal-click gameplay (1-4 / A-D to pick, Enter/Space to advance, H for 50/50)
+  useEffect(() => {
+    if (finished) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const key = e.key.toLowerCase();
+      if (!answered) {
+        const keyMap: Record<string, number> = {
+          '1': 0,
+          a: 0,
+          '2': 1,
+          b: 1,
+          '3': 2,
+          c: 2,
+          '4': 3,
+          d: 3,
+        };
+        if (key in keyMap) {
+          e.preventDefault();
+          handleSelectOption(keyMap[key]);
+          return;
+        }
+        if (key === 'h') {
+          e.preventDefault();
+          useFiftyFifty();
+        }
+      } else if (variant === 'arena' && (key === 'enter' || key === ' ')) {
+        e.preventDefault();
+        handleNextQuestion();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
   // === RESULTS SCREEN ===
   if (finished) {
     const correctCount = logs.filter((l) => l.isCorrect).length;
@@ -252,14 +328,23 @@ export function ArenaQuizGame({ variant, topicId, difficulty, onExit }: ArenaQui
                 </h2>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={onExit}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Chọn thử thách khác
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleReplay}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#101827] hover:bg-[#1e2638] text-[#F0D08A] border border-[#C6A15B]/55 font-bold text-sm cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                Chơi lại ngay
+              </button>
+              <button
+                type="button"
+                onClick={onExit}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer"
+              >
+                Chọn thử thách khác
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -393,6 +478,7 @@ export function ArenaQuizGame({ variant, topicId, difficulty, onExit }: ArenaQui
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#806744]/35 pb-4">
           <div className="flex items-center gap-4 text-xs font-mono">
             <span className="font-bold text-[#F0D08A]">
+              {customTopicLabel ? `AI: ${customTopicLabel} · ` : ''}
               {variant === 'arena'
                 ? `CÂU ${currentIndex + 1} / ${questionDeck.length}`
                 : `ĐÃ TRẢ LỜI: ${logs.length}`}
@@ -401,6 +487,9 @@ export function ArenaQuizGame({ variant, topicId, difficulty, onExit }: ArenaQui
             <span className="text-[#FFFFFF] font-semibold tabular-nums">ĐIỂM: {score}</span>
             <span aria-hidden="true" className="text-[#806744]">·</span>
             <span className="text-[#C6A15B] tabular-nums">CHUỖI: {streak}</span>
+            <span className="hidden xl:inline text-[11px] text-[#F4F0E7]/50 font-sans">
+              (Phím tắt: 1–4 chọn · H 50/50 · Enter tiếp)
+            </span>
           </div>
 
           <div className="flex items-center gap-3">

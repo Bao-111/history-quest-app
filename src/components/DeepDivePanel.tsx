@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BookOpen, BookmarkCheck, BookmarkPlus, ChevronDown, ChevronUp, Compass, Loader2, Send } from 'lucide-react';
 import type { DeepDiveAnalysis } from '../types/history';
 import { useAuth } from '../contexts/AuthContext';
+import { safePostJson } from '../services/aiService';
 
 interface DeepDivePanelProps {
   targetType: 'lesson' | 'question' | 'artifact';
@@ -43,26 +44,29 @@ export function DeepDivePanel({
     setFollowUpInput(clean);
 
     try {
-      const res = await fetch('/api/deep-dive', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await safePostJson<{ answer?: string; error?: string }>(
+        '/api/deep-dive',
+        {
           topicTitle,
           era,
           questionPrompt,
           correctAnswer,
           historicalContext: `${deepDive.whyCorrect} ${deepDive.causalChain.cause} -> ${deepDive.causalChain.decisionOrTurningPoint} -> ${deepDive.causalChain.longTermImpact}`,
           userFollowUp: clean,
-        }),
-      });
-      const data = (await res.json()) as { answer?: string; error?: string };
-      if (!res.ok || !data.answer) {
+        },
+        'Không thể tải phân tích chuyên sâu vào lúc này.'
+      );
+      if (typeof data.answer !== 'string' || !data.answer.trim()) {
         setAiError(data.error || 'Không thể tải phân tích chuyên sâu vào lúc này.');
       } else {
-        setAiResponse(data.answer);
+        setAiResponse(data.answer.trim());
       }
-    } catch {
-      setAiError('Lỗi kết nối tới máy chủ phân tích lịch sử. Vui lòng thử lại sau.');
+    } catch (err) {
+      setAiError(
+        err instanceof Error
+          ? err.message
+          : 'Lỗi kết nối tới máy chủ phân tích lịch sử. Vui lòng thử lại sau.'
+      );
     } finally {
       setAiLoading(false);
     }

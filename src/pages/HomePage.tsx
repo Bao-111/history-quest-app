@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Clock, Compass, Search, Swords, Timer } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock, Compass, Search, Sparkles, Swords, Timer, Zap } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { HISTORICAL_CATEGORIES } from '../data/categories';
 import { getImageAsset } from '../data/imageRegistry';
 import { HISTORICAL_LESSONS } from '../data/lessons';
 import { QUIZ_QUESTIONS } from '../data/questions';
 import { HistoricalMedia } from '../components/HistoricalMedia';
+import { openQuickAiDrawer } from '../components/QuickAiBar';
 
 const GAME_PREVIEWS = [
   {
@@ -66,6 +67,11 @@ export function HomePage() {
       : effectiveDifficulty === 'hard'
         ? 'Học giả'
         : 'Tiêu chuẩn';
+
+  const preferredTopic = profile?.interests?.[0] || 'vietnam';
+  const nextUnreadLesson =
+    HISTORICAL_LESSONS.find((l) => !(profile?.completedLessonIds ?? []).includes(l.id)) ||
+    HISTORICAL_LESSONS[0];
 
   return (
     <div className="space-y-16">
@@ -151,6 +157,46 @@ export function HomePage() {
             <div className="p-4 rounded-xl bg-[#101827]/85 border border-[#806744]/40">
               <p className="text-xs text-[#C6A15B] font-medium">Độ khó đề xuất hiện tại</p>
               <p className="font-mono text-xl font-bold text-[#FFFFFF] mt-1">{difficultyLabel}</p>
+            </div>
+          </div>
+
+          {/* 1-Click Quick Action & AI Utilities Strip */}
+          <div className="mt-5 p-4 rounded-xl bg-[#101827]/90 border border-[#C6A15B]/40 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F0D08A] shrink-0">
+              <Zap className="w-4 h-4 text-[#C6A15B]" />
+              Thao tác nhanh 1 chạm
+            </span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                to={`/arena?mode=arena&topic=${preferredTopic}`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] text-xs font-bold transition-colors whitespace-nowrap"
+              >
+                <Swords className="w-3.5 h-3.5" />
+                Chơi ngay theo sở thích
+              </Link>
+              <Link
+                to={`/library?lesson=${nextUnreadLesson.id}`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#171C29] hover:bg-[#1e2638] text-[#F4F0E7] border border-[#806744]/55 text-xs font-semibold transition-colors whitespace-nowrap"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-[#C6A15B]" />
+                Học tiếp: {nextUnreadLesson.title.slice(0, 28)}…
+              </Link>
+              <button
+                type="button"
+                onClick={() => openQuickAiDrawer({ tab: 'quiz' })}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#171C29] hover:bg-[#1e2638] text-[#F0D08A] border border-[#C6A15B]/55 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#C6A15B]" />
+                Tạo Quiz AI theo chủ đề
+              </button>
+              <button
+                type="button"
+                onClick={() => openQuickAiDrawer({ tab: 'assist' })}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#171C29] hover:bg-[#1e2638] text-[#F4F0E7] border border-[#806744]/55 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#C6A15B]" />
+                Hỏi Trợ lý Sử học AI
+              </button>
             </div>
           </div>
         </div>

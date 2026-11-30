@@ -2,16 +2,22 @@ import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
+  BookmarkCheck,
+  BookmarkPlus,
   CheckCircle2,
   Clock,
   FileText,
   Landmark,
-  Search,
-  Sun,
+  Loader2,
   Moon,
+  Search,
+  Sparkles,
+  Sun,
   Swords,
   Users,
+  Zap,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { HISTORICAL_CATEGORIES, getCategoryById } from '../data/categories';
@@ -19,11 +25,12 @@ import { getImageAsset } from '../data/imageRegistry';
 import { HISTORICAL_LESSONS } from '../data/lessons';
 import { HistoricalMedia } from '../components/HistoricalMedia';
 import { DeepDivePanel } from '../components/DeepDivePanel';
+import { requestLessonToolkit, type LessonToolkitAction } from '../services/aiService';
 import type { ConcreteDifficulty, HistoricalLesson } from '../types/history';
 
 export function LibraryPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { profile, completeLesson } = useAuth();
+  const { profile, completeLesson, saveStudyNote } = useAuth();
 
   const activeCategory = searchParams.get('category') || 'all';
   const activeLessonId = searchParams.get('lesson') || '';
@@ -34,12 +41,36 @@ export function LibraryPage() {
   const [completing, setCompleting] = useState(false);
   const [completionToast, setCompletionToast] = useState<string | null>(null);
 
+  // 1-click AI Lesson Toolkit state
+  const [toolkitLoading, setToolkitLoading] = useState<LessonToolkitAction | null>(null);
+  const [toolkitResult, setToolkitResult] = useState<{
+    action: LessonToolkitAction;
+    title: string;
+    content: string;
+    noteDraft: string;
+  } | null>(null);
+  const [toolkitError, setToolkitError] = useState<string | null>(null);
+  const [toolkitSaving, setToolkitSaving] = useState(false);
+  const [toolkitSaved, setToolkitSaved] = useState(false);
+
   const seaBackdrop = getImageAsset('BG-SEA-WAVE');
 
   const selectedLesson: HistoricalLesson | undefined = useMemo(
     () => HISTORICAL_LESSONS.find((l) => l.id === activeLessonId),
     [activeLessonId]
   );
+
+  const nextUnreadLesson: HistoricalLesson | undefined = useMemo(
+    () => HISTORICAL_LESSONS.find((l) => !(profile?.completedLessonIds ?? []).includes(l.id)),
+    [profile?.completedLessonIds]
+  );
+
+  const nextLessonAfterSelected: HistoricalLesson | undefined = useMemo(() => {
+    if (!selectedLesson) return undefined;
+    const idx = HISTORICAL_LESSONS.findIndex((l) => l.id === selectedLesson.id);
+    if (idx < 0 || idx + 1 >= HISTORICAL_LESSONS.length) return HISTORICAL_LESSONS[0];
+    return HISTORICAL_LESSONS[idx + 1];
+  }, [selectedLesson]);
 
   const filteredLessons = useMemo(() => {
     const q = queryText.trim().toLowerCase();
@@ -59,10 +90,55 @@ export function LibraryPage() {
 
   const handleOpenLesson = (lessonId: string) => {
     setCompletionToast(null);
+    setToolkitResult(null);
+    setToolkitError(null);
+    setToolkitSaved(false);
     const next = new URLSearchParams(searchParams);
     next.set('lesson', lessonId);
     setSearchParams(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleRunLessonToolkit = async (lesson: HistoricalLesson, action: LessonToolkitAction) => {
+    setToolkitLoading(action);
+    setToolkitError(null);
+    setToolkitSaved(false);
+    try {
+      const milestonesSummary = lesson.milestones.map((m) => `${m.year}: ${m.event}`).join('; ');
+      const res = await requestLessonToolkit({
+        lessonTitle: lesson.title,
+        period: lesson.period,
+        civilization: lesson.civilization,
+        introduction: lesson.introduction,
+        outcomes: lesson.outcomes,
+        significance: lesson.significance,
+        milestonesSummary,
+        action,
+      });
+      setToolkitResult({ action, ...res });
+    } catch (err) {
+      setToolkitError(err instanceof Error ? err.message : 'Không thể tạo tiện ích AI lúc này.');
+    } finally {
+      setToolkitLoading(null);
+    }
+  };
+
+  const handleSaveToolkitNote = async (lesson: HistoricalLesson) => {
+    if (!toolkitResult || toolkitSaving) return;
+    setToolkitSaving(true);
+    try {
+      await saveStudyNote(
+        'lesson',
+        `${lesson.id}_${toolkitResult.action}`,
+        toolkitResult.title.slice(0, 150),
+        toolkitResult.noteDraft
+      );
+      setToolkitSaved(true);
+    } catch (err) {
+      setToolkitError(err instanceof Error ? err.message : 'Không thể lưu vào sổ tay.');
+    } finally {
+      setToolkitSaving(false);
+    }
   };
 
   const handleBackToList = () => {
@@ -163,6 +239,89 @@ export function LibraryPage() {
           <div className="space-y-10">
             {/* Lead Museum Plate */}
             <HistoricalMedia imageId={selectedLesson.heroImageId} aspectClass="aspect-[16/9]" priority />
+
+            {/* 1-Click AI Study Toolkit Strip (Zero typing required) */}
+            <div
+              className={`p-4 sm:p-5 rounded-xl border space-y-3 ${
+                paperMode
+                  ? 'bg-[#EBE5D8] border-[#806744]/40 text-[#171C29]'
+                  : 'bg-[#101827] border-[#C6A15B]/45 text-[#F4F0E7]'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C6A15B]">
+                  <Sparkles className="w-4 h-4" />
+                  Tiện ích học nhanh AI · 1 chạm
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {(
+                    [
+                      { id: 'tldr', label: 'Tóm tắt 30s' },
+                      { id: 'flashcards', label: '3 Thẻ ghi nhớ' },
+                      { id: 'exam_tips', label: 'Mẹo tránh nhầm lẫn' },
+                    ] as const
+                  ).map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      disabled={toolkitLoading !== null}
+                      onClick={() => void handleRunLessonToolkit(selectedLesson, item.id)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer disabled:opacity-50 ${
+                        toolkitResult?.action === item.id
+                          ? 'bg-[#C6A15B] text-[#101827]'
+                          : paperMode
+                            ? 'bg-[#F4F0E7] hover:bg-[#e5decb] text-[#171C29] border border-[#806744]/40'
+                            : 'bg-[#171C29] hover:bg-[#1e2638] text-[#F4F0E7] border border-[#C6A15B]/40'
+                      }`}
+                    >
+                      {toolkitLoading === item.id && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {toolkitError && (
+                <p className="text-xs text-amber-300">{toolkitError}</p>
+              )}
+
+              {toolkitResult && (
+                <div
+                  className={`p-4 rounded-xl border space-y-3 ${
+                    paperMode
+                      ? 'bg-[#F4F0E7] border-[#806744]/35 text-[#171C29]'
+                      : 'bg-[#171C29] border-[#806744]/40 text-[#F4F0E7]'
+                  }`}
+                >
+                  <p className="text-xs font-bold text-[#C6A15B] uppercase tracking-wider">
+                    {toolkitResult.title}
+                  </p>
+                  <div className="text-sm leading-relaxed whitespace-pre-line">
+                    {toolkitResult.content}
+                  </div>
+                  <div className="pt-2 border-t border-[#806744]/25 flex justify-end">
+                    <button
+                      type="button"
+                      disabled={toolkitSaving || toolkitSaved}
+                      onClick={() => void handleSaveToolkitNote(selectedLesson)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] cursor-pointer disabled:opacity-65"
+                    >
+                      {toolkitSaved ? (
+                        <>
+                          <BookmarkCheck className="w-3.5 h-3.5" />
+                          Đã lưu vào Sổ tay
+                        </>
+                      ) : (
+                        <>
+                          <BookmarkPlus className="w-3.5 h-3.5" />
+                          {toolkitSaving ? 'Đang lưu...' : 'Lưu vào Sổ tay 1 chạm'}
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* Introduction & Context */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -339,6 +498,16 @@ export function LibraryPage() {
                   <Swords className="w-4 h-4 text-[#C6A15B]" />
                   Thử thách chủ đề này
                 </Link>
+                {nextLessonAfterSelected && nextLessonAfterSelected.id !== selectedLesson.id && (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenLesson(nextLessonAfterSelected.id)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#1e2436] hover:bg-[#273047] text-[#F0D08A] border border-[#806744]/45 cursor-pointer"
+                  >
+                    Bài tiếp theo
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -377,8 +546,8 @@ export function LibraryPage() {
             trích dẫn nguồn sử liệu đáng tin cậy.
           </p>
 
-          {/* Search & Difficulty Controls */}
-          <div className="pt-2 flex flex-col sm:flex-row gap-3 max-w-3xl">
+          {/* Search, Difficulty & 1-Click Continue Controls */}
+          <div className="pt-2 flex flex-col lg:flex-row gap-3 max-w-5xl">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-[#C6A15B] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -406,6 +575,17 @@ export function LibraryPage() {
                 </button>
               ))}
             </div>
+
+            {nextUnreadLesson && (
+              <button
+                type="button"
+                onClick={() => handleOpenLesson(nextUnreadLesson.id)}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Zap className="w-3.5 h-3.5" />
+                Mở bài chưa đọc
+              </button>
+            )}
           </div>
         </div>
       </section>

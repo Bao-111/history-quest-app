@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Clock, Play } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock, Play, Sparkles } from 'lucide-react';
 import { TIMELINE_EVENTS } from '../data/gameModesData';
 import { getImageAsset } from '../data/imageRegistry';
 import { HistoricalMedia } from '../components/HistoricalMedia';
+import { openQuickAiDrawer } from '../components/QuickAiBar';
 
 type EraFilter = 'all' | 'ancient' | 'medieval' | 'early-modern' | 'modern';
 
@@ -155,13 +156,28 @@ export function TimelinePage() {
             </div>
 
             <div className="pt-3 border-t border-[#806744]/30 flex flex-wrap items-center justify-between gap-3">
-              <Link
-                to={`/library?category=${activeEvent.categoryId}`}
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#C6A15B] hover:text-[#f0d08a]"
-              >
-                <BookOpen className="w-4 h-4" />
-                Đọc chuyên đề liên quan
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  to={`/library?category=${activeEvent.categoryId}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#C6A15B] hover:text-[#f0d08a]"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  Đọc chuyên đề liên quan
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openQuickAiDrawer({
+                      tab: 'assist',
+                      query: `${activeEvent.title} (${activeEvent.yearDisplay})`,
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#101827] hover:bg-[#1e2638] border border-[#C6A15B]/45 text-xs font-semibold text-[#F0D08A] cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#C6A15B]" />
+                  Hỏi nhanh AI về mốc này
+                </button>
+              </div>
               <Link
                 to={`/arena?mode=arena&topic=${activeEvent.categoryId}`}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F4F0E7]/85 hover:text-[#FFFFFF]"

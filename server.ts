@@ -2,107 +2,70 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import {
+  handleDeepDive,
+  handleGenerateQuiz,
+  handleLessonToolkit,
+  handleQuickAssist,
+} from './server/aiCore.ts';
 
 dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PORT = 3000;
-
-interface DeepDiveBody {
-  questionPrompt?: string;
-  correctAnswer?: string;
-  historicalContext?: string;
-  userFollowUp?: string;
-  topicTitle?: string;
-  era?: string;
-}
-
-function createGeminiClient(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    return null;
-  }
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
-}
+const PORT = Number(process.env.PORT) || 3000;
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '64kb' }));
+  app.use(express.json({ limit: '96kb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok' });
+    res.json({ status: 'ok', hasGeminiKey: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY') });
   });
 
   app.post('/api/deep-dive', async (req, res) => {
-    const body = (req.body ?? {}) as DeepDiveBody;
-    const questionPrompt = typeof body.questionPrompt === 'string' ? body.questionPrompt.trim().slice(0, 600) : '';
-    const correctAnswer = typeof body.correctAnswer === 'string' ? body.correctAnswer.trim().slice(0, 300) : '';
-    const historicalContext = typeof body.historicalContext === 'string' ? body.historicalContext.trim().slice(0, 1000) : '';
-    const userFollowUp = typeof body.userFollowUp === 'string' ? body.userFollowUp.trim().slice(0, 500) : '';
-    const topicTitle = typeof body.topicTitle === 'string' ? body.topicTitle.trim().slice(0, 120) : 'Lịch sử';
-    const era = typeof body.era === 'string' ? body.era.trim().slice(0, 80) : '';
+    const result = await handleDeepDive(req.body);
+    res.status(result.status).json(result.body);
+  });
 
-    if (!questionPrompt && !userFollowUp) {
-      res.status(400).json({ error: 'Thiếu nội dung câu hỏi để phân tích chuyên sâu.' });
-      return;
-    }
+  app.post('/api/ai/quick-assist', async (req, res) => {
+    const result = await handleQuickAssist(req.body);
+    res.status(result.status).json(result.body);
+  });
 
-    const ai = createGeminiClient();
-    if (!ai) {
-      res.status(503).json({
-        error: 'Chưa cấu hình khóa Gemini API trên máy chủ. Bạn vẫn có thể xem phân tích sử học chuyên sâu đã biên soạn sẵn ngay bên trên.',
+  app.post('/api/ai/lesson-toolkit', async (req, res) => {
+    const result = await handleLessonToolkit(req.body);
+    res.status(result.status).json(result.body);
+  });
+
+  app.post('/api/ai/generate-quiz', async (req, res) => {
+    const result = await handleGenerateQuiz(req.body);
+    res.status(result.status).json(result.body);
+  });
+
+  // Never allow unmatched /api/* routes or wrong HTTP methods to fall through to SPA index.html
+  app.use('/api', (req, res) => {
+    res.status(404).json({
+      error: `Không tìm thấy API ${req.method} ${req.originalUrl}.`,
+    });
+  });
+
+  // Always return JSON errors for /api/* (e.g. malformed JSON body) instead of Express HTML error pages
+  app.use((err: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (req.originalUrl.startsWith('/api')) {
+      const status =
+        typeof (err as { status?: number })?.status === 'number'
+          ? (err as { status: number }).status
+          : 500;
+      res.status(status).json({
+        error:
+          status === 400
+            ? 'Dữ liệu JSON gửi tới máy chủ không hợp lệ.'
+            : 'Lỗi máy chủ khi xử lý yêu cầu API.',
       });
       return;
     }
-
-    try {
-      const prompt = [
-        `Chủ đề: ${topicTitle}${era ? ` (${era})` : ''}`,
-        questionPrompt ? `Câu hỏi lịch sử: ${questionPrompt}` : '',
-        correctAnswer ? `Đáp án đúng: ${correctAnswer}` : '',
-        historicalContext ? `Tư liệu nền: ${historicalContext}` : '',
-        `Câu hỏi đào sâu của người học: ${userFollowUp || 'Hãy giải thích vì sao quyết định/sự kiện này lại diễn ra như vậy, bối cảnh bắt buộc lúc đó là gì và tác động lâu dài ra sao?'}`,
-      ]
-        .filter(Boolean)
-        .join('\n');
-
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: prompt,
-        config: {
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-          systemInstruction: [
-            'Bạn là một nhà sử học và giám tuyển bảo tàng chuyên nghiệp của nền tảng HISTORY QUEST.',
-            'Nhiệm vụ: Giải thích sâu sắc, mạch lạc bằng tiếng Việt để người học thực sự HIỂU VÌ SAO các nhân vật/triều đại/nền văn minh lại hành động như vậy trong bối cảnh lịch sử cụ thể.',
-            'Cấu trúc trả lời ngắn gọn (khoảng 180-280 từ), rõ ràng theo 3 mục:',
-            '1. Nguyên nhân & Bối cảnh bắt buộc (Vì sao phải làm như vậy?)',
-            '2. Hệ quả & Ý nghĩa lịch sử',
-            '3. Góc nhìn sử học & Nguồn tham khảo uy tín (ghi rõ nếu có điểm các nhà sử học còn thảo luận).',
-            'Không bịa đặt niên đại, nhân vật hay nguồn tài liệu. Giọng văn trang nhã, khách quan, dễ hiểu cho mọi lứa tuổi.',
-          ].join('\n'),
-        },
-      });
-
-      const answer = response.text?.trim();
-      if (!answer) {
-        res.status(502).json({ error: 'Không nhận được nội dung phân tích từ máy chủ sử học.' });
-        return;
-      }
-
-      res.json({ answer });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Lỗi kết nối dịch vụ phân tích lịch sử.';
-      res.status(500).json({ error: message });
-    }
+    next(err);
   });
 
   if (process.env.NODE_ENV !== 'production') {

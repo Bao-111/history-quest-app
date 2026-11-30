@@ -1,14 +1,28 @@
-import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Clock, Compass, Play, Search, Swords, Timer } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { Clock, Compass, Loader2, Play, Search, Sparkles, Swords, Timer } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { HISTORICAL_CATEGORIES } from '../data/categories';
 import { getImageAsset } from '../data/imageRegistry';
+import { requestCustomAiQuiz } from '../services/aiService';
 import { ArenaQuizGame } from '../features/games/ArenaQuizGame';
 import { TimelineChallengeGame } from '../features/games/TimelineChallengeGame';
 import { HistoryDetectiveGame } from '../features/games/HistoryDetectiveGame';
 import { ArtifactMysteryGame } from '../features/games/ArtifactMysteryGame';
-import type { ConcreteDifficulty, GameModeId } from '../types/history';
+import type { ConcreteDifficulty, GameModeId, QuizQuestion } from '../types/history';
+
+const AI_TOPIC_CHIPS = [
+  'Chiến thắng Bạch Đằng 938',
+  'Cách mạng Pháp 1789',
+  'Văn minh Lưỡng Hà Cổ đại',
+  'Chiến tranh Lạnh (1947–1991)',
+];
+
+interface ArenaLocationState {
+  aiTopic?: string;
+  aiQuestions?: QuizQuestion[];
+  aiDifficulty?: ConcreteDifficulty;
+}
 
 const MODES: {
   id: GameModeId;
@@ -62,20 +76,46 @@ const MODES: {
 
 export function ArenaPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
   const { effectiveDifficulty, profile } = useAuth();
 
+  const navState = (location.state ?? {}) as ArenaLocationState;
   const urlMode = searchParams.get('mode') as GameModeId | null;
   const urlTopic = searchParams.get('topic') || 'all';
 
   const [activeMode, setActiveMode] = useState<GameModeId | null>(
-    urlMode && MODES.some((m) => m.id === urlMode) ? urlMode : null
+    navState.aiQuestions?.length
+      ? 'arena'
+      : urlMode && MODES.some((m) => m.id === urlMode)
+        ? urlMode
+        : null
   );
   const [selectedTopic, setSelectedTopic] = useState<string>(urlTopic);
-  const [selectedDifficulty, setSelectedDifficulty] = useState<ConcreteDifficulty>(effectiveDifficulty);
+  const [selectedDifficulty, setSelectedDifficulty] = useState<ConcreteDifficulty>(
+    navState.aiDifficulty || effectiveDifficulty
+  );
+  const [aiCustomQuestions, setAiCustomQuestions] = useState<QuizQuestion[] | undefined>(
+    navState.aiQuestions
+  );
+  const [aiCustomTopic, setAiCustomTopic] = useState<string | undefined>(navState.aiTopic);
+  const [aiTopicInput, setAiTopicInput] = useState('');
+  const [aiGenerating, setAiGenerating] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (navState.aiQuestions && navState.aiQuestions.length > 0) {
+      setAiCustomQuestions(navState.aiQuestions);
+      setAiCustomTopic(navState.aiTopic);
+      if (navState.aiDifficulty) setSelectedDifficulty(navState.aiDifficulty);
+      setActiveMode('arena');
+    }
+  }, [navState.aiDifficulty, navState.aiQuestions, navState.aiTopic]);
 
   const arenaBg = getImageAsset('BG-ANCIENT-CHARIOT');
 
   const handleStartMode = (modeId: GameModeId) => {
+    setAiCustomQuestions(undefined);
+    setAiCustomTopic(undefined);
     setActiveMode(modeId);
     const next = new URLSearchParams(searchParams);
     next.set('mode', modeId);
@@ -85,9 +125,30 @@ export function ArenaPage() {
 
   const handleExitMode = () => {
     setActiveMode(null);
+    setAiCustomQuestions(undefined);
+    setAiCustomTopic(undefined);
     const next = new URLSearchParams(searchParams);
     next.delete('mode');
     setSearchParams(next);
+  };
+
+  const handleGenerateAiQuiz = async (topicOverride?: string) => {
+    const clean = (topicOverride ?? aiTopicInput).trim();
+    if (!clean || aiGenerating) return;
+    setAiTopicInput(clean);
+    setAiGenerating(true);
+    setAiError(null);
+    try {
+      const res = await requestCustomAiQuiz(clean, selectedDifficulty);
+      setAiCustomQuestions(res.questions);
+      setAiCustomTopic(res.topic);
+      setActiveMode('arena');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      setAiError(err instanceof Error ? err.message : 'Không thể tạo bộ câu hỏi AI.');
+    } finally {
+      setAiGenerating(false);
+    }
   };
 
   return (
@@ -123,7 +184,11 @@ export function ArenaPage() {
                   ? 'Khám phá'
                   : 'Tiêu chuẩn'}
             </span>{' '}
-            dựa trên độ chính xác thực tế của bạn — bạn luôn có thể tự điều chỉnh trước khi vào trận.
+            dựa trên độ chính xác thực tế của bạn — hỗ trợ phím tắt{' '}
+            <kbd className="px-1.5 py-0.5 rounded bg-[#171C29] border border-[#806744]/50 text-xs font-mono">1–4</kbd>{' '}
+            và{' '}
+            <kbd className="px-1.5 py-0.5 rounded bg-[#171C29] border border-[#806744]/50 text-xs font-mono">Enter</kbd>{' '}
+            để thao tác nhanh nhất.
           </p>
         </div>
       </section>
@@ -137,6 +202,8 @@ export function ArenaPage() {
                 topicId={selectedTopic}
                 difficulty={selectedDifficulty}
                 onExit={handleExitMode}
+                customQuestions={aiCustomQuestions}
+                customTopicLabel={aiCustomTopic}
               />
             )}
             {activeMode === 'timeline' && (
@@ -191,6 +258,64 @@ export function ArenaPage() {
                   </button>
                 ))}
               </div>
+            </div>
+
+            {/* 1-Click AI Custom Topic Quiz Generator */}
+            <div className="p-5 rounded-xl bg-gradient-to-r from-[#171C29] via-[#1b2234] to-[#171C29] border border-[#C6A15B]/50 space-y-3.5">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#F0D08A] flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-[#C6A15B]" />
+                  Đấu trường AI Theo Chủ đề Bất kỳ · Tạo &amp; Chơi trong 1 chạm
+                </p>
+                <p className="text-xs text-[#F4F0E7]/80 mt-1">
+                  AI tạo ngay bộ 4 câu hỏi có hình ảnh/bản đồ lịch sử kèm quyền trợ giúp và giải mã nhân–quả theo chủ đề bạn chọn.
+                </p>
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void handleGenerateAiQuiz();
+                }}
+                className="flex flex-col sm:flex-row gap-2.5"
+              >
+                <input
+                  type="text"
+                  value={aiTopicInput}
+                  onChange={(e) => setAiTopicInput(e.target.value)}
+                  placeholder="Nhập bất kỳ chủ đề lịch sử nào (VD: Khởi nghĩa Lam Sơn, Thời kỳ Phục Hưng...)"
+                  className="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-[#101827] border border-[#806744]/55 text-sm text-[#FFFFFF] placeholder:text-[#F4F0E7]/45 focus:outline-none focus:border-[#C6A15B]"
+                />
+                <button
+                  type="submit"
+                  disabled={aiGenerating || !aiTopicInput.trim()}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer disabled:opacity-50 shrink-0"
+                >
+                  {aiGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                  {aiGenerating ? 'Đang tạo bộ đề AI...' : 'Tạo Quiz AI & Chơi ngay'}
+                </button>
+              </form>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-semibold text-[#C6A15B]">Chạm nhanh:</span>
+                {AI_TOPIC_CHIPS.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    disabled={aiGenerating}
+                    onClick={() => void handleGenerateAiQuiz(chip)}
+                    className="px-3 py-1 rounded-lg bg-[#101827] hover:bg-[#1e2638] border border-[#806744]/45 hover:border-[#C6A15B] text-xs text-[#F4F0E7]/90 cursor-pointer disabled:opacity-50"
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+
+              {aiError && (
+                <p className="text-xs text-amber-200 bg-amber-950/60 border border-amber-500/40 rounded-lg px-3 py-2">
+                  {aiError}
+                </p>
+              )}
             </div>
 
             {/* 5 Mode Selection Cards */}
