@@ -44,6 +44,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -381,15 +382,16 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Tối thiểu 6 ký tự"
-                    className="w-full pl-10 pr-11 py-2 rounded-lg bg-[#171C29] border border-[#806744]/60 text-[#FFFFFF] text-sm placeholder:text-[#F4F0E7]/45 focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full pl-10 pr-20 py-2 rounded-lg bg-[#171C29] border border-[#806744]/60 text-[#FFFFFF] text-sm placeholder:text-[#F4F0E7]/45 focus:outline-none focus:border-[#C6A15B]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiển thị mật khẩu'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#F4F0E7]/75 hover:text-[#C6A15B] cursor-pointer"
+                    aria-label={showPassword ? 'Ẩn mật khẩu' : 'Xem mật khẩu'}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#101827] border border-[#806744]/55 hover:border-[#C6A15B] text-[11px] font-semibold text-[#F0D08A] hover:text-[#FFFFFF] cursor-pointer"
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    <span>{showPassword ? 'Ẩn' : 'Hiện'}</span>
                   </button>
                 </div>
               </div>
@@ -404,14 +406,23 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
                   <KeyRound className="w-4 h-4 text-[#C6A15B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     id="auth-confirm"
-                    type={showPassword ? 'text' : 'password'}
+                    type={showConfirmPassword ? 'text' : 'password'}
                     required
                     minLength={6}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Nhập lại mật khẩu"
-                    className="w-full pl-10 pr-4 py-2 rounded-lg bg-[#171C29] border border-[#806744]/60 text-[#FFFFFF] text-sm placeholder:text-[#F4F0E7]/45 focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full pl-10 pr-20 py-2 rounded-lg bg-[#171C29] border border-[#806744]/60 text-[#FFFFFF] text-sm placeholder:text-[#F4F0E7]/45 focus:outline-none focus:border-[#C6A15B]"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword((v) => !v)}
+                    aria-label={showConfirmPassword ? 'Ẩn mật khẩu xác nhận' : 'Xem mật khẩu xác nhận'}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#101827] border border-[#806744]/55 hover:border-[#C6A15B] text-[11px] font-semibold text-[#F0D08A] hover:text-[#FFFFFF] cursor-pointer"
+                  >
+                    {showConfirmPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    <span>{showConfirmPassword ? 'Ẩn' : 'Hiện'}</span>
+                  </button>
                 </div>
               </div>
             )}
