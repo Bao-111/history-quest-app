@@ -37,7 +37,6 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
   const [mode, setMode] = useState<'login' | 'register' | 'reset'>(initialMode);
   const [selectedTopic, setSelectedTopic] = useState<string>(activeTopic || 'all');
   const [bgIndex, setBgIndex] = useState<number>(initialMode === 'register' ? 1 : 0);
-  const [manualBg, setManualBg] = useState(false);
   const [previewTopicBackdrop, setPreviewTopicBackdrop] = useState(false);
 
   const [email, setEmail] = useState('');
@@ -56,12 +55,12 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
   }, [initialMode]);
 
   useEffect(() => {
-    if (manualBg || previewTopicBackdrop) return;
+    if (previewTopicBackdrop) return;
     const interval = window.setInterval(() => {
       setBgIndex((prev) => (prev + 1) % BACKDROP_OPTIONS.length);
     }, 8000);
     return () => window.clearInterval(interval);
-  }, [manualBg, previewTopicBackdrop]);
+  }, [previewTopicBackdrop]);
 
   const activeBg = BACKDROP_OPTIONS[bgIndex];
   const cardOnRight = !previewTopicBackdrop && activeBg.cardSide === 'right';
@@ -78,7 +77,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
       }
     } else {
       setPreviewTopicBackdrop(false);
-      setActiveExperience('all', manualBg ? activeBg.key : null);
+      setActiveExperience('all', null);
     }
   };
 
@@ -86,7 +85,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
     if (selectedCategory) {
       setActiveExperience(selectedCategory.id, selectedCategory.coverImageId);
     } else {
-      setActiveExperience('all', manualBg ? activeBg.key : null);
+      setActiveExperience('all', null);
     }
   };
 
@@ -166,7 +165,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden flex items-start lg:items-center py-6 sm:py-8 px-4 sm:px-8 lg:px-14 pb-20 bg-[#101827]">
+    <div className="relative min-h-screen w-full overflow-x-hidden flex items-start lg:items-center py-6 sm:py-8 px-4 sm:px-8 lg:px-14 bg-[#101827]">
       {/* Animated Wallpaper Layers */}
       {BACKDROP_OPTIONS.map((item, idx) => {
         const asset = getImageAsset(item.key);
@@ -537,47 +536,6 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
         </div>
       </div>
 
-      {/* Wallpaper Switcher placed on the opposite corner away from character */}
-      <div
-        className={`fixed bottom-4 z-20 flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#101827]/90 border border-[#C6A15B]/45 backdrop-blur-md ${
-          cardOnRight ? 'left-4 sm:left-8' : 'right-4 sm:right-8'
-        }`}
-      >
-        {BACKDROP_OPTIONS.map((item, idx) => (
-          <button
-            key={item.key}
-            type="button"
-            onClick={() => {
-              setBgIndex(idx);
-              setManualBg(true);
-              setPreviewTopicBackdrop(false);
-              if (selectedTopic === 'all') {
-                setActiveExperience('all', item.key);
-              }
-            }}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-              !previewTopicBackdrop && bgIndex === idx
-                ? 'bg-[#C6A15B] text-[#101827]'
-                : 'text-[#F4F0E7]/85 hover:text-[#FFFFFF]'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-        {selectedCategory && (
-          <button
-            type="button"
-            onClick={() => setPreviewTopicBackdrop(true)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-              previewTopicBackdrop
-                ? 'bg-[#C6A15B] text-[#101827]'
-                : 'text-[#F0D08A] hover:text-[#FFFFFF]'
-            }`}
-          >
-            Nền {selectedCategory.name}
-          </button>
-        )}
-      </div>
     </div>
   );
 }
