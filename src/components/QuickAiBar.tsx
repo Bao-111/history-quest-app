@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   BookmarkCheck,
@@ -11,7 +12,6 @@ import {
   Send,
   Sparkles,
   Swords,
-  X,
   Zap,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -211,28 +211,13 @@ export function QuickAiBar() {
     }
   };
 
-  return (
-    <>
-      {/* Subtle bottom-right 1-click AI & Command Trigger (never clutters Header) */}
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-xs sm:text-sm shadow-2xl border border-[#F4F0E7]/30 transition-transform hover:scale-[1.02] cursor-pointer"
-        aria-label="Mở Trợ lý AI và Điều hướng nhanh (Ctrl+K)"
-      >
-        <Sparkles className="w-4 h-4 shrink-0" />
-        <span>Trợ lý AI</span>
-        <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-[#101827]/15 text-[#101827]">
-          Ctrl+K
-        </kbd>
-      </button>
+  if (!open) return null;
 
-      {/* Command & AI Drawer Modal */}
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#070b14]/80 backdrop-blur-sm p-4 sm:pt-14 overflow-y-auto"
-          onClick={() => setOpen(false)}
-        >
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#070b14]/80 backdrop-blur-sm p-4 sm:pt-14 overflow-y-auto"
+      onClick={() => setOpen(false)}
+    >
           <div
             className="w-full max-w-2xl rounded-2xl border border-[#C6A15B]/55 bg-[#101827] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
@@ -281,10 +266,11 @@ export function QuickAiBar() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="p-1.5 rounded-lg text-[#F4F0E7]/70 hover:text-[#FFFFFF] hover:bg-[#101827] cursor-pointer"
-                aria-label="Đóng bảng tiện ích"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#F0D08A] hover:text-[#FFFFFF] bg-[#101827] border border-[#806744]/50 hover:border-[#C6A15B] cursor-pointer"
+                aria-label="Quay lại"
               >
-                <X className="w-4 h-4" />
+                <ArrowLeft className="w-3.5 h-3.5" />
+                Quay lại
               </button>
             </div>
 
@@ -531,7 +517,5 @@ export function QuickAiBar() {
             </div>
           </div>
         </div>
-      )}
-    </>
   );
 }

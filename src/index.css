@@ -23,6 +23,7 @@
     background-color: #101827;
     color: #f4f0e7;
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   h1, h2, h3, .font-museum {

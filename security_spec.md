@@ -6,7 +6,7 @@
 3. **Immutable Audit Trail**: `gameSessions/{sessionId}` records are append-only (`update` and `delete` denied) so users cannot retroactively alter historical scores.
 4. **Temporal & Identity Integrity**: `uid` and `createdAt` are immutable after creation. All `createdAt` and `updatedAt` fields MUST equal `request.time`.
 5. **Volumetric & Schema Guarding**: Every string has explicit `.size()` bounds, every array has strict `.size()` bounds plus element type checks, and every path ID satisfies `isValidId()`.
-6. **Verified Writes**: All write operations require `request.auth.token.email_verified == true`.
+6. **Authenticated Owner Writes**: All write operations require `request.auth != null && request.auth.uid == userId`.
 
 ## 2. The "Dirty Dozen" Adversarial Payloads
 1. **Unauthenticated Read** — Anonymous request to `GET /users/user123` -> `PERMISSION_DENIED`.
@@ -14,7 +14,7 @@
 3. **Blanket Collection Scrape** — User A attempts `LIST /users` -> `PERMISSION_DENIED`.
 4. **Identity Spoofing on Create** — User A creates `/users/userA` with `{ uid: "userB" }` -> `PERMISSION_DENIED`.
 5. **Shadow Ghost Field Injection** — User A updates `/users/userA` adding `{ isAdmin: true }` -> `PERMISSION_DENIED`.
-6. **Unverified Email Write** — Authenticated user with `email_verified: false` writes `/users/userA` -> `PERMISSION_DENIED`.
+6. **Cross-User Profile Write** — User A attempts to write `/users/userB` -> `PERMISSION_DENIED`.
 7. **Timestamp Forgery** — User A creates `/users/userA/gameSessions/s1` with client backdated `createdAt` -> `PERMISSION_DENIED`.
 8. **Score Tampering via Session Update** — User A attempts `UPDATE /users/userA/gameSessions/s1` to raise `score` -> `PERMISSION_DENIED`.
 9. **Orphaned Subcollection Write** — User A creates `/users/userA/gameSessions/s1` when parent `/users/userA` does not exist -> `PERMISSION_DENIED`.

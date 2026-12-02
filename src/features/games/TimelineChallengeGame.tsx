@@ -1,32 +1,41 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowUp, CheckCircle2, Lightbulb, RotateCcw, Trophy, XCircle } from 'lucide-react';
 import { TIMELINE_EVENTS } from '../../data/gameModesData';
+import { getCategoryById } from '../../data/categories';
 import { getImageAsset } from '../../data/imageRegistry';
 import { useAuth } from '../../contexts/AuthContext';
 import type { ConcreteDifficulty, TimelineEventItem } from '../../types/history';
 
 interface TimelineChallengeGameProps {
+  topicId?: string;
   difficulty: ConcreteDifficulty;
   onExit: () => void;
 }
 
-function pickEvents(count: number): TimelineEventItem[] {
-  const shuffled = [...TIMELINE_EVENTS].sort(() => Math.random() - 0.5);
-  const picked = shuffled.slice(0, count);
+function pickEvents(count: number, topicId?: string): TimelineEventItem[] {
+  const hasTopic = Boolean(topicId && topicId !== 'all');
+  const matching = hasTopic
+    ? TIMELINE_EVENTS.filter((e) => e.categoryId === topicId).sort(() => Math.random() - 0.5)
+    : [];
+  const rest = (
+    hasTopic ? TIMELINE_EVENTS.filter((e) => e.categoryId !== topicId) : [...TIMELINE_EVENTS]
+  ).sort(() => Math.random() - 0.5);
+
+  const picked = [...matching, ...rest].slice(0, count);
   // Ensure initial display order is not already perfectly sorted
   const sortedIds = [...picked].sort((a, b) => a.year - b.year).map((e) => e.id).join(',');
-  let display = [...picked].sort(() => Math.random() - 0.5);
+  const display = [...picked].sort(() => Math.random() - 0.5);
   if (display.map((e) => e.id).join(',') === sortedIds && display.length >= 2) {
     [display[0], display[1]] = [display[1], display[0]];
   }
   return display;
 }
 
-export function TimelineChallengeGame({ difficulty, onExit }: TimelineChallengeGameProps) {
+export function TimelineChallengeGame({ topicId, difficulty, onExit }: TimelineChallengeGameProps) {
   const { recordGameResult } = useAuth();
   const eventCount = difficulty === 'hard' ? 6 : difficulty === 'medium' ? 5 : 4;
 
-  const [items, setItems] = useState<TimelineEventItem[]>(() => pickEvents(eventCount));
+  const [items, setItems] = useState<TimelineEventItem[]>(() => pickEvents(eventCount, topicId));
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [hintUsed, setHintUsed] = useState(false);
@@ -34,8 +43,22 @@ export function TimelineChallengeGame({ difficulty, onExit }: TimelineChallengeG
   const [saving, setSaving] = useState(false);
   const startedAtRef = useRef(Date.now());
 
+  useEffect(() => {
+    setItems(pickEvents(eventCount, topicId));
+    setSelectedIdx(null);
+    setChecked(false);
+    setHintUsed(false);
+    setPinnedId(null);
+    startedAtRef.current = Date.now();
+  }, [eventCount, topicId]);
+
   const correctOrder = useMemo(() => [...items].sort((a, b) => a.year - b.year), [items]);
-  const seaCaveBg = getImageAsset('BG-SEA-CAVE');
+  const selectedCategory = topicId && topicId !== 'all' ? getCategoryById(topicId) : undefined;
+  const seaCaveBg = selectedCategory
+    ? getImageAsset(selectedCategory.coverImageId).url
+      ? getImageAsset(selectedCategory.coverImageId)
+      : getImageAsset(selectedCategory.backdropImageId)
+    : getImageAsset('BG-SEA-CAVE');
 
   const moveItem = (index: number, delta: -1 | 1) => {
     if (checked) return;
@@ -85,7 +108,7 @@ export function TimelineChallengeGame({ difficulty, onExit }: TimelineChallengeG
     try {
       await recordGameResult({
         mode: 'timeline',
-        topicId: 'world-chronology',
+        topicId: topicId && topicId !== 'all' ? topicId : 'world-chronology',
         difficulty,
         score,
         correctCount: correctPositions,
@@ -103,7 +126,7 @@ export function TimelineChallengeGame({ difficulty, onExit }: TimelineChallengeG
   };
 
   const handleReplay = () => {
-    setItems(pickEvents(eventCount));
+    setItems(pickEvents(eventCount, topicId));
     setSelectedIdx(null);
     setChecked(false);
     setHintUsed(false);
@@ -122,7 +145,9 @@ export function TimelineChallengeGame({ difficulty, onExit }: TimelineChallengeG
           src={seaCaveBg.url}
           alt={seaCaveBg.alt}
           referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full backdrop-crop-taskbar opacity-20 pointer-events-none select-none"
+          className={`absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none select-none ${
+            seaCaveBg.cropBottom ? 'backdrop-crop-taskbar' : ''
+          }`}
         />
       )}
       <div className="absolute inset-0 bg-[#101827]/88 pointer-events-none" />

@@ -33,6 +33,7 @@ export function DeepDivePanel({
   const [aiError, setAiError] = useState<string | null>(null);
   const [savingNote, setSavingNote] = useState(false);
   const [noteFeedback, setNoteFeedback] = useState<string | null>(null);
+  const [showAiTutor, setShowAiTutor] = useState(false);
 
   const isSaved = notes.some((n) => n.targetType === targetType && n.targetId === targetId);
 
@@ -97,10 +98,10 @@ export function DeepDivePanel({
           <BookOpen className="w-5 h-5 text-[#C6A15B] shrink-0" />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-[#F4F0E7]">
-              Tiến sâu vào bản chất lịch sử — Vì sao lại diễn ra như vậy?
+              Giải mã Nhân – Quả &amp; Hỏi sâu
             </p>
             <p className="text-xs text-[#C6A15B]/90 mt-0.5">
-              Phân tích chuỗi Nhân – Quả, đối chiếu phương án sai, nguồn sử liệu & hỏi đáp chuyên sâu
+              Nguyên nhân – bước ngoặt – hệ quả &amp; hỏi đáp AI
             </p>
           </div>
         </div>
@@ -112,36 +113,36 @@ export function DeepDivePanel({
       </button>
 
       {expanded && (
-        <div className="px-5 pb-5 pt-2 border-t border-[#806744]/30 space-y-5">
+        <div className="px-5 pb-5 pt-2 border-t border-[#806744]/30 space-y-4">
           {/* 1. Core Why */}
           <div>
             <h5 className="text-xs font-semibold tracking-wider uppercase text-[#C6A15B]">
-              1. Lý giải cốt lõi — Vì sao phải làm như vậy?
+              Cốt lõi sự kiện
             </h5>
-            <p className="mt-2 text-sm text-[#F4F0E7]/95 leading-relaxed">{deepDive.whyCorrect}</p>
+            <p className="mt-1.5 text-sm text-[#F4F0E7]/95 leading-relaxed">{deepDive.whyCorrect}</p>
           </div>
 
           {/* 2. Causal Chain */}
           <div>
-            <h5 className="text-xs font-semibold tracking-wider uppercase text-[#C6A15B] mb-2.5">
-              2. Chuỗi Nhân – Quả lịch sử
+            <h5 className="text-xs font-semibold tracking-wider uppercase text-[#C6A15B] mb-2">
+              Chuỗi Nhân – Quả
             </h5>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="p-3.5 rounded-lg bg-[#171C29] border border-[#806744]/30">
-                <p className="text-xs font-mono text-[#C6A15B]">01 · Bối cảnh & Nguyên nhân</p>
-                <p className="text-xs text-[#F4F0E7]/90 mt-1.5 leading-relaxed">
+              <div className="p-3 rounded-lg bg-[#171C29] border border-[#806744]/30">
+                <p className="text-xs font-mono text-[#C6A15B]">01 · Nguyên nhân</p>
+                <p className="text-xs text-[#F4F0E7]/90 mt-1 leading-relaxed">
                   {deepDive.causalChain.cause}
                 </p>
               </div>
-              <div className="p-3.5 rounded-lg bg-[#171C29] border border-[#C6A15B]/45">
-                <p className="text-xs font-mono text-[#C6A15B]">02 · Quyết định / Bước ngoặt</p>
-                <p className="text-xs text-[#F4F0E7]/95 mt-1.5 leading-relaxed font-medium">
+              <div className="p-3 rounded-lg bg-[#171C29] border border-[#C6A15B]/45">
+                <p className="text-xs font-mono text-[#C6A15B]">02 · Bước ngoặt</p>
+                <p className="text-xs text-[#F4F0E7]/95 mt-1 leading-relaxed font-medium">
                   {deepDive.causalChain.decisionOrTurningPoint}
                 </p>
               </div>
-              <div className="p-3.5 rounded-lg bg-[#171C29] border border-[#806744]/30">
-                <p className="text-xs font-mono text-[#C6A15B]">03 · Hệ quả lâu dài</p>
-                <p className="text-xs text-[#F4F0E7]/90 mt-1.5 leading-relaxed">
+              <div className="p-3 rounded-lg bg-[#171C29] border border-[#806744]/30">
+                <p className="text-xs font-mono text-[#C6A15B]">03 · Hệ quả</p>
+                <p className="text-xs text-[#F4F0E7]/90 mt-1 leading-relaxed">
                   {deepDive.causalChain.longTermImpact}
                 </p>
               </div>
@@ -149,11 +150,11 @@ export function DeepDivePanel({
           </div>
 
           {/* 3. Contrast with wrong options */}
-          <div className="p-3.5 rounded-lg bg-[#171C29]/80 border border-[#806744]/25">
+          <div className="p-3 rounded-lg bg-[#171C29]/80 border border-[#806744]/25">
             <h5 className="text-xs font-semibold tracking-wider uppercase text-[#C6A15B]">
-              3. Đối chiếu các phương án chưa chính xác
+              Lưu ý tránh nhầm lẫn
             </h5>
-            <p className="mt-1.5 text-xs text-[#F4F0E7]/85 leading-relaxed">
+            <p className="mt-1 text-xs text-[#F4F0E7]/85 leading-relaxed">
               {deepDive.wrongOptionsContrast}
             </p>
           </div>
@@ -192,64 +193,77 @@ export function DeepDivePanel({
           </div>
           {noteFeedback && <p className="text-xs text-[#C6A15B]">{noteFeedback}</p>}
 
-          {/* Interactive Historical Tutor Follow-Up */}
+          {/* Interactive Historical Tutor Follow-Up (only expands when needed) */}
           <div className="pt-3 border-t border-[#806744]/30 space-y-3">
-            <div className="flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[#C6A15B]" />
-              <h5 className="text-xs font-semibold tracking-wider uppercase text-[#C6A15B]">
-                Hỏi đào sâu thêm cùng Giám tuyển Lịch sử
-              </h5>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Compass className="w-4 h-4 text-[#C6A15B]" />
+                <h5 className="text-xs font-semibold tracking-wider uppercase text-[#C6A15B]">
+                  Hỏi đào sâu thêm cùng Trợ lý Lịch sử
+                </h5>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAiTutor((v) => !v)}
+                className="px-3 py-1.5 rounded-lg bg-[#171C29] hover:bg-[#1e2638] border border-[#C6A15B]/45 text-xs font-semibold text-[#F0D08A] cursor-pointer"
+              >
+                {showAiTutor ? 'Ẩn Trợ lý AI' : 'Mở Hỏi đáp AI'}
+              </button>
             </div>
 
-            {deepDive.followUpSuggestions.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {deepDive.followUpSuggestions.map((sug) => (
+            {showAiTutor && (
+              <div className="space-y-3">
+                {deepDive.followUpSuggestions.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {deepDive.followUpSuggestions.map((sug) => (
+                      <button
+                        key={sug}
+                        type="button"
+                        disabled={aiLoading}
+                        onClick={() => void askDeepQuestion(sug)}
+                        className="px-3 py-1.5 text-left text-xs rounded-lg bg-[#171C29] hover:bg-[#232b40] text-[#F4F0E7]/90 border border-[#806744]/40 transition-colors cursor-pointer disabled:opacity-50"
+                      >
+                        {sug}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void askDeepQuestion(followUpInput);
+                  }}
+                  className="flex gap-2"
+                >
+                  <input
+                    type="text"
+                    value={followUpInput}
+                    onChange={(e) => setFollowUpInput(e.target.value)}
+                    placeholder="Đặt câu hỏi 'Vì sao...' để đào sâu bối cảnh sự kiện này..."
+                    className="flex-1 min-w-0 px-3.5 py-2.5 text-sm rounded-lg bg-[#171C29] border border-[#806744]/45 text-[#F4F0E7] placeholder:text-[#F4F0E7]/45 focus:outline-none focus:border-[#C6A15B]"
+                  />
                   <button
-                    key={sug}
-                    type="button"
-                    disabled={aiLoading}
-                    onClick={() => void askDeepQuestion(sug)}
-                    className="px-3 py-1.5 text-left text-xs rounded-lg bg-[#171C29] hover:bg-[#232b40] text-[#F4F0E7]/90 border border-[#806744]/40 transition-colors cursor-pointer disabled:opacity-50"
+                    type="submit"
+                    disabled={aiLoading || !followUpInput.trim()}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                   >
-                    {sug}
+                    {aiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                    Phân tích
                   </button>
-                ))}
-              </div>
-            )}
+                </form>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                void askDeepQuestion(followUpInput);
-              }}
-              className="flex gap-2"
-            >
-              <input
-                type="text"
-                value={followUpInput}
-                onChange={(e) => setFollowUpInput(e.target.value)}
-                placeholder="Đặt câu hỏi 'Vì sao...' để đào sâu bối cảnh sự kiện này..."
-                className="flex-1 min-w-0 px-3.5 py-2.5 text-sm rounded-lg bg-[#171C29] border border-[#806744]/45 text-[#F4F0E7] placeholder:text-[#F4F0E7]/45 focus:outline-none focus:border-[#C6A15B]"
-              />
-              <button
-                type="submit"
-                disabled={aiLoading || !followUpInput.trim()}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
-              >
-                {aiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                Phân tích
-              </button>
-            </form>
+                {aiError && (
+                  <div className="p-3 rounded-lg bg-amber-950/50 border border-amber-600/40 text-xs text-amber-200">
+                    {aiError}
+                  </div>
+                )}
 
-            {aiError && (
-              <div className="p-3 rounded-lg bg-amber-950/50 border border-amber-600/40 text-xs text-amber-200">
-                {aiError}
-              </div>
-            )}
-
-            {aiResponse && (
-              <div className="p-4 rounded-lg bg-[#171C29] border border-[#C6A15B]/40 text-sm text-[#F4F0E7]/95 leading-relaxed whitespace-pre-line">
-                {aiResponse}
+                {aiResponse && (
+                  <div className="p-4 rounded-lg bg-[#171C29] border border-[#C6A15B]/40 text-sm text-[#F4F0E7]/95 leading-relaxed whitespace-pre-line">
+                    {aiResponse}
+                  </div>
+                )}
               </div>
             )}
           </div>

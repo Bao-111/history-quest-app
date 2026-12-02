@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Eye, RotateCcw, Scissors, Search, Trophy, XCircle } from 'lucide-react';
 import { DETECTIVE_CASES } from '../../data/gameModesData';
 import { getImageAsset } from '../../data/imageRegistry';
@@ -8,12 +8,20 @@ import { useAuth } from '../../contexts/AuthContext';
 import type { ConcreteDifficulty } from '../../types/history';
 
 interface HistoryDetectiveGameProps {
+  topicId?: string;
   difficulty: ConcreteDifficulty;
   onExit: () => void;
 }
 
-export function HistoryDetectiveGame({ difficulty, onExit }: HistoryDetectiveGameProps) {
+export function HistoryDetectiveGame({ topicId, difficulty, onExit }: HistoryDetectiveGameProps) {
   const { recordGameResult } = useAuth();
+  const orderedCases = useMemo(() => {
+    if (!topicId || topicId === 'all') return DETECTIVE_CASES;
+    const matching = DETECTIVE_CASES.filter((c) => c.categoryId === topicId);
+    const others = DETECTIVE_CASES.filter((c) => c.categoryId !== topicId);
+    return [...matching, ...others];
+  }, [topicId]);
+
   const [caseIdx, setCaseIdx] = useState(0);
   const [revealedClues, setRevealedClues] = useState(1);
   const [eliminated, setEliminated] = useState<number[]>([]);
@@ -25,7 +33,20 @@ export function HistoryDetectiveGame({ difficulty, onExit }: HistoryDetectiveGam
   const [finished, setFinished] = useState(false);
   const startedAtRef = useRef(Date.now());
 
-  const currentCase = DETECTIVE_CASES[caseIdx];
+  useEffect(() => {
+    setCaseIdx(0);
+    setRevealedClues(1);
+    setEliminated([]);
+    setFiftyLeft(2);
+    setLifelinesUsed(0);
+    setChosen(null);
+    setScore(0);
+    setCorrectCount(0);
+    setFinished(false);
+    startedAtRef.current = Date.now();
+  }, [topicId]);
+
+  const currentCase = orderedCases[caseIdx] ?? orderedCases[0];
   const backdrop = getImageAsset(currentCase.backdropImageId);
 
   const potentialPoints = revealedClues === 1 ? 300 : revealedClues === 2 ? 220 : 150;
@@ -53,17 +74,17 @@ export function HistoryDetectiveGame({ difficulty, onExit }: HistoryDetectiveGam
   };
 
   const handleNext = async () => {
-    if (caseIdx + 1 >= DETECTIVE_CASES.length) {
+    if (caseIdx + 1 >= orderedCases.length) {
       setFinished(true);
       const durationSeconds = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
       try {
         await recordGameResult({
           mode: 'detective',
-          topicId: 'detective-cases',
+          topicId: topicId && topicId !== 'all' ? topicId : 'detective-cases',
           difficulty,
           score,
           correctCount,
-          totalQuestions: DETECTIVE_CASES.length,
+          totalQuestions: orderedCases.length,
           xpEarned: Math.round(score * 0.45) + 60,
           durationSeconds,
           lifelinesUsed,
@@ -98,7 +119,7 @@ export function HistoryDetectiveGame({ difficulty, onExit }: HistoryDetectiveGam
       <div className="rounded-2xl border border-[#C6A15B]/50 bg-[#171C29] p-6 sm:p-8 text-center space-y-5">
         <Trophy className="w-10 h-10 text-[#C6A15B] mx-auto" />
         <h2 className="font-museum text-3xl font-bold text-[#FFFFFF]">
-          Phá án thành công {correctCount} / {DETECTIVE_CASES.length} hồ sơ lịch sử
+          Phá án thành công {correctCount} / {orderedCases.length} hồ sơ lịch sử
         </h2>
         <p className="font-mono text-xl font-bold text-[#F0D08A] tabular-nums">
           Tổng điểm Thám tử: {score} điểm
@@ -145,7 +166,7 @@ export function HistoryDetectiveGame({ difficulty, onExit }: HistoryDetectiveGam
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#F0D08A] flex items-center gap-1.5">
               <Search className="w-3.5 h-3.5" />
-              HISTORY DETECTIVE · HỒ SƠ {caseIdx + 1} / {DETECTIVE_CASES.length}
+              HISTORY DETECTIVE · HỒ SƠ {caseIdx + 1} / {orderedCases.length}
             </p>
             <h2 className="font-museum text-2xl font-bold text-[#FFFFFF] mt-1">
               {currentCase.codename}
@@ -249,28 +270,60 @@ export function HistoryDetectiveGame({ difficulty, onExit }: HistoryDetectiveGam
 
         {chosen !== null && (
           <div className="pt-4 border-t border-[#806744]/35 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm font-bold text-[#F0D08A]">
                 Lời giải hồ sơ: {currentCase.solutionTitle}
               </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById('detective-deep-dive')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className="px-3.5 py-2.5 rounded-xl bg-[#171C29] hover:bg-[#1e2638] text-[#F0D08A] border border-[#C6A15B]/50 font-semibold text-xs cursor-pointer"
+                >
+                  Lướt xuống Giải mã ↓
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleNext()}
+                  className="px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer"
+                >
+                  {caseIdx + 1 >= orderedCases.length ? 'Hoàn tất phiên Thám tử' : 'Hồ sơ tiếp theo →'}
+                </button>
+              </div>
+            </div>
+            <div id="detective-deep-dive">
+              <DeepDivePanel
+                targetType="question"
+                targetId={currentCase.id}
+                topicTitle={currentCase.solutionTitle}
+                era={currentCase.codename}
+                questionPrompt={currentCase.question}
+                correctAnswer={currentCase.solutionTitle}
+                deepDive={currentCase.deepDive}
+                defaultOpen
+              />
+            </div>
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#806744]/25">
+              <button
+                type="button"
+                onClick={onExit}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#171C29] border border-[#806744]/50 hover:border-[#C6A15B] text-xs font-semibold text-[#F0D08A] cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                Quay lại chọn trò chơi
+              </button>
               <button
                 type="button"
                 onClick={() => void handleNext()}
-                className="px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer"
+                className="px-5 py-2 rounded-lg bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-xs cursor-pointer"
               >
-                {caseIdx + 1 >= DETECTIVE_CASES.length ? 'Hoàn tất phiên Thám tử' : 'Hồ sơ tiếp theo →'}
+                {caseIdx + 1 >= orderedCases.length ? 'Hoàn tất phiên Thám tử' : 'Hồ sơ tiếp theo →'}
               </button>
             </div>
-            <DeepDivePanel
-              targetType="question"
-              targetId={currentCase.id}
-              topicTitle={currentCase.solutionTitle}
-              era={currentCase.codename}
-              questionPrompt={currentCase.question}
-              correctAnswer={currentCase.solutionTitle}
-              deepDive={currentCase.deepDive}
-              defaultOpen
-            />
           </div>
         )}
       </div>

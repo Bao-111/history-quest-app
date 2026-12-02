@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Award, BookOpen, CheckCircle2, Lock, Swords, Trophy } from 'lucide-react';
+import { ArrowLeft, ArrowUp, Award, BookOpen, CheckCircle2, Lock, Swords, Trophy } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { BADGE_DEFINITIONS } from '../data/categories';
 import { getImageAsset } from '../data/imageRegistry';
@@ -18,6 +18,7 @@ export function AchievementsPage() {
   const navigate = useNavigate();
   const { profile, sessions } = useAuth();
   const hallBg = getImageAsset('BG-DAWN-SKY');
+  const [modeFilter, setModeFilter] = useState<string>('all');
 
   const handleBack = () => {
     if (window.history.length > 1) {
@@ -26,6 +27,11 @@ export function AchievementsPage() {
       navigate('/');
     }
   };
+
+  const filteredSessions = useMemo(
+    () => (modeFilter === 'all' ? sessions : sessions.filter((s) => s.mode === modeFilter)),
+    [modeFilter, sessions]
+  );
 
   const xp = profile?.xp ?? 0;
   const level = profile?.level ?? 1;
@@ -39,7 +45,7 @@ export function AchievementsPage() {
   return (
     <div className="space-y-12 pb-14">
       {/* Hall of Achievements Hero */}
-      <section className="relative overflow-hidden border-b border-[#806744]/35">
+      <section id="ach-summary" className="relative overflow-hidden border-b border-[#806744]/35">
         {hallBg.url && (
           <img
             src={hallBg.url}
@@ -54,7 +60,7 @@ export function AchievementsPage() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-          <div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={handleBack}
@@ -63,6 +69,21 @@ export function AchievementsPage() {
               <ArrowLeft className="w-3.5 h-3.5" />
               Quay lại
             </button>
+            <select
+              aria-label="Lướt xuống mục thành tích"
+              defaultValue=""
+              onChange={(e) => {
+                const targetId = e.target.value;
+                if (!targetId) return;
+                document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                e.target.value = '';
+              }}
+              className="px-3 py-1.5 rounded-lg bg-[#171C29]/95 border border-[#C6A15B]/50 text-xs font-semibold text-[#F0D08A] focus:outline-none focus:border-[#C6A15B] cursor-pointer"
+            >
+              <option value="">Lướt xuống mục...</option>
+              <option value="ach-badges">Bộ sưu tập Huy hiệu ({BADGE_DEFINITIONS.length})</option>
+              <option value="ach-history">Lịch sử Phiên thử thách ({sessions.length})</option>
+            </select>
           </div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
@@ -115,7 +136,7 @@ export function AchievementsPage() {
       </section>
 
       {/* Badges Collection */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <section id="ach-badges" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex items-center justify-between border-b border-[#806744]/30 pb-4">
           <div>
             <h2 className="font-museum text-2xl font-bold text-[#FFFFFF]">Bộ sưu tập Huy hiệu Bảo tàng</h2>
@@ -163,10 +184,23 @@ export function AchievementsPage() {
       </section>
 
       {/* Play History Table from Firestore */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <section id="ach-history" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#806744]/30 pb-4">
           <h2 className="font-museum text-2xl font-bold text-[#FFFFFF]">Lịch sử Các Phiên Thử Thách</h2>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <select
+              aria-label="Lọc lịch sử theo chế độ chơi"
+              value={modeFilter}
+              onChange={(e) => setModeFilter(e.target.value)}
+              className="px-3 py-1.5 rounded-lg bg-[#171C29] border border-[#C6A15B]/50 text-xs font-semibold text-[#F0D08A] focus:outline-none focus:border-[#C6A15B] cursor-pointer"
+            >
+              <option value="all">Chế độ: Tất cả ({sessions.length})</option>
+              <option value="arena">Historical Arena</option>
+              <option value="timeline">Timeline Challenge</option>
+              <option value="detective">History Detective</option>
+              <option value="blitz60">60 Seconds Challenge</option>
+              <option value="artifact">Artifact Mystery</option>
+            </select>
             <Link
               to="/library"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C6A15B] hover:text-[#f0d08a]"
@@ -182,12 +216,18 @@ export function AchievementsPage() {
           </div>
         </div>
 
-        {sessions.length === 0 ? (
+        {filteredSessions.length === 0 ? (
           <div className="p-10 rounded-xl border border-[#806744]/35 bg-[#171C29] text-center space-y-3">
             <Trophy className="w-8 h-8 text-[#C6A15B] mx-auto" />
-            <p className="font-museum text-xl text-[#FFFFFF]">Chưa có lịch sử phiên thử thách nào</p>
+            <p className="font-museum text-xl text-[#FFFFFF]">
+              {sessions.length === 0
+                ? 'Chưa có lịch sử phiên thử thách nào'
+                : 'Không có phiên chơi nào trong chế độ này'}
+            </p>
             <p className="text-sm text-[#F4F0E7]/75">
-              Hãy tham gia một trong 5 chế độ chơi tại Đấu trường để bắt đầu tích lũy XP và mở khóa huy hiệu.
+              {sessions.length === 0
+                ? 'Hãy tham gia một trong 5 chế độ chơi tại Đấu trường để bắt đầu tích lũy XP và mở khóa huy hiệu.'
+                : 'Hãy chọn "Tất cả" trong thanh lọc phía trên hoặc chơi thêm phiên mới.'}
             </p>
           </div>
         ) : (
@@ -204,7 +244,7 @@ export function AchievementsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#806744]/20">
-                {sessions.map((s) => (
+                {filteredSessions.map((s) => (
                   <tr key={s.id} className="hover:bg-[#1e2436]/50 transition-colors">
                     <td className="py-3.5 px-4 font-semibold text-[#FFFFFF]">
                       {MODE_LABELS[s.mode] || s.mode}
@@ -230,6 +270,25 @@ export function AchievementsPage() {
             </table>
           </div>
         )}
+
+        <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#806744]/30">
+          <button
+            type="button"
+            onClick={handleBack}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#171C29] border border-[#C6A15B]/45 hover:border-[#C6A15B] text-xs font-semibold text-[#F0D08A] cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Quay lại
+          </button>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#171C29] border border-[#806744]/45 hover:border-[#C6A15B] text-xs font-semibold text-[#F4F0E7]/85 cursor-pointer"
+          >
+            <ArrowUp className="w-3.5 h-3.5 text-[#C6A15B]" />
+            Lên đầu trang
+          </button>
+        </div>
       </section>
     </div>
   );

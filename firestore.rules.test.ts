@@ -57,11 +57,11 @@ export const dirtyDozenTests: SecurityTestCase[] = [
   },
   {
     id: 6,
-    name: 'Unverified Email Write',
+    name: 'Cross-User Profile Write',
     operation: 'update',
-    path: '/users/userA',
+    path: '/users/userB',
     auth: { uid: 'userA', email: 'a@example.com', email_verified: false },
-    payload: { displayName: 'Unverified' },
+    payload: { displayName: 'TamperUserB' },
     expected: 'PERMISSION_DENIED',
   },
   {

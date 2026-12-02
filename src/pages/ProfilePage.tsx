@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Bookmark, Check, Loader2, Save, Trash2, User as UserIcon } from 'lucide-react';
+import { ArrowLeft, ArrowUp, Bookmark, Check, Loader2, Save, Trash2, User as UserIcon } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { AVATAR_PRESETS, HISTORICAL_CATEGORIES } from '../data/categories';
 import { getImageAsset } from '../data/imageRegistry';
@@ -9,6 +9,12 @@ import type { AgeGroup, ChallengeDifficulty, KnowledgeLevel } from '../types/his
 export function ProfilePage() {
   const navigate = useNavigate();
   const { profile, notes, updatePreferences, deleteStudyNote } = useAuth();
+  const [noteFilter, setNoteFilter] = useState<'all' | 'lesson' | 'question' | 'artifact'>('all');
+
+  const filteredNotes = useMemo(
+    () => (noteFilter === 'all' ? notes : notes.filter((n) => n.targetType === noteFilter)),
+    [noteFilter, notes]
+  );
 
   const handleBack = () => {
     if (window.history.length > 1) {
@@ -65,7 +71,7 @@ export function ProfilePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={handleBack}
@@ -74,6 +80,22 @@ export function ProfilePage() {
           <ArrowLeft className="w-3.5 h-3.5" />
           Quay lại
         </button>
+        <select
+          aria-label="Lướt xuống mục hồ sơ"
+          defaultValue=""
+          onChange={(e) => {
+            const targetId = e.target.value;
+            if (!targetId) return;
+            document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            e.target.value = '';
+          }}
+          className="px-3 py-1.5 rounded-lg bg-[#171C29] border border-[#C6A15B]/50 text-xs font-semibold text-[#F0D08A] focus:outline-none focus:border-[#C6A15B] cursor-pointer"
+        >
+          <option value="">Lướt xuống mục...</option>
+          <option value="prof-form">Thông tin &amp; Avatar</option>
+          <option value="prof-interests">Chủ đề lịch sử yêu thích</option>
+          <option value="prof-notes">Sổ tay Lịch sử cá nhân ({notes.length})</option>
+        </select>
       </div>
       <div className="flex flex-col sm:flex-row sm:items-center gap-5 border-b border-[#806744]/35 pb-6">
         <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#C6A15B] bg-[#171C29] shrink-0">
@@ -113,6 +135,7 @@ export function ProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Profile & Personalization Form */}
         <form
+          id="prof-form"
           onSubmit={handleSaveProfile}
           className="lg:col-span-7 rounded-2xl border border-[#806744]/40 bg-[#171C29] p-6 space-y-6"
         >
@@ -226,7 +249,7 @@ export function ProfilePage() {
           </div>
 
           {/* Interests */}
-          <div>
+          <div id="prof-interests">
             <p className="text-xs font-bold text-[#F0D08A] mb-2">Chủ đề lịch sử yêu thích</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {HISTORICAL_CATEGORIES.map((cat) => {
@@ -263,22 +286,36 @@ export function ProfilePage() {
         </form>
 
         {/* Right: Personal Saved Study Notes from Firestore */}
-        <section className="lg:col-span-5 rounded-2xl border border-[#806744]/40 bg-[#171C29] p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#806744]/30 pb-3">
+        <section id="prof-notes" className="lg:col-span-5 rounded-2xl border border-[#806744]/40 bg-[#171C29] p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#806744]/30 pb-3">
             <h2 className="font-museum text-xl font-bold text-[#FFFFFF] flex items-center gap-2">
               <Bookmark className="w-5 h-5 text-[#C6A15B]" />
-              Sổ tay Lịch sử cá nhân ({notes.length})
+              Sổ tay cá nhân ({filteredNotes.length})
             </h2>
+            <select
+              aria-label="Lọc sổ tay theo loại"
+              value={noteFilter}
+              onChange={(e) =>
+                setNoteFilter(e.target.value as 'all' | 'lesson' | 'question' | 'artifact')
+              }
+              className="px-2.5 py-1.5 rounded-lg bg-[#101827] border border-[#C6A15B]/50 text-xs font-semibold text-[#F0D08A] focus:outline-none focus:border-[#C6A15B] cursor-pointer"
+            >
+              <option value="all">Loại: Tất cả ({notes.length})</option>
+              <option value="lesson">Bài học</option>
+              <option value="question">Câu hỏi</option>
+              <option value="artifact">Hiện vật</option>
+            </select>
           </div>
 
-          {notes.length === 0 ? (
+          {filteredNotes.length === 0 ? (
             <p className="text-sm text-[#F4F0E7]/75 leading-relaxed">
-              Chưa có ghi chú nào. Trong mỗi bài học hoặc phần Giải mã chuyên sâu sau câu hỏi, bạn
-              có thể nhấn &ldquo;Lưu vào sổ tay&rdquo; để ôn lại bất kỳ lúc nào.
+              {notes.length === 0
+                ? 'Chưa có ghi chú nào. Trong mỗi bài học hoặc phần Giải mã chuyên sâu sau câu hỏi, bạn có thể nhấn "Lưu vào sổ tay" để ôn lại bất kỳ lúc nào.'
+                : 'Không có ghi chú nào thuộc loại bạn vừa chọn.'}
             </p>
           ) : (
             <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
-              {notes.map((n) => (
+              {filteredNotes.map((n) => (
                 <div
                   key={n.id}
                   className="p-4 rounded-xl bg-[#101827] border border-[#806744]/35 space-y-2"
@@ -300,6 +337,25 @@ export function ProfilePage() {
             </div>
           )}
         </section>
+      </div>
+
+      <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#806744]/30">
+        <button
+          type="button"
+          onClick={handleBack}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#171C29] border border-[#C6A15B]/45 hover:border-[#C6A15B] text-xs font-semibold text-[#F0D08A] cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Quay lại
+        </button>
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#171C29] border border-[#806744]/45 hover:border-[#C6A15B] text-xs font-semibold text-[#F4F0E7]/85 cursor-pointer"
+        >
+          <ArrowUp className="w-3.5 h-3.5 text-[#C6A15B]" />
+          Lên đầu trang
+        </button>
       </div>
     </div>
   );

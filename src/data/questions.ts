@@ -978,4 +978,457 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       ],
     },
   },
+  {
+    id: 'q-vn-1975-reunification',
+    categoryId: 'vietnam',
+    lessonId: 'lesson-vn-dienbienphu',
+    difficulty: 'easy',
+    eventTitle: 'Ngày Thống nhất Đất nước (30/4/1975)',
+    era: 'Thế kỷ XX · 1975',
+    question:
+      'Quan sát bức ảnh lịch sử tại cổng Dinh Độc Lập trưa ngày 30/4/1975: Chiến dịch quyết định nào đã khép lại cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975, thu non sông Việt Nam về một mối?',
+    options: [
+      'Chiến dịch Hồ Chí Minh',
+      'Chiến dịch Việt Bắc Thu – Đông',
+      'Chiến dịch Biên giới 1950',
+      'Khởi nghĩa Yên Thế',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-VN-1975',
+    backdropImageId: 'BG-VN-DBP',
+    relatedImageId: 'BG-VN-DBP',
+    lifelines: {
+      documentClue:
+        'Chiến dịch cuối cùng mang tên vị lãnh tụ kính yêu của dân tộc, diễn ra thần tốc từ ngày 26/4 đến 11h30 ngày 30/4/1975.',
+      chronologyGeoHint:
+        'Địa điểm: Trung tâm Sài Gòn (TP. Hồ Chí Minh ngày nay), trưa ngày 30/4/1975.',
+    },
+    shortExplanation:
+      'Chiến dịch Hồ Chí Minh lịch sử (26–30/4/1975) giải phóng hoàn toàn miền Nam, mở ra kỷ nguyên độc lập, thống nhất và đi lên xây dựng đất nước.',
+    deepDive: {
+      whyCorrect:
+        'Sau khi các chiến dịch Tây Nguyên và Huế – Đà Nẵng làm tan rã hệ thống phòng thủ đối phương, Bộ Chính trị quyết định mở Chiến dịch Hồ Chí Minh tiến công từ 5 hướng vào Sài Gòn với phương châm "Thần tốc, táo bạo, bất ngờ, chắc thắng", kết thúc lúc 11h30 ngày 30/4/1975.',
+      wrongOptionsContrast:
+        'Việt Bắc (1947) và Biên giới (1950) diễn ra trong kháng chiến chống Pháp; Khởi nghĩa Yên Thế diễn ra cuối thế kỷ XIX – đầu XX.',
+      causalChain: {
+        cause: 'Thế và lực của cách mạng Việt Nam áp đảo sau thắng lợi Tây Nguyên và Huế – Đà Nẵng đầu năm 1975.',
+        decisionOrTurningPoint:
+          'Bộ Chính trị phát động Chiến dịch Hồ Chí Minh (26–30/4/1975) giải phóng Sài Gòn.',
+        longTermImpact:
+          'Chấm dứt 30 năm chiến tranh, thống nhất hoàn toàn lãnh thổ Việt Nam.',
+      },
+      sources: [
+        'Bảo tàng Lịch sử Quân sự Việt Nam',
+        'Viện Lịch sử Quân sự Việt Nam — Lịch sử Kháng chiến chống Mỹ',
+      ],
+      followUpSuggestions: [
+        'Vì sao Chiến dịch Hồ Chí Minh được triển khai với tốc độ "thần tốc" như vậy trong tháng 4/1975?',
+      ],
+    },
+  },
+  {
+    id: 'q-vn-hich-tuong-si',
+    categoryId: 'figures',
+    lessonId: 'lesson-figures-leadership',
+    difficulty: 'medium',
+    eventTitle: 'Áng văn Chính luận Thời Trần',
+    era: 'Nhà Trần · Thế kỷ XIII',
+    question:
+      'Quan sát bức tranh vị chủ tướng cầm bút thảo văn kiện giữa chiến thuyền rực lửa: Tác phẩm nào do Trần Hưng Đạo viết trước cuộc kháng chiến lần thứ hai (1285) nhằm khơi dậy tinh thần trung quân ái quốc cho binh sĩ?',
+    options: [
+      'Hịch tướng sĩ (Dụ chư tì tướng hịch văn)',
+      'Nam quốc sơn hà',
+      'Bình Ngô đại cáo',
+      'Chiếu dời đô',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-VN-HICH',
+    backdropImageId: 'BG-INK-CAVALRY',
+    relatedImageId: 'ART-VN-TRANHUNGDAO',
+    lifelines: {
+      documentClue:
+        'Tác phẩm có câu nổi tiếng: "Ta thường tới bữa quên ăn, nửa đêm vỗ gối, ruột đau như cắt, nước mắt đầm đìa..."',
+      chronologyGeoHint:
+        'Soạn khoảng năm 1284 trước cuộc kháng chiến chống quân Nguyên – Mông lần thứ 2.',
+    },
+    shortExplanation:
+      'Hịch tướng sĩ là kiệt tác chính luận của Trần Quốc Tuấn nhằm thức tỉnh ý chí tự tôn dân tộc và kỷ luật quân ngũ trước giặc Nguyên – Mông.',
+    deepDive: {
+      whyCorrect:
+        'Trước đạo quân Nguyên – Mông khét tiếng tàn bạo, một số tì tướng nhà Trần từng có tâm lý e ngại hoặc ham hưởng lạc. Hịch tướng sĩ vừa phê phán thẳng thắn, vừa khơi gợi lòng tự hào dân tộc, biến nỗi lo thành quyết tâm "Sát Thát".',
+      wrongOptionsContrast:
+        'Nam quốc sơn hà gắn với thời Lý (TK XI); Chiếu dời đô do Lý Công Uẩn ban năm 1010; Bình Ngô đại cáo do Nguyễn Trãi soạn năm 1428.',
+      causalChain: {
+        cause: 'Nguy cơ xâm lược lần hai từ đế quốc Nguyên – Mông tạo tâm lý dao động ở một bộ phận binh sĩ.',
+        decisionOrTurningPoint:
+          'Trần Hưng Đạo soạn Hịch tướng sĩ và phổ biến Binh thư yếu lược.',
+        longTermImpact:
+          'Thống nhất ý chí toàn quân, góp phần vào thắng lợi vang dội năm 1285 và 1288.',
+      },
+      sources: ['Đại Việt Sử ký Toàn thư — Bản kỷ nhà Trần'],
+      followUpSuggestions: [
+        'Vì sao câu văn trong Hịch tướng sĩ lại có sức lay động mạnh mẽ hơn mệnh lệnh hành chính thông thường?',
+      ],
+    },
+  },
+  {
+    id: 'q-rm-forum-civic',
+    categoryId: 'rome',
+    lessonId: 'lesson-rome-empire',
+    difficulty: 'easy',
+    eventTitle: 'Trung tâm Đô thị Cổ đại Rome',
+    era: 'Đế chế La Mã · TK I – II SCN',
+    question:
+      'Quan sát bức tranh toàn cảnh Quảng trường Forum Romanum với đền đài, khải hoàn môn và quân đoàn Legion: Khu vực này giữ vai trò gì trong đời sống đế chế?',
+    options: [
+      'Trái tim chính trị, pháp luật, tôn giáo và thương mại của thành Rome và toàn đế chế',
+      'Khu rừng săn bắn hoang dã ngoài biên giới phía Bắc',
+      'Cảng biển đóng tàu hơi nước thời Cách mạng Công nghiệp',
+      'Nơi chôn cất các Pharaoh Ai Cập cổ đại',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-ROME-FORUM',
+    backdropImageId: 'BG-ANCIENT-CHARIOT',
+    relatedImageId: 'PLATE-RM-COLOSSEUM',
+    lifelines: {
+      documentClue:
+        'Đây là nơi đặt Viện Nguyên lão (Curia), diễn đàn diễn thuyết (Rostra), các đền thờ và ngân khố nhà nước La Mã.',
+      chronologyGeoHint:
+        'Nằm tại thung lũng giữa đồi Palatine và đồi Capitoline ở trung tâm thành Rome.',
+    },
+    shortExplanation:
+      'Forum Romanum là trung tâm hành chính, xét xử, buôn bán và nghi lễ công cộng quan trọng bậc nhất của thế giới La Mã.',
+    deepDive: {
+      whyCorrect:
+        'Mọi đạo luật quan trọng, bài diễn văn tranh cử, nghi lễ mừng công của quân đoàn chiến thắng và giao dịch ngân hàng tại Rome đều diễn ra quanh quảng trường Forum Romanum.',
+      wrongOptionsContrast:
+        'Tàu hơi nước ra đời thế kỷ XVIII–XIX; nơi an nghỉ của các Pharaoh là Ai Cập cổ đại.',
+      causalChain: {
+        cause: 'Vùng trũng giữa các ngọn đồi thành Rome được thoát nước nhờ cống ngầm Cloaca Maxima.',
+        decisionOrTurningPoint:
+          'Quy hoạch Forum làm không gian công cộng chung kết nối Viện Nguyên lão, đền thờ và chợ.',
+        longTermImpact:
+          'Trở thành hình mẫu cho quảng trường trung tâm (plaza/civic center) tại nhiều đô thị phương Tây.',
+      },
+      sources: ['Mary Beard, "SPQR: A History of Ancient Rome"'],
+      followUpSuggestions: [
+        'Chữ viết tắt "SPQR" trên quân kỳ La Mã có ý nghĩa là gì?',
+      ],
+    },
+  },
+  {
+    id: 'q-rev-napoleon-code',
+    categoryId: 'revolutions',
+    lessonId: 'lesson-revolutions-industrial',
+    difficulty: 'medium',
+    eventTitle: 'Thời đại Napoléon & Luật pháp Hiện đại',
+    era: 'Đầu thế kỷ XIX (1804 – 1815)',
+    question:
+      'Quan sát chân dung Napoleon Bonaparte những năm cuối đời trên đảo Saint Helena: Bên cạnh tài thao lược quân sự, di sản thể chế lâu bền nhất của ông đối với châu Âu và thế giới là gì?',
+    options: [
+      'Bộ luật Dân sự Napoléon (1804) khẳng định quyền bình đẳng trước pháp luật và bảo vệ quyền sở hữu cá nhân',
+      'Khôi phục hoàn toàn chế độ nông nô phong kiến trung cổ',
+      'Phát minh ra máy in chữ rời kim loại',
+      'Thiết lập hệ thống tàu điện ngầm đầu tiên tại châu Mỹ',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-NAPOLEON-EXILE',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'ART-RENAISSANCE-INDUSTRIAL',
+    lifelines: {
+      documentClue:
+        'Chính Napoleon từng tự hào nhận xét lúc cuối đời: di sản trường tồn nhất của ông không phải 40 trận thắng, mà là bộ luật dân sự ban hành năm 1804.',
+      chronologyGeoHint:
+        'Nước Pháp hậu Cách mạng 1789, đầu thế kỷ XIX.',
+    },
+    shortExplanation:
+      'Bộ luật Dân sự 1804 (Code Napoléon) hệ thống hóa nhiều thành quả của Cách mạng Pháp về bình đẳng pháp lý và trở thành nền tảng cho luật dân sự nhiều nước.',
+    deepDive: {
+      whyCorrect:
+        'Trước 1789, nước Pháp tồn tại hàng trăm tập quán pháp địa phương rối rắm và đặc quyền đẳng cấp. Bộ luật 1804 thống nhất pháp luật toàn quốc, xóa bỏ đặc quyền phong kiến và đảm bảo quyền sở hữu tư nhân — ảnh hưởng sâu rộng sang nhiều quốc gia châu Âu, Mỹ Latinh và cả châu Á.',
+      wrongOptionsContrast:
+        'Máy in thuộc thế kỷ XV (Gutenberg); Bộ luật Napoléon trái lại xóa bỏ tàn dư nông nô phong kiến ở những vùng ông kiểm soát.',
+      causalChain: {
+        cause: 'Nhu cầu ổn định trật tự xã hội và hệ thống hóa thành quả Cách mạng Pháp 1789.',
+        decisionOrTurningPoint:
+          'Năm 1804, ban hành Bộ luật Dân sự thống nhất trên toàn lãnh thổ Pháp.',
+        longTermImpact:
+          'Đặt nền móng cho hệ thống Dân luật (Civil Law) phổ biến nhất thế giới ngày nay.',
+      },
+      sources: ['Andrew Roberts, "Napoleon: A Life", Viking (2014)'],
+      followUpSuggestions: [
+        'Vì sao Bộ luật Napoléon vẫn có ảnh hưởng đến hệ thống pháp luật của nhiều nước ngoài châu Âu?',
+      ],
+    },
+  },
+  {
+    id: 'q-asia-india-ganges',
+    categoryId: 'china',
+    lessonId: 'lesson-china-silkroad',
+    difficulty: 'easy',
+    eventTitle: 'Văn minh Sông Ấn – Sông Hằng',
+    era: 'Cổ – Trung đại · Nam Á',
+    question:
+      'Quan sát quần thể đền đài cổ kính bên bờ sông Hằng: Đóng góp khoa học vĩ đại nào của cư dân Ấn Độ cổ đại vẫn đang được cả nhân loại sử dụng hằng ngày trong toán học và công nghệ?',
+    options: [
+      'Hệ thống 10 chữ số thập phân (bao gồm phát minh ra số 0)',
+      'Động cơ hơi nước đốt than đá',
+      'Thức cột đá cẩm thạch Doric',
+      'Chữ viết tượng hình trên giấy cói Papyrus',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-INDIA-GANGES',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'MAP-CN-SILKROAD',
+    lifelines: {
+      documentClue:
+        'Các nhà toán học Ả Rập sau này tiếp thu ký hiệu thập phân này từ Ấn Độ rồi truyền sang châu Âu (nên hay gọi là chữ số Ả Rập – Ấn Độ).',
+      chronologyGeoHint:
+        'Khoảng thế kỷ V – VII SCN (thời Gupta với nhà toán học Aryabhata và Brahmagupta).',
+    },
+    shortExplanation:
+      'Người Ấn Độ cổ đại sáng tạo hệ đếm thập phân kèm chữ số 0 (Shunya), tạo cuộc cách mạng cho phép tính đại số, thiên văn và khoa học máy tính sau này.',
+    deepDive: {
+      whyCorrect:
+        'Trước khi có ký hiệu số 0 và hệ vị trí thập phân, việc cộng trừ nhân chia bằng số La Mã cực kỳ phức tạp. Các học giả Ấn Độ như Aryabhata và Brahmagupta đã chuẩn hóa phép tính với số 0, sau đó lan qua thế giới Hồi giáo (Al-Khwarizmi) vào châu Âu.',
+      wrongOptionsContrast:
+        'Động cơ hơi nước là phát minh ở Anh (TK XVIII); cột Doric thuộc Hy Lạp; giấy Papyrus thuộc Ai Cập cổ đại.',
+      causalChain: {
+        cause: 'Nhu cầu tính toán thiên văn, lịch pháp và thương mại phát triển tại lưu vực sông Hằng – sông Ấn.',
+        decisionOrTurningPoint:
+          'Sáng tạo hệ ký hiệu thập phân 0–9 có giá trị theo vị trí hàng đơn vị, chục, trăm.',
+        longTermImpact:
+          'Trở thành ngôn ngữ số học chung của toàn nhân loại ngày nay.',
+      },
+      sources: ['Georges Ifrah, "The Universal History of Numbers"'],
+      followUpSuggestions: [
+        'Vì sao chữ số Ấn Độ khi truyền sang phương Tây lại thường được gọi là "chữ số Ả Rập"?',
+      ],
+    },
+  },
+  {
+    id: 'q-eu-world-map-terra',
+    categoryId: 'inventions',
+    lessonId: 'lesson-europe-inventions',
+    difficulty: 'medium',
+    eventTitle: 'Bản đồ Cổ & Kỹ nguyên Đại dương',
+    era: 'Thế kỷ XVI – XVII',
+    question:
+      'Quan sát tấm bản đồ cổ ghi dòng chữ "Terra Incognita" (Vùng đất chưa biết): Thiết bị hàng hải nào giúp thủy thủ đo góc Mặt Trời hoặc Sao Bắc Đẩu để xác định vĩ độ giữa đại dương mênh mông?',
+    options: [
+      'Thước đo thiên văn Astrolabe (hoặc thước Tứ phân / Sextant)',
+      'Máy in chữ rời kim loại',
+      'Đầu máy xe lửa hơi nước',
+      'Trống đồng đúc khuôn hai mang',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-WORLD-MAP',
+    backdropImageId: 'BG-SEA-WAVE',
+    relatedImageId: 'ART-RENAISSANCE-INDUSTRIAL',
+    lifelines: {
+      documentClue:
+        'Dụng cụ bằng đồng có đĩa chia độ và kim ngắm sao, được các nhà thiên văn thế giới Hồi giáo hoàn thiện trước khi phổ biến tại Bồ Đào Nha và Tây Ban Nha.',
+      chronologyGeoHint:
+        'Sử dụng song song với la bàn từ tính trên các con tàu vượt Đại Tây Dương thế kỷ XV–XVI.',
+    },
+    shortExplanation:
+      'Thước Astrolabe cho phép thủy thủ đo độ cao của thiên thể so với đường chân trời để tính vĩ độ, kết hợp cùng la bàn chỉ hướng mở đường vẽ lại bản đồ thế giới.',
+    deepDive: {
+      whyCorrect:
+        'Trên biển khơi không có mốc đất liền, nếu chỉ có la bàn mới biết hướng đi mà chưa biết vị trí Bắc–Nam (vĩ độ). Nhờ thước Astrolabe đo góc sao Bắc Đẩu hoặc Mặt Trời lúc chính ngọ, các hoa tiêu định vị được vĩ độ chính xác hơn hẳn.',
+      wrongOptionsContrast:
+        'Máy in dùng nhân bản sách; đầu máy hơi nước xuất hiện thế kỷ XIX; trống đồng thuộc văn minh Đông Sơn.',
+      causalChain: {
+        cause: 'Tàu châu Âu bắt đầu rời vùng ven bờ Địa Trung Hải để vượt ra giữa Đại Tây Dương rộng lớn.',
+        decisionOrTurningPoint:
+          'Ứng dụng la bàn từ tính và thước Astrolabe trong hàng hải viễn dương.',
+        longTermImpact:
+          'Thay thế dần các vùng "Terra Incognita" trên bản đồ bằng hình hài chính xác của các lục địa.',
+      },
+      sources: ['British Library Cartographic Collections'],
+      followUpSuggestions: [
+        'Sau vĩ độ, các nhà khoa học phải mất thêm bao lâu mới giải được bài toán xác định kinh độ trên biển?',
+      ],
+    },
+  },
+  {
+    id: 'q-vn-haibatrung-40',
+    categoryId: 'vietnam',
+    lessonId: 'lesson-vn-dongson',
+    difficulty: 'easy',
+    eventTitle: 'Khởi nghĩa Hai Bà Trưng (Năm 40 SCN)',
+    era: 'Thế kỷ I SCN',
+    question:
+      'Quan sát bức tranh tái hiện hai nữ anh hùng cưỡi voi chiến trước mặt Trống đồng Đông Sơn: Cuộc khởi nghĩa năm 40 SCN do Hai Bà Trưng lãnh đạo nhằm mục tiêu lịch sử nào?',
+    options: [
+      'Đánh đuổi chính quyền đô hộ nhà Đông Hán, khôi phục nền tự chủ của người Việt',
+      'Ký kết hòa ước giao thương trên Con đường Tơ lụa với Đế chế La Mã',
+      'Xây dựng tuyến đường sắt hơi nước đầu tiên tại Đông Nam Á',
+      'Mở cuộc viễn chinh vượt Đại Tây Dương tìm châu Mỹ',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-VN-HAIBATRUNG',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'PLATE-VN-DONGSON',
+    lifelines: {
+      documentClue:
+        'Hai chị em Trưng Trắc và Trưng Nhị dựng cờ khởi nghĩa ở cửa sông Hát (Mê Linh), được nhân dân 65 thành Giao Chỉ hưởng ứng.',
+      chronologyGeoHint:
+        'Năm 40 SCN tại vùng đồng bằng Bắc Bộ (Mê Linh – Cổ Loa – Luy Lâu).',
+    },
+    shortExplanation:
+      'Năm 40 SCN, Trưng Trắc và Trưng Nhị lãnh đạo cuộc khởi nghĩa thắng lợi, đánh đuổi Thái thú Tô Định và lập quốc đóng đô ở Mê Linh.',
+    deepDive: {
+      whyCorrect:
+        'Cuộc khởi nghĩa Hai Bà Trưng là cuộc khởi nghĩa quy mô lớn đầu tiên chống ách Bắc thuộc, khẳng định ý chí độc lập và vị thế đặc biệt của phụ nữ Việt Nam trong lịch sử dựng nước và giữ nước.',
+      wrongOptionsContrast:
+        'Con đường Tơ lụa do nhà Hán và Trung Á thiết lập; đường sắt hơi nước và thám hiểm Đại Tây Dương diễn ra ở châu Âu thế kỷ XV–XIX.',
+      causalChain: {
+        cause: 'Chính sách bóc lột hà khắc và đồng hóa của chính quyền đô hộ Đông Hán ở Giao Chỉ.',
+        decisionOrTurningPoint:
+          'Trưng Trắc cùng em gái Trưng Nhị tập hợp hào kiệt bốn phương phất cờ khởi nghĩa mùa xuân năm 40 SCN.',
+        longTermImpact:
+          'Mở đầu truyền thống bất khuất chống ngoại xâm suốt thời kỳ Bắc thuộc của dân tộc Việt Nam.',
+      },
+      sources: ['Đại Việt Sử ký Toàn thư', 'Di tích Đền Hai Bà Trưng Mê Linh'],
+      followUpSuggestions: [
+        'Vì sao biểu tượng Trống đồng Đông Sơn luôn gắn liền với khí thế của cuộc khởi nghĩa Hai Bà Trưng?',
+      ],
+    },
+  },
+  {
+    id: 'q-gr-alexander-hellenism',
+    categoryId: 'greece',
+    lessonId: 'lesson-greece-athens',
+    difficulty: 'medium',
+    eventTitle: 'Alexander Đại Đế & Kỷ nguyên Hy Lạp Hóa',
+    era: '334 – 323 TCN',
+    question:
+      'Quan sát chân dung Alexander Đại Đế cưỡi chiến mã Bucephalus: Hệ quả văn hóa lớn nhất từ các cuộc viễn chinh của ông trải dài từ Hy Lạp qua Ba Tư đến tận lưu vực sông Ấn là gì?',
+    options: [
+      'Hình thành nền văn hóa Hy Lạp hóa (Hellenistic) giao thoa sâu rộng giữa văn minh Hy Lạp và Phương Đông',
+      'Xóa bỏ hoàn toàn chữ viết và thương mại tại vùng Địa Trung Hải',
+      'Thống nhất toàn bộ châu Mỹ dưới quyền Đế chế Macedonia',
+      'Khởi phát Cách mạng Công nghiệp dựa trên máy hơi nước',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-ALEXANDER-GREAT',
+    backdropImageId: 'BG-ANCIENT-CHARIOT',
+    relatedImageId: 'PLATE-GR-PARTHENON',
+    lifelines: {
+      documentClue:
+        'Thành phố Alexandria tại Ai Cập trở thành trung tâm học thuật lớn nhất Địa Trung Hải với Thư viện Alexandria nổi tiếng.',
+      chronologyGeoHint:
+        'Thế kỷ IV TCN (334–323 TCN), từ Macedonia qua Tiểu Á, Ai Cập, Lưỡng Hà tới Tây Bắc Ấn Độ.',
+    },
+    shortExplanation:
+      'Cuộc viễn chinh của Alexander Đại Đế tạo nên kỷ nguyên Hy Lạp hóa (Hellenistic), kết nối tri thức toán học, kiến trúc và triết học giữa Địa Trung Hải, Ba Tư, Ai Cập và Ấn Độ.',
+    deepDive: {
+      whyCorrect:
+        'Sau chiến thắng trước Đế chế Ba Tư Achaemenid, hàng chục đô thị mang tên Alexandria được lập nên, thúc đẩy giao lưu ngôn ngữ Hy Lạp, khoa học tự nhiên (Euclid, Archimedes) và nghệ thuật điêu khắc xuyên lục địa.',
+      wrongOptionsContrast:
+        'Thương mại Địa Trung Hải trái lại tăng mạnh nhờ thống nhất tiền tệ và đô thị; châu Mỹ và máy hơi nước thuộc những thời kỳ rất xa sau.',
+      causalChain: {
+        cause: 'Liên minh thành bang Hy Lạp – Macedonia bước vào cuộc viễn chinh phương Đông năm 334 TCN.',
+        decisionOrTurningPoint:
+          'Xây dựng mạng lưới đô thị học thuật như Alexandria và khuyến khích giao lưu văn hóa Đông – Tây.',
+        longTermImpact:
+          'Đặt nền tảng khoa học và văn hóa Hy Lạp hóa kéo dài nhiều thế kỷ trước khi La Mã kế thừa.',
+      },
+      sources: ['Arrian, "Anabasis of Alexander"', 'UNESCO Alexandria Archaeological Heritage'],
+      followUpSuggestions: [
+        'Thư viện Alexandria cổ đại đã đóng góp gì cho thiên văn học và địa lý học cổ đại?',
+      ],
+    },
+  },
+  {
+    id: 'q-eu-sistine-renaissance',
+    categoryId: 'europe',
+    lessonId: 'lesson-europe-inventions',
+    difficulty: 'medium',
+    eventTitle: 'Bích họa Nhà nguyện Sistine · Thời Phục Hưng Ý',
+    era: '1508 – 1512',
+    question:
+      'Tác phẩm bích họa "Chúa Tạo dựng Adam" trên trần Nhà nguyện Sistine phản ánh tinh thần cốt lõi nào của thời kỳ Phục Hưng (Renaissance) tại Ý?',
+    options: [
+      'Nghiên cứu chuẩn xác giải phẫu học con người, tỷ lệ phối cảnh và đề cao giá trị Nhân văn (Humanism)',
+      'Tuyệt đối cấm vẽ cơ thể người và chỉ dùng họa tiết hình học trừu tượng',
+      'Kỹ thuật in ảnh kỹ thuật số phát minh vào thế kỷ XX',
+      'Nghệ thuật đúc trống đồng của cư dân Đông Sơn',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-SISTINE-ADAM',
+    backdropImageId: 'ART-EU-BAROQUE-CEILING',
+    relatedImageId: 'PLATE-EU-FLORENCE',
+    lifelines: {
+      documentClue:
+        'Tác giả của kiệt tác bích họa này là danh họa – nhà điêu khắc Michelangelo Buonarroti, cùng thời với Leonardo da Vinci.',
+      chronologyGeoHint:
+        'Hoàn thành khoảng 1508–1512 tại Rome (Vatican) trong giai đoạn Phục Hưng Đỉnh cao.',
+    },
+    shortExplanation:
+      'Michelangelo kết hợp nghiên cứu giải phẫu học thực nghiệm với cảm hứng điêu khắc Hy – La cổ đại, tôn vinh vẻ đẹp và trí tuệ con người trong tinh thần Nhân văn Phục Hưng.',
+    deepDive: {
+      whyCorrect:
+        'Khác với hội họa phẳng thời Trung cổ, các danh họa Phục Hưng Ý như Michelangelo và Leonardo da Vinci trực tiếp nghiên cứu giải phẫu, cơ bắp và luật phối cảnh ba chiều để khắc họa con người sống động, đầy khí phách.',
+      wrongOptionsContrast:
+        'Phục Hưng không cấm vẽ con người mà đặt con người ở trung tâm sáng tạo; nhiếp ảnh kỹ thuật số và đúc trống đồng hoàn toàn khác thời đại.',
+      causalChain: {
+        cause: 'Chủ nghĩa Nhân văn Phục Hưng tái khám phá di sản triết học, điêu khắc Hy Lạp – La Mã cổ đại.',
+        decisionOrTurningPoint:
+          'Michelangelo trực tiếp thực hiện trần bích họa Nhà nguyện Sistine bằng kỹ thuật fresco ướt bền màu.',
+        longTermImpact:
+          'Trở thành chuẩn mực đỉnh cao của nghệ thuật phương Tây và giải phẫu mỹ thuật.',
+      },
+      sources: ['Musei Vaticani — Cappella Sistina Archive'],
+      followUpSuggestions: [
+        'Kỹ thuật vẽ bích họa tươi (buon fresco) đòi hỏi họa sĩ phải làm việc chính xác như thế nào?',
+      ],
+    },
+  },
+  {
+    id: 'q-rev-enlightenment-salon',
+    categoryId: 'revolutions',
+    lessonId: 'lesson-revolutions-modern',
+    difficulty: 'hard',
+    eventTitle: 'Phòng khách Khai sáng & Tiền đề Cách mạng Pháp (TK XVIII)',
+    era: 'Thế kỷ XVIII',
+    question:
+      'Trong bức tranh phòng khách châu Âu thế kỷ XVIII, trào lưu triết học nào đã nảy nở mạnh mẽ tại các salon tri thức để đặt nền tảng lý luận cho Cách mạng Pháp 1789 và Tuyên ngôn Nhân quyền?',
+    options: [
+      'Phong trào Triết học Ánh sáng (Enlightenment) với Montesquieu, Voltaire và Jean-Jacques Rousseau',
+      'Chế độ phong kiến khép kín Sakoku thời Mạc phủ Edo Nhật Bản',
+      'Học thuyết chiến tranh bằng chiến xa thời Đồ đồng',
+      'Luật Hammurabi khắc trên bia đá Lưỡng Hà',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-EU-SALON',
+    backdropImageId: 'ART-NAPOLEON-EXILE',
+    relatedImageId: 'ART-CLASSICAL-HERITAGE',
+    lifelines: {
+      documentClue:
+        'Các nhà tư tưởng này phê phán chế độ quân chủ chuyên chế, đề xuất tam quyền phân lập và chủ quyền thuộc về nhân dân.',
+      chronologyGeoHint:
+        'Thế kỷ XVIII tại Paris và các kinh đô châu Âu trước năm 1789.',
+    },
+    shortExplanation:
+      'Phong trào Ánh sáng (Enlightenment) thế kỷ XVIII đề cao lý trí, quyền tự do bình đẳng công dân và nguyên tắc phân chia quyền lực, trực tiếp châm ngòi cho các cuộc cách mạng dân chủ cận đại.',
+    deepDive: {
+      whyCorrect:
+        'Tại các salon tri thức và thông qua Bách khoa toàn thư (Encyclopédie), tư tưởng của Montesquieu ("Tinh thần pháp luật"), Voltaire và Rousseau ("Khế ước xã hội") đã thức tỉnh công luận về quyền tự nhiên của con người.',
+      wrongOptionsContrast:
+        'Sakoku thuộc Nhật Bản; chiến xa cổ đại thuộc thiên niên kỷ II TCN; Bộ luật Hammurabi thuộc Lưỡng Hà cổ đại (TK XVIII TCN).',
+      causalChain: {
+        cause: 'Mâu thuẫn gay gắt giữa chế độ đẳng cấp phong kiến chuyên chế (Chế độ cũ) với tầng lớp tư sản và nhân dân.',
+        decisionOrTurningPoint:
+          'Sự lan tỏa của Triết học Ánh sáng qua sách báo và các salon thảo luận thế kỷ XVIII.',
+        longTermImpact:
+          'Dẫn tới Cách mạng Pháp 1789 và Tuyên ngôn Nhân quyền – Dân quyền vang dội toàn cầu.',
+      },
+      sources: ['Georges Lefebvre, "The Coming of the French Revolution"'],
+      followUpSuggestions: [
+        'Học thuyết "Tam quyền phân lập" của Montesquieu được vận dụng thế nào trong các hiến pháp hiện đại?',
+      ],
+    },
+  },
 ];

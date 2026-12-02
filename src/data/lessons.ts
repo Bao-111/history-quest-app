@@ -618,4 +618,97 @@ export const HISTORICAL_LESSONS: HistoricalLesson[] = [
       { title: 'Renaissance Europe 1480–1520', authorOrOrg: 'J. R. Hale, Blackwell Publishing' },
     ],
   },
+  {
+    id: 'lesson-vn-1975',
+    categoryId: 'vietnam',
+    title: 'Đại thắng Mùa Xuân 1975 — Thu non sông về một mối',
+    countryOrRegion: 'Việt Nam (Tây Nguyên · Huế – Đà Nẵng · Sài Gòn)',
+    civilization: 'Việt Nam Hiện đại',
+    period: 'Tháng 3 – 4/1975',
+    century: 'Thế kỷ XX (1975)',
+    difficulty: 'easy',
+    estimatedMinutes: 5,
+    heroImageId: 'ART-VN-1975',
+    backdropImageId: 'BG-VN-DBP',
+    introduction:
+      'Mùa Xuân năm 1975, qua ba chiến dịch lớn liên tiếp (Tây Nguyên, Huế – Đà Nẵng và Chiến dịch Hồ Chí Minh), quân và dân Việt Nam đã giải phóng hoàn toàn miền Nam, thống nhất đất nước ngày 30/4/1975.',
+    context:
+      'Sau Hiệp định Paris 1973, tương quan lực lượng chuyển biến mạnh mẽ. Trước thời cơ chiến lược chín muồi đầu năm 1975, Trung ương quyết định rút ngắn kế hoạch giải phóng trong năm 1975 với phương châm "Thần tốc, táo bạo, bất ngờ, chắc thắng".',
+    sections: [
+      {
+        heading: '01. Chiến dịch Hồ Chí Minh và thời khắc trưa 30/4/1975',
+        body: 'Từ ngày 26/4/1975, năm cánh quân chủ lực đồng loạt tiến công vào Sài Gòn. Đến 11h30 ngày 30/4/1975, xe tăng tiến qua cổng Dinh Độc Lập, lá cờ cách mạng tung bay trên nóc dinh, hoàn thành trọn vẹn sự nghiệp giải phóng dân tộc.',
+        imageId: 'ART-VN-1975',
+        keyTakeaway:
+          '30/4/1975 khép lại 30 năm chiến tranh vệ quốc, mở ra kỷ nguyên hòa bình và thống nhất toàn vẹn lãnh thổ Việt Nam.',
+      },
+      {
+        heading: '02. Tiếp nối mạch nguồn hào khí giữ nước nghìn năm',
+        body: 'Tinh thần độc lập tự cường từ chiến thắng Bạch Đằng thế kỷ XIII dưới ngọn cờ Trần Hưng Đạo đến Điện Biên Phủ 1954 và Đại thắng Mùa Xuân 1975 tạo thành sợi chỉ đỏ xuyên suốt lịch sử dân tộc.',
+        imageId: 'ART-VN-TRANHUNGDAO',
+        keyTakeaway:
+          'Đoàn kết toàn dân và nắm bắt đúng thời cơ chiến lược là chìa khóa của mọi thắng lợi lớn trong lịch sử Việt Nam.',
+      },
+    ],
+    keyFigures: [
+      { name: 'Đại tướng Võ Nguyên Giáp', role: 'Ủy viên Bộ Chính trị, Bộ trưởng Quốc phòng chỉ đạo chiến dịch', years: '1911 – 2013' },
+      { name: 'Đại tướng Văn Tiến Dũng', role: 'Tư lệnh Chiến dịch Hồ Chí Minh', years: '1917 – 2002' },
+    ],
+    milestones: [
+      { year: '10/03/1975', event: 'Mở màn Chiến dịch Tây Nguyên bằng trận đánh then chốt Buôn Ma Thuột.' },
+      { year: '26/04/1975', event: 'Năm cánh quân nổ súng mở màn Chiến dịch Hồ Chí Minh.' },
+      { year: '30/04/1975', event: '11h30, giải phóng hoàn toàn Sài Gòn, thống nhất đất nước.' },
+    ],
+    outcomes: 'Chấm dứt chiến tranh, thống nhất hai miền Nam – Bắc và đưa cả nước bước vào thời kỳ hòa bình, dựng xây.',
+    significance: 'Mốc son chói lọi hoàn thành khát vọng độc lập, tự do và thống nhất của dân tộc Việt Nam.',
+    references: [
+      { title: 'Đại thắng Mùa Xuân', authorOrOrg: 'Đại tướng Văn Tiến Dũng, NXB QĐND', year: '1976' },
+    ],
+  },
+  {
+    id: 'lesson-india-civilization',
+    categoryId: 'china',
+    title: 'Văn minh Sông Ấn – Sông Hằng và phát minh số 0 vĩ đại',
+    countryOrRegion: 'Ấn Độ (Nam Á)',
+    civilization: 'Văn minh Ấn Độ cổ – trung đại',
+    period: '2500 TCN – Thế kỷ VII SCN',
+    century: 'Cổ – Trung đại',
+    difficulty: 'easy',
+    estimatedMinutes: 5,
+    heroImageId: 'ART-INDIA-GANGES',
+    backdropImageId: 'BG-DAWN-SKY',
+    introduction:
+      'Bên lưu vực sông Ấn và sông Hằng linh thiêng, cư dân Ấn Độ cổ đại đã kiến tạo đô thị gạch nung quy hoạch bàn cờ từ 2500 TCN, khai sinh nhiều tôn giáo lớn và phát minh ra hệ 10 chữ số thập phân kèm số 0.',
+    context:
+      'Nhờ đất đai phù sa trù phú ở Bắc Ấn và vị trí trung tâm kết nối đường biển Ấn Độ Dương với Con đường Tơ lụa, Ấn Độ trở thành điểm giao thoa rực rỡ về tôn giáo, kiến trúc và khoa học tự nhiên.',
+    sections: [
+      {
+        heading: '01. Dòng sông Hằng — Nơi hội tụ kiến trúc, triết học và tôn giáo',
+        body: 'Từ Ấn Độ giáo đến sự ra đời của Phật giáo vào thế kỷ VI TCN, các trung tâm học thuật dọc lưu vực sông Hằng (như đại học cổ Nalanda) từng thu hút hàng nghìn học giả từ Trung Hoa, Đông Nam Á và Tây Á đến nghiên cứu.',
+        imageId: 'ART-INDIA-GANGES',
+        keyTakeaway:
+          'Văn minh Ấn Độ lan tỏa sâu rộng sang Đông Nam Á qua hòa bình giao thương về chữ viết, kiến trúc đền tháp và tư tưởng.',
+      },
+      {
+        heading: '02. Hệ chữ số 0–9 và cuộc cách mạng Toán học toàn cầu',
+        body: 'Các nhà toán học Ấn Độ thời Gupta như Aryabhata và Brahmagupta đã chuẩn hóa ký hiệu số 0 và nguyên lý hệ thập phân theo vị trí — phát minh được thế giới Ả Rập tiếp nhận rồi truyền khắp toàn cầu.',
+        imageId: 'ART-WORLD-MAP',
+        keyTakeaway:
+          'Không có ký hiệu số 0 của Ấn Độ cổ đại, khó có đại số hiện đại, tài chính hay khoa học máy tính ngày nay.',
+      },
+    ],
+    keyFigures: [
+      { name: 'Hoàng đế Ashoka (A Dục)', role: 'Vị vua thời Maurya đề cao khoan dung tôn giáo và truyền bá Phật giáo', years: '304 – 232 TCN' },
+      { name: 'Aryabhata', role: 'Nhà thiên văn và toán học kiệt xuất thời Gupta', years: '476 – 550 SCN' },
+    ],
+    milestones: [
+      { year: 'k. 2500 TCN', event: 'Phát triển rực rỡ văn minh Harappa – Mohenjo-daro ven sông Ấn.' },
+      { year: 'TK V – VI SCN', event: 'Chuẩn hóa chữ số thập phân và số 0 trong toán học Ấn Độ.' },
+    ],
+    outcomes: 'Để lại hệ chữ số quốc tế, kho tàng sử thi Mahabharata – Ramayana, kiến trúc đền tháp và y học cổ truyền.',
+    significance: 'Một trong bốn cái nôi văn minh lớn nhất phương Đông cổ đại còn ảnh hưởng sống động tới ngày nay.',
+    references: [
+      { title: 'The Wonder That Was India', authorOrOrg: 'A. L. Basham' },
+    ],
+  },
 ];

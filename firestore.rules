@@ -23,10 +23,6 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isVerified() {
-      return isSignedIn() && request.auth.token.email_verified == true;
-    }
-
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
@@ -151,7 +147,7 @@ service cloud.firestore {
       allow get: if isSignedIn() && isValidId(userId) && isOwner(userId);
       allow list: if false;
 
-      allow create: if isVerified()
+      allow create: if isSignedIn()
         && isValidId(userId)
         && isOwner(userId)
         && isValidUserProfile(incoming())
@@ -164,7 +160,7 @@ service cloud.firestore {
         && incoming().totalQuestionsAnswered == 0
         && incoming().bestStreak == 0;
 
-      allow update: if isVerified()
+      allow update: if isSignedIn()
         && isValidId(userId)
         && isOwner(userId)
         && isValidUserProfile(incoming())
@@ -216,7 +212,7 @@ service cloud.firestore {
           && isOwner(userId)
           && resource.data.uid == request.auth.uid;
 
-        allow create: if isVerified()
+        allow create: if isSignedIn()
           && isValidId(userId)
           && isValidId(sessionId)
           && isOwner(userId)
@@ -239,7 +235,7 @@ service cloud.firestore {
           && isOwner(userId)
           && resource.data.uid == request.auth.uid;
 
-        allow create: if isVerified()
+        allow create: if isSignedIn()
           && isValidId(userId)
           && isValidId(noteId)
           && isOwner(userId)
@@ -248,7 +244,7 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && exists(/databases/$(database)/documents/users/$(userId));
 
-        allow update: if isVerified()
+        allow update: if isSignedIn()
           && isValidId(userId)
           && isValidId(noteId)
           && isOwner(userId)
@@ -260,7 +256,7 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'note', 'updatedAt']);
 
-        allow delete: if isVerified()
+        allow delete: if isSignedIn()
           && isValidId(userId)
           && isValidId(noteId)
           && isOwner(userId);

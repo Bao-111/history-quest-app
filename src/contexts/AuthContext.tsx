@@ -2,7 +2,6 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
-  sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
@@ -40,16 +39,16 @@ interface AuthContextValue {
   sessions: GameSessionRecord[];
   notes: StudyNoteRecord[];
   loading: boolean;
-  emailVerified: boolean;
   syncError: string | null;
   effectiveDifficulty: ConcreteDifficulty;
+  activeTopic: string;
+  activeWallpaper: string | null;
+  setActiveExperience: (topicId: string, wallpaperId?: string | null) => void;
   loginWithEmail: (email: string, password: string) => Promise<void>;
   registerWithEmail: (email: string, password: string, displayName: string) => Promise<void>;
   loginWithGoogle: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   logout: () => Promise<void>;
-  resendVerificationEmail: () => Promise<void>;
-  refreshVerificationStatus: () => Promise<boolean>;
   updatePreferences: (patch: {
     displayName?: string;
     avatarPreset?: string;
@@ -71,6 +70,9 @@ interface AuthContextValue {
   ) => Promise<void>;
   deleteStudyNote: (noteId: string) => Promise<void>;
 }
+
+const TOPIC_STORAGE_KEY = 'hq_active_topic_v1';
+const WALLPAPER_STORAGE_KEY = 'hq_active_wallpaper_v1';
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -106,43 +108,92 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [sessions, setSessions] = useState<GameSessionRecord[]>([]);
   const [notes, setNotes] = useState<StudyNoteRecord[]>([]);
   const [loading, setLoading] = useState(true);
-  const [emailVerified, setEmailVerified] = useState(false);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [activeTopic, setActiveTopic] = useState<string>(() => {
+    try {
+      return window.localStorage.getItem(TOPIC_STORAGE_KEY) || 'all';
+    } catch {
+      return 'all';
+    }
+  });
+  const [activeWallpaper, setActiveWallpaper] = useState<string | null>(() => {
+    try {
+      return window.localStorage.getItem(WALLPAPER_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  });
+
+  const setActiveExperience = useCallback(
+    (topicId: string, wallpaperId?: string | null) => {
+      const cleanTopic = topicId || 'all';
+      setActiveTopic(cleanTopic);
+      try {
+        window.localStorage.setItem(TOPIC_STORAGE_KEY, cleanTopic);
+      } catch {
+        // Ignore storage restrictions
+      }
+
+      if (wallpaperId !== undefined) {
+        setActiveWallpaper(wallpaperId);
+        try {
+          if (wallpaperId) {
+            window.localStorage.setItem(WALLPAPER_STORAGE_KEY, wallpaperId);
+          } else {
+            window.localStorage.removeItem(WALLPAPER_STORAGE_KEY);
+          }
+        } catch {
+          // Ignore storage restrictions
+        }
+      }
+
+      if (cleanTopic !== 'all' && firebaseUser && profile) {
+        const mergedInterests = [
+          cleanTopic,
+          ...profile.interests.filter((id) => id !== cleanTopic),
+        ].slice(0, 10);
+        if (profile.interests[0] !== cleanTopic) {
+          void updateProfilePreferences(firebaseUser.uid, { interests: mergedInterests }).catch(() => {});
+          setProfile((prev) => (prev ? { ...prev, interests: mergedInterests } : prev));
+        }
+      }
+    },
+    [firebaseUser, profile]
+  );
 
   const initProfileForUser = useCallback(async (user: User, displayNameOverride?: string) => {
     setSyncError(null);
-    if (!user.emailVerified) {
-      // Unverified email/password user: cannot write to Firestore under hardened email_verified rule yet.
-      setProfile({
-        uid: user.uid,
-        email: user.email || '',
-        displayName: displayNameOverride || user.displayName || user.email?.split('@')[0] || 'Nhà Thám Hiểm',
-        avatarPreset: 'dongson',
-        ageGroup: '15-22',
-        knowledgeLevel: 'intermediate',
-        interests: ['vietnam', 'egypt', 'inventions'],
-        challengeDifficulty: 'adaptive',
-        recommendedDifficulty: 'medium',
-        onboardingCompleted: false,
-        xp: 0,
-        level: 1,
-        totalGamesPlayed: 0,
-        totalCorrectAnswers: 0,
-        totalQuestionsAnswered: 0,
-        bestStreak: 0,
-        completedLessonIds: [],
-        unlockedBadges: [],
-      });
-      return;
+    let chosenTopic = 'all';
+    try {
+      chosenTopic = window.localStorage.getItem(TOPIC_STORAGE_KEY) || 'all';
+    } catch {
+      chosenTopic = 'all';
     }
+
+    const mergeChosenFirst = (base: string[]) =>
+      chosenTopic !== 'all'
+        ? [chosenTopic, ...base.filter((id) => id !== chosenTopic)].slice(0, 10)
+        : base;
 
     try {
       const existing = await fetchUserProfile(user.uid);
       if (!existing) {
         const created = await createInitialUserProfile(user, displayNameOverride);
-        setProfile(created);
+        const nextInterests = mergeChosenFirst(created.interests);
+        if (chosenTopic !== 'all') {
+          await updateProfilePreferences(user.uid, { interests: nextInterests });
+          setProfile({ ...created, interests: nextInterests });
+        } else {
+          setProfile(created);
+        }
       } else {
-        setProfile(existing);
+        if (chosenTopic !== 'all' && existing.interests[0] !== chosenTopic) {
+          const nextInterests = mergeChosenFirst(existing.interests);
+          void updateProfilePreferences(user.uid, { interests: nextInterests }).catch(() => {});
+          setProfile({ ...existing, interests: nextInterests });
+        } else {
+          setProfile(existing);
+        }
       }
     } catch (err) {
       setSyncError(
@@ -174,33 +225,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setProfile(null);
         setSessions([]);
         setNotes([]);
-        setEmailVerified(false);
         setLoading(false);
         return;
       }
 
-      setEmailVerified(Boolean(user.emailVerified));
       await initProfileForUser(user);
 
-      if (user.emailVerified) {
-        unsubProfile = subscribeUserProfile(
-          user.uid,
-          (nextProfile) => {
-            if (nextProfile) setProfile(nextProfile);
-          },
-          (err) => setSyncError(err.message)
-        );
-        unsubSessions = subscribeUserGameSessions(
-          user.uid,
-          (items) => setSessions(items),
-          (err) => setSyncError(err.message)
-        );
-        unsubNotes = subscribeUserStudyNotes(
-          user.uid,
-          (items) => setNotes(items),
-          (err) => setSyncError(err.message)
-        );
-      }
+      unsubProfile = subscribeUserProfile(
+        user.uid,
+        (nextProfile) => {
+          if (nextProfile) setProfile(nextProfile);
+        },
+        (err) => setSyncError(err.message)
+      );
+      unsubSessions = subscribeUserGameSessions(
+        user.uid,
+        (items) => setSessions(items),
+        (err) => setSyncError(err.message)
+      );
+      unsubNotes = subscribeUserStudyNotes(
+        user.uid,
+        (items) => setNotes(items),
+        (err) => setSyncError(err.message)
+      );
       setLoading(false);
     });
 
@@ -221,13 +268,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (cleanName) {
         await updateProfile(cred.user, { displayName: cleanName });
       }
-      try {
-        await sendEmailVerification(cred.user);
-      } catch {
-        // Non-blocking if verification email hits rate limit
-      }
+      await initProfileForUser(cred.user, cleanName);
     },
-    []
+    [initProfileForUser]
   );
 
   const loginWithGoogle = useCallback(async () => {
@@ -242,22 +285,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await signOut(auth);
   }, []);
 
-  const resendVerificationEmail = useCallback(async () => {
-    if (!auth.currentUser) return;
-    await sendEmailVerification(auth.currentUser);
-  }, []);
-
-  const refreshVerificationStatus = useCallback(async () => {
-    if (!auth.currentUser) return false;
-    await auth.currentUser.reload();
-    const verified = Boolean(auth.currentUser.emailVerified);
-    setEmailVerified(verified);
-    if (verified) {
-      await initProfileForUser(auth.currentUser);
-    }
-    return verified;
-  }, [initProfileForUser]);
-
   const updatePreferences = useCallback(
     async (patch: {
       displayName?: string;
@@ -269,10 +296,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       onboardingCompleted?: boolean;
     }) => {
       if (!firebaseUser) return;
-      if (!firebaseUser.emailVerified) {
-        setProfile((prev) => (prev ? { ...prev, ...patch } : prev));
-        return;
-      }
       await updateProfilePreferences(firebaseUser.uid, patch);
       setProfile((prev) => (prev ? { ...prev, ...patch } : prev));
     },
@@ -282,21 +305,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const completeLesson = useCallback(
     async (lessonId: string) => {
       if (!firebaseUser || !profile) return { alreadyCompleted: false, xpAwarded: 0 };
-      if (!firebaseUser.emailVerified) {
-        if (profile.completedLessonIds.includes(lessonId)) {
-          return { alreadyCompleted: true, xpAwarded: 0 };
-        }
-        setProfile((prev) =>
-          prev
-            ? {
-                ...prev,
-                completedLessonIds: [...prev.completedLessonIds, lessonId],
-                xp: prev.xp + 120,
-              }
-            : prev
-        );
-        return { alreadyCompleted: false, xpAwarded: 120 };
-      }
       return markLessonCompletedInFirestore(firebaseUser.uid, profile, lessonId);
     },
     [firebaseUser, profile]
@@ -306,21 +314,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async (input: SaveGameSessionInput) => {
       if (!firebaseUser || !profile) {
         return { newBadges: [], recommendedDifficulty: 'medium' as ConcreteDifficulty };
-      }
-      if (!firebaseUser.emailVerified) {
-        setProfile((prev) =>
-          prev
-            ? {
-                ...prev,
-                xp: prev.xp + input.xpEarned,
-                totalGamesPlayed: prev.totalGamesPlayed + 1,
-                totalCorrectAnswers: prev.totalCorrectAnswers + input.correctCount,
-                totalQuestionsAnswered: prev.totalQuestionsAnswered + input.totalQuestions,
-                bestStreak: Math.max(prev.bestStreak, input.maxStreak),
-              }
-            : prev
-        );
-        return { newBadges: [], recommendedDifficulty: profile.recommendedDifficulty };
       }
       return saveGameSessionInFirestore(firebaseUser.uid, profile, input);
     },
@@ -335,9 +328,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       note: string
     ) => {
       if (!firebaseUser) return;
-      if (!firebaseUser.emailVerified) {
-        throw new Error('Vui lòng xác minh email (hoặc đăng nhập bằng Google) để lưu ghi chú lên Cloud Firestore.');
-      }
       await saveStudyNoteInFirestore(firebaseUser.uid, targetType, targetId, title, note);
     },
     [firebaseUser]
@@ -345,7 +335,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const deleteStudyNote = useCallback(
     async (noteId: string) => {
-      if (!firebaseUser || !firebaseUser.emailVerified) return;
+      if (!firebaseUser) return;
       await deleteStudyNoteInFirestore(firebaseUser.uid, noteId);
     },
     [firebaseUser]
@@ -366,16 +356,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       sessions,
       notes,
       loading,
-      emailVerified,
       syncError,
       effectiveDifficulty,
+      activeTopic,
+      activeWallpaper,
+      setActiveExperience,
       loginWithEmail,
       registerWithEmail,
       loginWithGoogle,
       resetPassword,
       logout,
-      resendVerificationEmail,
-      refreshVerificationStatus,
       updatePreferences,
       completeLesson,
       recordGameResult,
@@ -388,16 +378,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       sessions,
       notes,
       loading,
-      emailVerified,
       syncError,
       effectiveDifficulty,
+      activeTopic,
+      activeWallpaper,
+      setActiveExperience,
       loginWithEmail,
       registerWithEmail,
       loginWithGoogle,
       resetPassword,
       logout,
-      resendVerificationEmail,
-      refreshVerificationStatus,
       updatePreferences,
       completeLesson,
       recordGameResult,

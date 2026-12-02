@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Compass, Lightbulb, RotateCcw, Trophy, XCircle } from 'lucide-react';
 import { ARTIFACT_CASES } from '../../data/gameModesData';
 import { getImageAsset } from '../../data/imageRegistry';
@@ -8,12 +8,20 @@ import { useAuth } from '../../contexts/AuthContext';
 import type { ConcreteDifficulty } from '../../types/history';
 
 interface ArtifactMysteryGameProps {
+  topicId?: string;
   difficulty: ConcreteDifficulty;
   onExit: () => void;
 }
 
-export function ArtifactMysteryGame({ difficulty, onExit }: ArtifactMysteryGameProps) {
+export function ArtifactMysteryGame({ topicId, difficulty, onExit }: ArtifactMysteryGameProps) {
   const { recordGameResult } = useAuth();
+  const orderedArtifacts = useMemo(() => {
+    if (!topicId || topicId === 'all') return ARTIFACT_CASES;
+    const matching = ARTIFACT_CASES.filter((a) => a.categoryId === topicId);
+    const others = ARTIFACT_CASES.filter((a) => a.categoryId !== topicId);
+    return [...matching, ...others];
+  }, [topicId]);
+
   const [caseIdx, setCaseIdx] = useState(0);
   const [originChoice, setOriginChoice] = useState<number | null>(null);
   const [eraChoice, setEraChoice] = useState<number | null>(null);
@@ -27,7 +35,21 @@ export function ArtifactMysteryGame({ difficulty, onExit }: ArtifactMysteryGameP
   const [finished, setFinished] = useState(false);
   const startedAtRef = useRef(Date.now());
 
-  const currentArtifact = ARTIFACT_CASES[caseIdx];
+  useEffect(() => {
+    setCaseIdx(0);
+    setOriginChoice(null);
+    setEraChoice(null);
+    setPurposeChoice(null);
+    setSubmitted(false);
+    setShowCuratorHint(false);
+    setLifelinesUsed(0);
+    setTotalScore(0);
+    setTotalCorrectFields(0);
+    setFinished(false);
+    startedAtRef.current = Date.now();
+  }, [topicId]);
+
+  const currentArtifact = orderedArtifacts[caseIdx] ?? orderedArtifacts[0];
   const backdrop = getImageAsset(currentArtifact.backdropImageId);
 
   const canSubmit = originChoice !== null && eraChoice !== null && purposeChoice !== null && !submitted;
@@ -46,17 +68,17 @@ export function ArtifactMysteryGame({ difficulty, onExit }: ArtifactMysteryGameP
   };
 
   const handleNextArtifact = async () => {
-    if (caseIdx + 1 >= ARTIFACT_CASES.length) {
+    if (caseIdx + 1 >= orderedArtifacts.length) {
       setFinished(true);
       const durationSeconds = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
       try {
         await recordGameResult({
           mode: 'artifact',
-          topicId: 'museum-artifacts',
+          topicId: topicId && topicId !== 'all' ? topicId : 'museum-artifacts',
           difficulty,
           score: totalScore,
           correctCount: totalCorrectFields,
-          totalQuestions: ARTIFACT_CASES.length * 3,
+          totalQuestions: orderedArtifacts.length * 3,
           xpEarned: Math.round(totalScore * 0.4) + 70,
           durationSeconds,
           lifelinesUsed,
@@ -95,10 +117,10 @@ export function ArtifactMysteryGame({ difficulty, onExit }: ArtifactMysteryGameP
       <div className="rounded-2xl border border-[#C6A15B]/50 bg-[#171C29] p-6 sm:p-8 text-center space-y-5">
         <Trophy className="w-10 h-10 text-[#C6A15B] mx-auto" />
         <h2 className="font-museum text-3xl font-bold text-[#FFFFFF]">
-          Hoàn tất Giám định {ARTIFACT_CASES.length} Bảo vật Bảo tàng
+          Hoàn tất Giám định {orderedArtifacts.length} Bảo vật Bảo tàng
         </h2>
         <p className="font-mono text-xl font-bold text-[#F0D08A] tabular-nums">
-          Chính xác {totalCorrectFields} / {ARTIFACT_CASES.length * 3} tiêu chí · {totalScore} điểm
+          Chính xác {totalCorrectFields} / {orderedArtifacts.length * 3} tiêu chí · {totalScore} điểm
         </p>
         <p className="text-sm text-[#F4F0E7]/80">
           Hồ sơ giám định và huy hiệu Giám tuyển Cổ vật đã được cập nhật vào tài khoản của bạn.
@@ -144,7 +166,7 @@ export function ArtifactMysteryGame({ difficulty, onExit }: ArtifactMysteryGameP
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#F0D08A] flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
-              ARTIFACT MYSTERY · MÃ HIỆN VẬT {currentArtifact.accessionNumber} ({caseIdx + 1}/{ARTIFACT_CASES.length})
+              ARTIFACT MYSTERY · MÃ HIỆN VẬT {currentArtifact.accessionNumber} ({caseIdx + 1}/{orderedArtifacts.length})
             </p>
             <h2 className="font-museum text-2xl font-bold text-[#FFFFFF] mt-1">
               {submitted ? currentArtifact.artifactName : 'Giám định Hiện vật Bảo tàng'}
@@ -328,25 +350,58 @@ export function ArtifactMysteryGame({ difficulty, onExit }: ArtifactMysteryGameP
                 </p>
                 <p className="text-xs text-[#F4F0E7]/90 leading-relaxed">{currentArtifact.curatorBrief}</p>
               </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById('artifact-deep-dive')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className="px-3.5 py-2.5 rounded-xl bg-[#101827] hover:bg-[#1e2638] text-[#F0D08A] border border-[#C6A15B]/50 font-semibold text-xs whitespace-nowrap cursor-pointer"
+                >
+                  Lướt xuống Giải mã ↓
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleNextArtifact()}
+                  className="px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm whitespace-nowrap cursor-pointer"
+                >
+                  {caseIdx + 1 >= orderedArtifacts.length ? 'Xem tổng kết giám định' : 'Hiện vật tiếp theo →'}
+                </button>
+              </div>
+            </div>
+
+            <div id="artifact-deep-dive">
+              <DeepDivePanel
+                targetType="artifact"
+                targetId={currentArtifact.id}
+                topicTitle={currentArtifact.artifactName}
+                era={currentArtifact.eraOptions[currentArtifact.correctEraIndex]}
+                questionPrompt={`Giám định hiện vật: ${currentArtifact.artifactName}`}
+                correctAnswer={`${currentArtifact.originOptions[currentArtifact.correctOriginIndex]} — ${currentArtifact.eraOptions[currentArtifact.correctEraIndex]}`}
+                deepDive={currentArtifact.deepDive}
+                defaultOpen
+              />
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#806744]/25">
+              <button
+                type="button"
+                onClick={onExit}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#171C29] border border-[#806744]/50 hover:border-[#C6A15B] text-xs font-semibold text-[#F0D08A] cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                Quay lại chọn trò chơi
+              </button>
               <button
                 type="button"
                 onClick={() => void handleNextArtifact()}
-                className="px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-5 py-2 rounded-lg bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-xs cursor-pointer"
               >
-                {caseIdx + 1 >= ARTIFACT_CASES.length ? 'Xem tổng kết giám định' : 'Hiện vật tiếp theo →'}
+                {caseIdx + 1 >= orderedArtifacts.length ? 'Xem tổng kết giám định' : 'Hiện vật tiếp theo →'}
               </button>
             </div>
-
-            <DeepDivePanel
-              targetType="artifact"
-              targetId={currentArtifact.id}
-              topicTitle={currentArtifact.artifactName}
-              era={currentArtifact.eraOptions[currentArtifact.correctEraIndex]}
-              questionPrompt={`Giám định hiện vật: ${currentArtifact.artifactName}`}
-              correctAnswer={`${currentArtifact.originOptions[currentArtifact.correctOriginIndex]} — ${currentArtifact.eraOptions[currentArtifact.correctEraIndex]}`}
-              deepDive={currentArtifact.deepDive}
-              defaultOpen
-            />
           </div>
         )}
       </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Expand, Info, Landmark, X } from 'lucide-react';
+import { ArrowLeft, Expand, Info, Landmark } from 'lucide-react';
 import { getImageAsset } from '../data/imageRegistry';
 import { HistoricalMapSvg } from './HistoricalMapSvg';
 
@@ -96,35 +96,25 @@ export function HistoricalMedia({
       {showMeta && (
         <div className="px-4 py-3 border-t border-[#806744]/30 bg-[#101827] text-xs space-y-1.5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#C6A15B] font-mono">
-            <span>{asset.image_id}</span>
-            <span aria-hidden="true">·</span>
             <span>{asset.era}</span>
+            <span aria-hidden="true">·</span>
+            <span>{asset.relatedEvent}</span>
           </div>
-          <p className="text-[#F4F0E7] font-medium">{asset.relatedEvent}</p>
-          <p className="text-[#F4F0E7]/80">
-            <span className="text-[#C6A15B]">Nguồn:</span> {asset.source}
-          </p>
-          <p className="text-[#F4F0E7]/75">
-            <span className="text-[#C6A15B]">Ghi chú bản quyền:</span> {asset.attribution} · {asset.license}
+          <p className="text-[#F4F0E7]/90 leading-relaxed">{asset.caption}</p>
+          <p className="text-[#F4F0E7]/70">
+            <span className="text-[#C6A15B]">Nguồn:</span> {asset.source} · {asset.attribution}
           </p>
         </div>
       )}
 
-      {/* Museum Figure Caption */}
+      {/* Clean Minimal Caption */}
       {showCaption && (
-        <figcaption className="px-4 py-3 border-t border-[#806744]/25 bg-[#171C29]/95">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-sm font-medium text-[#F4F0E7] leading-snug">{asset.title}</p>
-              <p className="text-xs text-[#F4F0E7]/75 mt-1 leading-relaxed">{asset.caption}</p>
-            </div>
-          </div>
-          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#C6A15B]/85">
-            <span>{asset.era}</span>
-            <span aria-hidden="true">·</span>
-            <span>{asset.isReconstruction ? 'Minh họa tái hiện lịch sử' : asset.kind === 'interactive_map' ? 'Bản đồ tương tác' : 'Tư liệu bảo tàng'}</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-[#F4F0E7]/60">{asset.source}</span>
+        <figcaption className="px-4 py-2.5 border-t border-[#806744]/25 bg-[#171C29]/95 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-[#F4F0E7] truncate">{asset.title}</p>
+            <p className="text-[11px] text-[#C6A15B]/85 truncate mt-0.5">
+              {asset.era} · {asset.source}
+            </p>
           </div>
         </figcaption>
       )}
@@ -150,10 +140,11 @@ export function HistoricalMedia({
               <button
                 type="button"
                 onClick={() => setZoomed(false)}
-                className="p-2 rounded-lg text-[#F4F0E7]/80 hover:text-[#F4F0E7] hover:bg-[#101827] cursor-pointer"
-                aria-label="Đóng cửa sổ phóng to"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#F0D08A] hover:text-[#FFFFFF] bg-[#101827] border border-[#C6A15B]/45 hover:border-[#C6A15B] cursor-pointer shrink-0"
+                aria-label="Quay lại"
               >
-                <X className="w-5 h-5" />
+                <ArrowLeft className="w-3.5 h-3.5" />
+                Quay lại
               </button>
             </div>
             <div className="max-h-[70vh] overflow-hidden bg-[#0b111d] flex items-center justify-center">

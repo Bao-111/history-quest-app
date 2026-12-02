@@ -467,6 +467,24 @@ export function ArenaQuizGame({
                 />
               </div>
             ))}
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#806744]/30">
+              <button
+                type="button"
+                onClick={onExit}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Quay lại chọn trò chơi
+              </button>
+              <button
+                type="button"
+                onClick={handleReplay}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#171C29] hover:bg-[#1e2638] text-[#F0D08A] border border-[#C6A15B]/55 font-bold text-sm cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                Chơi lại ngay
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -511,9 +529,6 @@ export function ArenaQuizGame({
             <span className="text-[#FFFFFF] font-semibold tabular-nums">ĐIỂM: {score}</span>
             <span aria-hidden="true" className="text-[#806744]">·</span>
             <span className="text-[#C6A15B] tabular-nums">CHUỖI: {streak}</span>
-            <span className="hidden xl:inline text-[11px] text-[#F4F0E7]/50 font-sans">
-              (Phím tắt: 1–4 chọn · H 50/50 · Enter tiếp)
-            </span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -712,13 +727,26 @@ export function ArenaQuizGame({
                   {currentQuestion.shortExplanation}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={handleNextQuestion}
-                className="px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {currentIndex + 1 >= questionDeck.length ? 'Xem tổng kết' : 'Câu tiếp theo →'}
-              </button>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById('arena-deep-dive')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className="px-3.5 py-2.5 rounded-xl bg-[#171C29] hover:bg-[#1e2638] text-[#F0D08A] border border-[#C6A15B]/50 font-semibold text-xs whitespace-nowrap cursor-pointer"
+                >
+                  Lướt xuống Giải mã ↓
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextQuestion}
+                  className="px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm whitespace-nowrap cursor-pointer"
+                >
+                  {currentIndex + 1 >= questionDeck.length ? 'Xem tổng kết' : 'Câu tiếp theo →'}
+                </button>
+              </div>
             </div>
 
             {currentQuestion.relatedImageId &&
@@ -735,16 +763,36 @@ export function ArenaQuizGame({
                 </div>
               )}
 
-            <DeepDivePanel
-              targetType="question"
-              targetId={currentQuestion.id}
-              topicTitle={currentQuestion.eventTitle}
-              era={currentQuestion.era}
-              questionPrompt={currentQuestion.question}
-              correctAnswer={currentQuestion.options[currentQuestion.correctIndex]}
-              deepDive={currentQuestion.deepDive}
-              defaultOpen={selectedOption !== currentQuestion.correctIndex}
-            />
+            <div id="arena-deep-dive">
+              <DeepDivePanel
+                targetType="question"
+                targetId={currentQuestion.id}
+                topicTitle={currentQuestion.eventTitle}
+                era={currentQuestion.era}
+                questionPrompt={currentQuestion.question}
+                correctAnswer={currentQuestion.options[currentQuestion.correctIndex]}
+                deepDive={currentQuestion.deepDive}
+                defaultOpen={false}
+              />
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#806744]/25">
+              <button
+                type="button"
+                onClick={onExit}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#171C29] border border-[#806744]/50 hover:border-[#C6A15B] text-xs font-semibold text-[#F0D08A] cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                Quay lại chọn trò chơi
+              </button>
+              <button
+                type="button"
+                onClick={handleNextQuestion}
+                className="px-5 py-2 rounded-lg bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-xs cursor-pointer"
+              >
+                {currentIndex + 1 >= questionDeck.length ? 'Xem tổng kết' : 'Câu tiếp theo →'}
+              </button>
+            </div>
           </div>
         )}
       </div>

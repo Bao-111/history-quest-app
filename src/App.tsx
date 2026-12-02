@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
@@ -12,6 +12,24 @@ import { ArenaPage } from './pages/ArenaPage';
 import { TimelinePage } from './pages/TimelinePage';
 import { AchievementsPage } from './pages/AchievementsPage';
 import { ProfilePage } from './pages/ProfilePage';
+
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
+  const { loading, firebaseUser } = useAuth();
+
+  useEffect(() => {
+    const scrollTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    scrollTop();
+    const rafId = window.requestAnimationFrame(scrollTop);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pathname, search, loading, firebaseUser?.uid]);
+
+  return null;
+}
 
 function MuseumLoader() {
   return (
@@ -55,6 +73,7 @@ export default function App() {
     <ErrorBoundary>
       <AuthProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             {/* Public routes — strictly Login & Register only */}
             <Route

@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, Clock, Play, Sparkles } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+import { HISTORICAL_CATEGORIES, getCategoryById } from '../data/categories';
 import { TIMELINE_EVENTS } from '../data/gameModesData';
 import { getImageAsset } from '../data/imageRegistry';
 import { HistoricalMedia } from '../components/HistoricalMedia';
@@ -10,8 +12,21 @@ type EraFilter = 'all' | 'ancient' | 'medieval' | 'early-modern' | 'modern';
 
 export function TimelinePage() {
   const navigate = useNavigate();
+  const { activeTopic, setActiveExperience } = useAuth();
   const [eraFilter, setEraFilter] = useState<EraFilter>('all');
-  const [activeId, setActiveId] = useState<string>(TIMELINE_EVENTS[0].id);
+  const [activeId, setActiveId] = useState<string>(() => {
+    if (activeTopic && activeTopic !== 'all') {
+      return TIMELINE_EVENTS.find((ev) => ev.categoryId === activeTopic)?.id ?? TIMELINE_EVENTS[0].id;
+    }
+    return TIMELINE_EVENTS[0].id;
+  });
+
+  useEffect(() => {
+    if (activeTopic && activeTopic !== 'all') {
+      const match = TIMELINE_EVENTS.find((ev) => ev.categoryId === activeTopic);
+      if (match) setActiveId(match.id);
+    }
+  }, [activeTopic]);
 
   const handleBack = () => {
     if (window.history.length > 1) {
@@ -21,17 +36,27 @@ export function TimelinePage() {
     }
   };
 
-  const seaCaveBg = getImageAsset('BG-SEA-CAVE');
+  const selectedCat = activeTopic !== 'all' ? getCategoryById(activeTopic) : undefined;
+  const seaCaveBg = selectedCat
+    ? getImageAsset(selectedCat.coverImageId).url
+      ? getImageAsset(selectedCat.coverImageId)
+      : getImageAsset(selectedCat.backdropImageId)
+    : getImageAsset('BG-SEA-CAVE');
 
   const filteredEvents = useMemo(() => {
-    return TIMELINE_EVENTS.filter((ev) => {
+    const base = TIMELINE_EVENTS.filter((ev) => {
       if (eraFilter === 'all') return true;
       if (eraFilter === 'ancient') return ev.year <= 476;
       if (eraFilter === 'medieval') return ev.year > 476 && ev.year < 1450;
       if (eraFilter === 'early-modern') return ev.year >= 1450 && ev.year < 1800;
       return ev.year >= 1800;
     });
-  }, [eraFilter]);
+    if (!selectedCat) return base;
+    return [
+      ...base.filter((e) => e.categoryId === selectedCat.id),
+      ...base.filter((e) => e.categoryId !== selectedCat.id),
+    ];
+  }, [eraFilter, selectedCat]);
 
   const activeEvent =
     filteredEvents.find((e) => e.id === activeId) ?? filteredEvents[0] ?? TIMELINE_EVENTS[0];
@@ -53,9 +78,9 @@ export function TimelinePage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-3xl">
-            <div className="pb-1">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2 pb-1">
               <button
                 type="button"
                 onClick={handleBack}
@@ -64,54 +89,80 @@ export function TimelinePage() {
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Quay lại
               </button>
+              <a
+                href="#timeline-stage"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171C29]/90 border border-[#806744]/55 hover:border-[#C6A15B] text-xs font-semibold text-[#F4F0E7] hover:text-[#F0D08A] transition-colors"
+              >
+                Lướt xuống các mốc ({filteredEvents.length})
+              </a>
             </div>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F0D08A] text-crisp-shadow">
-              DÒNG THỜI GIAN TƯƠNG TÁC · TRẦM TÍCH NHÂN LOẠI
-            </p>
-            <h1 className="font-museum text-3xl sm:text-4xl font-bold text-[#FFFFFF] text-crisp-shadow">
-              5.000 Năm Lịch Sử Việt Nam &amp; Thế Giới Qua Hình Ảnh
+            <h1 className="font-museum text-2xl sm:text-4xl font-bold text-[#FFFFFF] text-crisp-shadow">
+              Dòng Thời Gian 5.000 Năm Qua Hình Ảnh
             </h1>
-            <p className="text-sm sm:text-base text-[#F4F0E7]/90 leading-relaxed text-crisp-shadow">
-              Lọc theo thời đại, bấm chọn từng mốc niên biểu để chiêm ngưỡng hiện vật, bản đồ và ý
-              nghĩa lịch sử của mỗi bước ngoặt.
+            <p className="text-sm text-[#F4F0E7]/85 text-crisp-shadow">
+              Chọn mốc thời gian bên dưới để xem tranh tư liệu và ý nghĩa từng bước ngoặt.
             </p>
           </div>
 
           <Link
             to="/arena?mode=timeline"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#d9b872] text-[#101827] font-bold text-sm whitespace-nowrap shrink-0"
           >
             <Play className="w-4 h-4" />
-            Thử thách sắp xếp Dòng thời gian
+            Chơi Xếp Dòng Thời Gian
           </Link>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        {/* Era Filters */}
-        <div className="flex flex-wrap items-center gap-2">
-          {(
-            [
-              { id: 'all', label: `Toàn bộ (${TIMELINE_EVENTS.length})` },
-              { id: 'ancient', label: 'Thời Cổ đại (đến 476 SCN)' },
-              { id: 'medieval', label: 'Trung đại (476 – 1450)' },
-              { id: 'early-modern', label: 'Phục Hưng – Cận đại (1450 – 1800)' },
-              { id: 'modern', label: 'Hiện đại (từ 1800)' },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setEraFilter(tab.id)}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                eraFilter === tab.id
-                  ? 'bg-[#C6A15B] text-[#101827]'
-                  : 'bg-[#171C29] text-[#F4F0E7]/85 border border-[#806744]/40 hover:border-[#C6A15B]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+      <div id="timeline-stage" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        {/* Clean Dropdown Controls for Topic, Era, and Direct Milestone Jump */}
+        <div className="p-4 rounded-xl bg-[#171C29] border border-[#806744]/40 flex flex-wrap items-center gap-3">
+          <select
+            aria-label="Chọn chủ đề dòng thời gian"
+            value={activeTopic}
+            onChange={(e) => {
+              const id = e.target.value;
+              const cat = id !== 'all' ? getCategoryById(id) : undefined;
+              setActiveExperience(id, cat ? cat.coverImageId : null);
+            }}
+            className="px-3.5 py-2 rounded-lg bg-[#101827] border border-[#806744]/55 text-xs sm:text-sm font-semibold text-[#FFFFFF] focus:outline-none focus:border-[#C6A15B] cursor-pointer"
+          >
+            <option value="all">Chủ đề: Tất cả ({TIMELINE_EVENTS.length} mốc)</option>
+            {HISTORICAL_CATEGORIES.map((c) => (
+              <option key={c.id} value={c.id}>
+                Ưu tiên: {c.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            aria-label="Lọc theo thời kỳ"
+            value={eraFilter}
+            onChange={(e) => setEraFilter(e.target.value as EraFilter)}
+            className="px-3.5 py-2 rounded-lg bg-[#101827] border border-[#806744]/55 text-xs sm:text-sm font-semibold text-[#FFFFFF] focus:outline-none focus:border-[#C6A15B] cursor-pointer"
+          >
+            <option value="all">Thời kỳ: Toàn bộ ({TIMELINE_EVENTS.length})</option>
+            <option value="ancient">Thời Cổ đại (đến 476 SCN)</option>
+            <option value="medieval">Trung đại (476 – 1450)</option>
+            <option value="early-modern">Phục Hưng – Cận đại (1450 – 1800)</option>
+            <option value="modern">Hiện đại (từ 1800)</option>
+          </select>
+
+          <select
+            aria-label="Đi tới mốc sự kiện"
+            value={activeEvent.id}
+            onChange={(e) => {
+              setActiveId(e.target.value);
+              document.getElementById('timeline-spotlight')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            className="flex-1 min-w-[220px] px-3.5 py-2 rounded-lg bg-[#101827] border border-[#C6A15B]/50 text-xs sm:text-sm font-semibold text-[#F0D08A] focus:outline-none focus:border-[#C6A15B] cursor-pointer"
+          >
+            {filteredEvents.map((ev) => (
+              <option key={ev.id} value={ev.id}>
+                {ev.yearDisplay} — {ev.title}
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* 2-Column Interactive Timeline Stage */}
@@ -146,7 +197,7 @@ export function TimelinePage() {
           </div>
 
           {/* Right: Active Milestone Spotlight */}
-          <div className="lg:col-span-7 rounded-2xl border border-[#C6A15B]/45 bg-[#171C29] p-6 space-y-5 lg:sticky lg:top-24">
+          <div id="timeline-spotlight" className="lg:col-span-7 rounded-2xl border border-[#C6A15B]/45 bg-[#171C29] p-6 space-y-5 lg:sticky lg:top-24">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#F0D08A]">
               <span className="inline-flex items-center gap-1.5 font-mono font-bold">
                 <Clock className="w-3.5 h-3.5" />
@@ -176,6 +227,14 @@ export function TimelinePage() {
 
             <div className="pt-3 border-t border-[#806744]/30 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleBack}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#101827] hover:bg-[#1e2638] border border-[#806744]/50 text-xs font-semibold text-[#F0D08A] cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Quay lại
+                </button>
                 <Link
                   to={`/library?category=${activeEvent.categoryId}`}
                   className="inline-flex items-center gap-1.5 text-sm font-bold text-[#C6A15B] hover:text-[#f0d08a]"
