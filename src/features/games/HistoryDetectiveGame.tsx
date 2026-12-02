@@ -13,14 +13,42 @@ interface HistoryDetectiveGameProps {
   onExit: () => void;
 }
 
+function shuffleArr<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export function HistoryDetectiveGame({ topicId, difficulty, onExit }: HistoryDetectiveGameProps) {
   const { recordGameResult } = useAuth();
+  const [replaySeed, setReplaySeed] = useState(0);
+
   const orderedCases = useMemo(() => {
-    if (!topicId || topicId === 'all') return DETECTIVE_CASES;
-    const matching = DETECTIVE_CASES.filter((c) => c.categoryId === topicId);
-    const others = DETECTIVE_CASES.filter((c) => c.categoryId !== topicId);
-    return [...matching, ...others];
-  }, [topicId]);
+    const base =
+      !topicId || topicId === 'all'
+        ? DETECTIVE_CASES
+        : [
+            ...DETECTIVE_CASES.filter((c) => c.categoryId === topicId),
+            ...DETECTIVE_CASES.filter((c) => c.categoryId !== topicId),
+          ];
+    const seenImgs = new Set<string>();
+    const unique = base.filter((c) => {
+      if (seenImgs.has(c.imageId)) return false;
+      seenImgs.add(c.imageId);
+      return true;
+    });
+    return unique.map((c) => {
+      const tagged = shuffleArr(c.options.map((text, idx) => ({ text, isCorrect: idx === c.correctIndex })));
+      return {
+        ...c,
+        options: tagged.map((t) => t.text) as [string, string, string, string],
+        correctIndex: Math.max(0, tagged.findIndex((t) => t.isCorrect)),
+      };
+    });
+  }, [topicId, replaySeed]);
 
   const [caseIdx, setCaseIdx] = useState(0);
   const [revealedClues, setRevealedClues] = useState(1);
@@ -102,6 +130,7 @@ export function HistoryDetectiveGame({ topicId, difficulty, onExit }: HistoryDet
   };
 
   const handleReplay = () => {
+    setReplaySeed((s) => s + 1);
     setCaseIdx(0);
     setRevealedClues(1);
     setEliminated([]);

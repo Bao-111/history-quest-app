@@ -44,6 +44,23 @@ function shuffle<T>(arr: T[]): T[] {
   return copy;
 }
 
+function shuffleQuestionOptions(q: QuizQuestion): QuizQuestion {
+  const tagged = q.options.map((text, idx) => ({
+    text,
+    isCorrect: idx === q.correctIndex,
+  }));
+  const shuffled = shuffle(tagged);
+  const nextCorrectIndex = Math.max(
+    0,
+    shuffled.findIndex((item) => item.isCorrect)
+  );
+  return {
+    ...q,
+    options: shuffled.map((item) => item.text) as [string, string, string, string],
+    correctIndex: nextCorrectIndex,
+  };
+}
+
 export function ArenaQuizGame({
   variant,
   topicId,
@@ -59,16 +76,13 @@ export function ArenaQuizGame({
     const deduplicateByImage = (list: QuizQuestion[]): QuizQuestion[] => {
       const seenImages = new Set<string>();
       const uniqueFirst: QuizQuestion[] = [];
-      const overflow: QuizQuestion[] = [];
       for (const q of list) {
         if (!seenImages.has(q.imageId)) {
           seenImages.add(q.imageId);
-          uniqueFirst.push(q);
-        } else {
-          overflow.push(q);
+          uniqueFirst.push(shuffleQuestionOptions(q));
         }
       }
-      return [...uniqueFirst, ...overflow];
+      return uniqueFirst;
     };
 
     if (customQuestions && customQuestions.length > 0) {

@@ -11,12 +11,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát bản đồ địa hình lòng chảo Mường Thanh: Vì sao ngày 26/1/1954, Đại tướng Võ Nguyên Giáp quyết định chuyển phương châm từ "Đánh nhanh, giải quyết nhanh" sang "Đánh chắc, tiến chắc"?',
     options: [
-      'Do địch đã củng cố tập đoàn cứ điểm dày đặc 49 cứ điểm, bộ đội ta chưa đủ điều kiện đánh công kiên ban ngày trên địa hình trống trải',
       'Do quân Pháp đã chủ động rút toàn bộ pháo binh về Hà Nội ngay trước giờ nổ súng',
+      'Do địch đã củng cố tập đoàn cứ điểm dày đặc 49 cứ điểm, bộ đội ta chưa đủ điều kiện đánh công kiên ban ngày trên địa hình trống trải',
       'Do Hiệp định Genève đã được ký kết trước ngày 26/1/1954',
       'Do bộ đội Việt Nam muốn chờ mùa mưa kết thúc vào cuối năm 1955 mới tiến công',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     imageId: 'MAP-VN-DBP',
     backdropImageId: 'BG-VN-DBP',
     relatedImageId: 'BG-VN-DBP',
@@ -63,12 +63,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát hiện vật cổ trên bàn trưng bày: Ngôi sao nhiều cánh ở trung tâm và vòng chim Lạc bay xung quanh phản ánh đặc trưng văn hóa nào của cư dân Việt cổ?',
     options: [
+      'Bộ trang sức nhập khẩu từ vùng Lưỡng Hà qua thương nhân cổ đại',
+      'Khiên gỗ bọc đồng dùng riêng cho lính đánh thuê thời nhà Nguyễn',
       'Tín ngưỡng sùng bái Mặt Trời gắn với nông nghiệp lúa nước và kỹ thuật đúc đồng bậc thầy thời Đông Sơn',
-      'Ảnh hưởng trực tiếp từ nghệ thuật điêu khắc đá cẩm thạch của Hy Lạp cổ đại',
-      'Vũ khí phòng thủ được dùng thay cho khiên sắt trong thời nhà Nguyễn thế kỷ XIX',
-      'Bản đồ hàng hải vượt Đại Tây Dương của người Bồ Đào Nha thế kỷ XV',
+      'Bản đồ sao hàng hải dùng vượt Ấn Độ Dương của thủy thủ châu Âu',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     imageId: 'PLATE-VN-DONGSON',
     backdropImageId: 'BG-DAWN-SKY',
     relatedImageId: 'PLATE-VN-BACHDANG',
@@ -112,12 +112,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Bức tranh tái hiện khoảnh khắc lịch sử các chiến sĩ phất cao lá cờ trên nóc hầm chỉ huy Tập đoàn cứ điểm Điện Biên Phủ vào chiều 7/5/1954. Sự kiện này trực tiếp dẫn tới kết quả ngoại giao nào ngay sau đó?',
     options: [
-      'Mở đường ký kết Hiệp định Genève (21/7/1954), chấm dứt ách thống trị thực dân Pháp tại Đông Dương',
       'Ký kết Hiệp ước Versailles kết thúc Chiến tranh Thế giới thứ nhất',
-      'Thành lập Hội Quốc Liên tại châu Âu',
-      'Mở đầu cuộc Cách mạng Công nghiệp lần thứ nhất tại Đông Nam Á',
+      'Hội nghị Fontainebleau họp tại Pháp nhằm gia hạn chế độ bảo hộ Đông Dương',
+      'Thỏa thuận Yalta phân chia lại lãnh thổ châu Âu giữa các cường quốc',
+      'Mở đường ký kết Hiệp định Genève (21/7/1954), chấm dứt ách thống trị thực dân Pháp tại Đông Dương',
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     imageId: 'BG-VN-DBP',
     backdropImageId: 'BG-VN-DBP',
     relatedImageId: 'MAP-VN-DBP',
@@ -209,12 +209,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Dựa trên các bằng chứng khảo cổ học hiện đại tại cao nguyên Giza, lực lượng chính đã xây dựng Đại Kim tự tháp Khufu là ai và vì sao họ có thể tham gia xây dựng quy mô lớn như vậy?',
     options: [
-      'Đội ngũ thợ thủ công chuyên nghiệp và nông dân lao dịch theo mùa nước ngập sông Nile, được nhà nước cấp lương thực và nơi ở',
       'Hoàn toàn là tù binh La Mã bị bắt sau chiến tranh Punic',
+      'Đội ngũ thợ thủ công chuyên nghiệp và nông dân lao dịch theo mùa nước ngập sông Nile, được nhà nước cấp lương thực và nơi ở',
       'Lực lượng lính đánh thuê Hy Lạp được Alexander Đại đế phái sang',
-      'Các thương nhân dọc Con đường Tơ lụa tình nguyện đóng góp',
+      'Các thương nhân từ Lưỡng Hà tự nguyện hành hương đóng góp nhân công',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     imageId: 'PLATE-EG-GIZA',
     backdropImageId: 'BG-DAWN-SKY',
     relatedImageId: 'MAP-EG-NILE',
@@ -259,12 +259,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát lược đồ dòng chảy sông Nile: Vì sao vùng đất phía Nam Ai Cập cổ đại được gọi là "Thượng Ai Cập", trong khi miền Bắc ven Địa Trung Hải lại gọi là "Hạ Ai Cập"?',
     options: [
-      'Vì dòng sông bắt nguồn từ cao nguyên phía Nam đổ xuôi về vùng trũng ven biển phía Bắc theo độ dốc địa hình',
       'Vì người Ai Cập cổ đại luôn vẽ bản đồ quay ngược hướng Đông lên trên',
       'Vì Hạ Ai Cập nằm trên đỉnh núi cao nhất của dãy Alps châu Âu',
+      'Vì dòng sông bắt nguồn từ cao nguyên phía Nam đổ xuôi về vùng trũng ven biển phía Bắc theo độ dốc địa hình',
       'Vì tên gọi được đặt ngẫu nhiên theo thứ tự các vị Pharaoh lên ngôi',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     imageId: 'MAP-EG-NILE',
     backdropImageId: 'BG-DAWN-SKY',
     relatedImageId: 'PLATE-EG-GIZA',
@@ -307,12 +307,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Chiêm ngưỡng hàng cột đá cẩm thạch của Đền Parthenon trên đỉnh Acropolis: Vì sao các kiến trúc sư Hy Lạp cố tình làm thân cột hơi phình nhẹ (entasis) và nền đền hơi vồng lên ở giữa thay vì xây thẳng tắp tuyệt đối?',
     options: [
-      'Để hiệu chỉnh ảo giác quang học của mắt người, giúp công trình nhìn từ xa trông cân đối, vững chãi và giàu sức sống',
       'Do kỹ thuật đẽo đá cổ đại chưa đủ chính xác nên đá bị cong khi lắp ghép',
       'Để tạo độ dốc làm đường trượt cho xe ngựa đi vào bên trong đền',
       'Do yêu cầu của Đế quốc Ba Tư sau khi chiếm đóng Athens',
+      'Để hiệu chỉnh ảo giác quang học của mắt người, giúp công trình nhìn từ xa trông cân đối, vững chãi và giàu sức sống',
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     imageId: 'PLATE-GR-PARTHENON',
     backdropImageId: 'BG-SEA-WAVE',
     relatedImageId: 'PLATE-GR-AGORA',
@@ -405,12 +405,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát kiến trúc nhiều tầng vòm của Đấu trường Colosseum: Yếu tố kỹ thuật nào giúp người La Mã xây dựng công trình đồ sộ sức chứa hơn 50.000 người đứng vững suốt gần 2.000 năm?',
     options: [
+      'Sử dụng khung hợp kim titan đúc sẵn nhập từ bên ngoài Địa Trung Hải',
       'Kết hợp hệ thống vòm cuốn phân tán lực và bê tông La Mã trộn tro núi lửa (pozzolana) có độ kết dính siêu bền',
-      'Sử dụng khung thép không gỉ nhập khẩu từ châu Mỹ',
       'Chạm khắc toàn bộ đấu trường từ một ngọn núi đá hoa cương nguyên khối',
       'Xây hoàn toàn bằng gỗ tuyết tùng ghép mộng không dùng vữa',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     imageId: 'PLATE-RM-COLOSSEUM',
     backdropImageId: 'BG-ANCIENT-CHARIOT',
     relatedImageId: 'MAP-RM-MEDITERRANEAN',
@@ -453,12 +453,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát bản đồ Đế chế La Mã năm 117 SCN: Vì sao người La Mã gọi Địa Trung Hải là "Mare Nostrum" (Biển của chúng ta) và vùng biển này đóng vai trò gì đối với sự tồn tại của đế chế?',
     options: [
-      'Vì toàn bộ bờ biển bao quanh Địa Trung Hải thuộc quyền kiểm soát của La Mã, biến nó thành tuyến vận tải lương thực và quân sự nhanh, rẻ nhất đế chế',
       'Vì Địa Trung Hải là hồ nước ngọt cung cấp nước uống duy nhất cho thành Rome',
       'Vì La Mã không bao giờ mở rộng lãnh thổ ra khỏi bán đảo Ý',
+      'Vì toàn bộ bờ biển bao quanh Địa Trung Hải thuộc quyền kiểm soát của La Mã, biến nó thành tuyến vận tải lương thực và quân sự nhanh, rẻ nhất đế chế',
       'Vì người La Mã cấm hoàn toàn tàu buôn đi lại trên biển này',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     imageId: 'MAP-RM-MEDITERRANEAN',
     backdropImageId: 'BG-SEA-WAVE',
     relatedImageId: 'PLATE-RM-COLOSSEUM',
@@ -502,12 +502,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát công trình cầu vòm đá nhiều tầng bắc qua thung lũng: Người La Mã cổ đại làm thế nào để đưa hàng trăm nghìn mét khối nước sạch từ núi cao về thành phố mỗi ngày khi chưa hề có máy bơm điện?',
     options: [
-      'Xây máng dẫn nước nghiêng đều theo độ dốc trọng lực chính xác suốt hàng chục kilômét xuyên núi và vượt thung lũng trên các tầng vòm đá',
       'Dùng hàng trăm nghìn binh sĩ xách từng xô nước xếp hàng nối tiếp nhau',
       'Chờ mưa lớn làm ngập toàn bộ đường phố rồi dự trữ lại',
-      'Dùng động cơ hơi nước đốt than đá để bơm nước biển lọc mặn',
+      'Dùng guồng quay gỗ khổng lồ chạy bằng sức ngựa đẩy nước lên đỉnh núi mỗi đêm',
+      'Xây máng dẫn nước nghiêng đều theo độ dốc trọng lực chính xác suốt hàng chục kilômét xuyên núi và vượt thung lũng trên các tầng vòm đá',
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     imageId: 'PLATE-RM-AQUEDUCT',
     backdropImageId: 'BG-DAWN-SKY',
     relatedImageId: 'PLATE-RM-COLOSSEUM',
@@ -551,9 +551,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'Quan sát bản đồ Con đường Tơ lụa: Mục đích ban đầu của Hán Vũ Đế khi cử sứ giả Trương Khiên đi về phía Tây (Tây Vực) năm 138 TCN là gì?',
     options: [
       'Tìm liên minh quân sự với tộc Đại Nguyệt Chi để cùng đối phó thế lực Hung Nô ở biên giới phía Bắc',
-      'Tìm đường biển vượt Thái Bình Dương sang châu Mỹ',
-      'Mua máy in chữ rời từ nước Đức',
-      'Xây dựng Đấu trường Colosseum tại Trường An',
+      'Mở đường biển sang châu Phi tìm mỏ vàng cho triều đình Trường An',
+      'Sang Ấn Độ mời kỹ sư thủy lợi xây dựng Vạn Lý Trường Thành bằng đá cẩm thạch',
+      'Mua bản thảo kỹ thuật đóng chiến thuyền ba tầng chèo của người Carthage',
     ],
     correctIndex: 0,
     imageId: 'MAP-CN-SILKROAD',
@@ -599,12 +599,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Nhìn vào quy mô chiến tranh phân tranh thời Chiến Quốc: Sau khi thống nhất Trung Hoa năm 221 TCN, vì sao Tần Thủy Hoàng đặc biệt ưu tiên chuẩn hóa chữ viết, đơn vị đo lường và chiều rộng trục bánh xe trên toàn quốc?',
     options: [
-      'Để xóa bỏ rào cản vùng miền giữa 6 nước cũ, bảo đảm mệnh lệnh hành chính, thu thuế và vận tải quân sự – thương mại thông suốt',
       'Để ngăn cản người dân đọc sách và học nghề nông',
+      'Để xóa bỏ rào cản vùng miền giữa 6 nước cũ, bảo đảm mệnh lệnh hành chính, thu thuế và vận tải quân sự – thương mại thông suốt',
       'Vì các nước cũ chưa từng có chữ viết trước năm 221 TCN',
-      'Để xuất khẩu xe ngựa sang Nhật Bản',
+      'Để chỉ riêng đội kỵ binh hoàng gia đi được trên các con đường đất phía Tây',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     imageId: 'BG-CHINA-SIEGE',
     backdropImageId: 'BG-CHINA-SIEGE',
     relatedImageId: 'MAP-CN-SILKROAD',
@@ -647,12 +647,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát kiến trúc thành cổ phong kiến Nhật Bản trên nền đá cao: Bên cạnh hệ thống thành trì kiên cố, Mạc phủ Tokugawa đã áp dụng biện pháp chính trị thông minh nào để duy trì hơn 260 năm hòa bình nội địa?',
     options: [
-      'Chính sách "Tham cần giao đại" (Sankin-kōtai), buộc các lãnh chúa Daimyo định kỳ đến chầu ở Edo và để gia đình ở lại thủ đô',
       'Xóa bỏ hoàn toàn các lãnh địa và trao toàn quyền cho thương nhân châu Âu',
       'Cấm xây dựng trường học trên toàn lãnh thổ Nhật Bản',
+      'Chính sách "Tham cần giao đại" (Sankin-kōtai), buộc các lãnh chúa Daimyo định kỳ đến chầu ở Edo và để gia đình ở lại thủ đô',
       'Di dời thủ đô Nhật Bản sang đảo Java',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     imageId: 'PLATE-JP-CASTLE',
     backdropImageId: 'BG-INK-CAVALRY',
     relatedImageId: 'PLATE-JP-CASTLE',
@@ -695,12 +695,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát bộ khuôn chữ in rời trên bàn trưng bày bảo tàng: Vì sao máy in chữ rời kim loại của Johannes Gutenberg (khoảng 1450) được coi là chất xúc tác vĩ đại nhất cho thời Phục Hưng và Cách mạng Khoa học?',
     options: [
-      'Giảm mạnh giá thành và thời gian sản xuất sách, giúp tri thức khoa học – tư tưởng lan truyền rộng rãi vượt khỏi độc quyền của thiểu số',
       'Vì đây là phát minh đầu tiên trên thế giới tạo ra giấy từ vỏ cây',
       'Vì máy in chạy bằng động cơ điện một chiều ngay từ thế kỷ XV',
-      'Vì máy in chỉ được dùng để in tiền giấy cho Đế chế La Mã',
+      'Vì máy in chỉ được dùng để in tiền xu vàng cho ngân khố Hoàng gia',
+      'Giảm mạnh giá thành và thời gian sản xuất sách, giúp tri thức khoa học – tư tưởng lan truyền rộng rãi vượt khỏi độc quyền của thiểu số',
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     imageId: 'PLATE-INV-ARCHIVE',
     backdropImageId: 'BG-SEA-CAVE',
     relatedImageId: 'MAP-EU-DISCOVERY',
@@ -748,7 +748,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: [
       'Tuyến đường bộ buôn gia vị và tơ lụa qua Trung Đông bị kiểm soát chặt và đánh thuế nặng sau khi Đế quốc Ottoman nắm giữ Constantinople (1453)',
       'Châu Âu đã hoàn toàn cạn kiệt nguồn nước ngọt nên phải ra khơi tìm nước',
-      'Họ muốn tìm tuyến đường sắt xuyên Thái Bình Dương',
+      'Họ muốn tìm tuyến kênh đào nhân tạo nối thẳng Địa Trung Hải với Bắc Băng Dương',
       'Các vua châu Âu muốn di dời toàn bộ dân cư sang Nam Cực',
     ],
     correctIndex: 0,
@@ -795,12 +795,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát hình ảnh chiến trường chiến xa cổ đại: Trận Kadesh (1274 TCN) giữa Ai Cập (Ramesses II) và Đế quốc Hittite nổi tiếng không chỉ vì quy mô hàng nghìn chiến xa, mà còn dẫn tới văn kiện lịch sử độc nhất nào?',
     options: [
-      'Hòa ước Ai Cập – Hittite (1259 TCN) — hiệp ước hòa bình thành văn song phương cổ nhất thế giới còn lưu giữ đến nay',
       'Hiến chương Liên Hợp Quốc tại San Francisco',
+      'Hòa ước Ai Cập – Hittite (1259 TCN) — hiệp ước hòa bình thành văn song phương cổ nhất thế giới còn lưu giữ đến nay',
       'Bản Tuyên ngôn Nhân quyền và Dân quyền của Pháp',
-      'Hiệp ước Bạch Đằng thời nhà Trần',
+      'Hiệp ước Hòa bình Thăng Long thời nhà Lý',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     imageId: 'BG-ANCIENT-CHARIOT',
     backdropImageId: 'BG-ANCIENT-CHARIOT',
     relatedImageId: 'PLATE-EG-GIZA',
@@ -844,12 +844,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Trước sức mạnh áp đảo của kỵ binh Nguyên – Mông, kế sách chính trị – xã hội cốt lõi nào đã giúp triều Trần dưới sự dẫn dắt của Trần Hưng Đạo tạo nên sức mạnh toàn dân bất khả chiến bại?',
     options: [
-      'Gác lại hiềm khích nội bộ, triệu tập bô lão Hội nghị Diên Hồng thống nhất ý chí và thực thi tư tưởng "Khoan thư sức dân để làm kế sâu rễ bền gốc"',
       'Đối đầu trực diện bằng kỵ binh nặng trên thảo nguyên rộng lớn suốt mùa đông',
       'Xây tường thành đá cao 50 mét bao quanh toàn bộ bờ biển',
-      'Cầu viện đội tàu chiến từ Tây Ban Nha',
+      'Gác lại hiềm khích nội bộ, triệu tập bô lão Hội nghị Diên Hồng thống nhất ý chí và thực thi tư tưởng "Khoan thư sức dân để làm kế sâu rễ bền gốc"',
+      'Ký hòa ước cắt nhượng toàn bộ vùng đồng bằng sông Hồng cho đối phương',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     imageId: 'BG-INK-CAVALRY',
     backdropImageId: 'BG-INK-CAVALRY',
     relatedImageId: 'PLATE-VN-BACHDANG',
@@ -892,12 +892,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát khung cảnh nhà máy hơi nước và cầu đường sắt thời kỳ đầu: Cải tiến bình ngưng và chuyển động quay của James Watt (1769–1784) tạo ra bước ngoặt quyết định nào cho vị trí và quy mô sản xuất công nghiệp?',
     options: [
+      'Biến hơi nước thành nguồn phát sáng trực tiếp thay thế hoàn toàn đèn dầu',
+      'Thay thế hoàn toàn than đá bằng năng lượng gió trong các hầm mỏ',
+      'Loại bỏ nhu cầu xây dựng cảng biển và kênh đào thương mại nội địa',
       'Giải phóng xí nghiệp khỏi sự phụ thuộc vào sức nước ven sông, cho phép tập trung nhà máy tại đô thị, gần mỏ than và cảng biển với hiệu suất vượt trội',
-      'Giúp tàu vũ trụ bay lên Mặt Trăng vào năm 1789',
-      'Thay thế hoàn toàn than đá bằng năng lượng mặt trời',
-      'Xóa bỏ hoàn toàn nhu cầu vận tải đường sắt',
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     imageId: 'PLATE-REV-STEAM',
     backdropImageId: 'BG-DAWN-SKY',
     relatedImageId: 'PLATE-INV-ARCHIVE',
@@ -988,12 +988,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát bức ảnh lịch sử tại cổng Dinh Độc Lập trưa ngày 30/4/1975: Chiến dịch quyết định nào đã khép lại cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975, thu non sông Việt Nam về một mối?',
     options: [
+      'Chiến dịch Việt Bắc Thu – Đông 1947',
       'Chiến dịch Hồ Chí Minh',
-      'Chiến dịch Việt Bắc Thu – Đông',
-      'Chiến dịch Biên giới 1950',
-      'Khởi nghĩa Yên Thế',
+      'Chiến dịch Đường 9 – Nam Lào',
+      'Phong trào Khởi nghĩa Yên Thế',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     imageId: 'ART-VN-1975',
     backdropImageId: 'BG-VN-DBP',
     relatedImageId: 'BG-VN-DBP',
@@ -1036,12 +1036,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát bức tranh vị chủ tướng cầm bút thảo văn kiện giữa chiến thuyền rực lửa: Tác phẩm nào do Trần Hưng Đạo viết trước cuộc kháng chiến lần thứ hai (1285) nhằm khơi dậy tinh thần trung quân ái quốc cho binh sĩ?',
     options: [
-      'Hịch tướng sĩ (Dụ chư tì tướng hịch văn)',
       'Nam quốc sơn hà',
       'Bình Ngô đại cáo',
+      'Hịch tướng sĩ (Dụ chư tì tướng hịch văn)',
       'Chiếu dời đô',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     imageId: 'ART-VN-HICH',
     backdropImageId: 'BG-INK-CAVALRY',
     relatedImageId: 'ART-VN-TRANHUNGDAO',
@@ -1081,12 +1081,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát bức tranh toàn cảnh Quảng trường Forum Romanum với đền đài, khải hoàn môn và quân đoàn Legion: Khu vực này giữ vai trò gì trong đời sống đế chế?',
     options: [
-      'Trái tim chính trị, pháp luật, tôn giáo và thương mại của thành Rome và toàn đế chế',
       'Khu rừng săn bắn hoang dã ngoài biên giới phía Bắc',
-      'Cảng biển đóng tàu hơi nước thời Cách mạng Công nghiệp',
-      'Nơi chôn cất các Pharaoh Ai Cập cổ đại',
+      'Xưởng đóng chiến thuyền ba tầng chèo ngoài khơi đảo Sicily',
+      'Khu lăng mộ kim tự tháp của các dòng họ quý tộc vùng thung lũng Po',
+      'Trái tim chính trị, pháp luật, tôn giáo và thương mại của thành Rome và toàn đế chế',
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     imageId: 'ART-ROME-FORUM',
     backdropImageId: 'BG-ANCIENT-CHARIOT',
     relatedImageId: 'PLATE-RM-COLOSSEUM',
@@ -1127,9 +1127,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'Quan sát chân dung Napoleon Bonaparte những năm cuối đời trên đảo Saint Helena: Bên cạnh tài thao lược quân sự, di sản thể chế lâu bền nhất của ông đối với châu Âu và thế giới là gì?',
     options: [
       'Bộ luật Dân sự Napoléon (1804) khẳng định quyền bình đẳng trước pháp luật và bảo vệ quyền sở hữu cá nhân',
-      'Khôi phục hoàn toàn chế độ nông nô phong kiến trung cổ',
-      'Phát minh ra máy in chữ rời kim loại',
-      'Thiết lập hệ thống tàu điện ngầm đầu tiên tại châu Mỹ',
+      'Khôi phục hoàn toàn chế độ nông nô phong kiến trung cổ tại Pháp',
+      'Giải thể toàn bộ hệ thống trường công lập và viện hàn lâm khoa học',
+      'Thủ tiêu quyền sở hữu tư nhân về ruộng đất của nông dân Pháp',
     ],
     correctIndex: 0,
     imageId: 'ART-NAPOLEON-EXILE',
@@ -1171,12 +1171,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát quần thể đền đài cổ kính bên bờ sông Hằng: Đóng góp khoa học vĩ đại nào của cư dân Ấn Độ cổ đại vẫn đang được cả nhân loại sử dụng hằng ngày trong toán học và công nghệ?',
     options: [
+      'Hệ thống chữ số La Mã chỉ dùng bảy ký tự I, V, X, L, C, D, M',
       'Hệ thống 10 chữ số thập phân (bao gồm phát minh ra số 0)',
-      'Động cơ hơi nước đốt than đá',
-      'Thức cột đá cẩm thạch Doric',
-      'Chữ viết tượng hình trên giấy cói Papyrus',
+      'Kỹ thuật đắp đê trị thủy bằng bê tông pozzolana chống thấm',
+      'Chữ viết tượng hình viết trên cuộn giấy cói Papyrus',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     imageId: 'ART-INDIA-GANGES',
     backdropImageId: 'BG-DAWN-SKY',
     relatedImageId: 'MAP-CN-SILKROAD',
@@ -1216,12 +1216,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát tấm bản đồ cổ ghi dòng chữ "Terra Incognita" (Vùng đất chưa biết): Thiết bị hàng hải nào giúp thủy thủ đo góc Mặt Trời hoặc Sao Bắc Đẩu để xác định vĩ độ giữa đại dương mênh mông?',
     options: [
+      'Kính hiển vi soi cấu tạo tế bào thực vật',
+      'Máy đo địa chấn gắn tượng rồng bằng đồng',
       'Thước đo thiên văn Astrolabe (hoặc thước Tứ phân / Sextant)',
-      'Máy in chữ rời kim loại',
-      'Đầu máy xe lửa hơi nước',
-      'Trống đồng đúc khuôn hai mang',
+      'Đồng hồ mặt trời cố định đặt trên bệ đá cẩm thạch',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     imageId: 'ART-WORLD-MAP',
     backdropImageId: 'BG-SEA-WAVE',
     relatedImageId: 'ART-RENAISSANCE-INDUSTRIAL',
@@ -1261,12 +1261,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Quan sát bức tranh tái hiện hai nữ anh hùng cưỡi voi chiến trước mặt Trống đồng Đông Sơn: Cuộc khởi nghĩa năm 40 SCN do Hai Bà Trưng lãnh đạo nhằm mục tiêu lịch sử nào?',
     options: [
+      'Ký kết liên minh thương mại đường bộ với Đế chế Ba Tư',
+      'Xây dựng kinh thành mới tại đồng bằng sông Cửu Long',
+      'Phát động phong trào Cần Vương phò vua Hàm Nghi cuối thế kỷ XIX',
       'Đánh đuổi chính quyền đô hộ nhà Đông Hán, khôi phục nền tự chủ của người Việt',
-      'Ký kết hòa ước giao thương trên Con đường Tơ lụa với Đế chế La Mã',
-      'Xây dựng tuyến đường sắt hơi nước đầu tiên tại Đông Nam Á',
-      'Mở cuộc viễn chinh vượt Đại Tây Dương tìm châu Mỹ',
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     imageId: 'ART-VN-HAIBATRUNG',
     backdropImageId: 'BG-DAWN-SKY',
     relatedImageId: 'PLATE-VN-DONGSON',
@@ -1308,8 +1308,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: [
       'Hình thành nền văn hóa Hy Lạp hóa (Hellenistic) giao thoa sâu rộng giữa văn minh Hy Lạp và Phương Đông',
       'Xóa bỏ hoàn toàn chữ viết và thương mại tại vùng Địa Trung Hải',
-      'Thống nhất toàn bộ châu Mỹ dưới quyền Đế chế Macedonia',
-      'Khởi phát Cách mạng Công nghiệp dựa trên máy hơi nước',
+      'Thiết lập chế độ bầu cử trực tiếp trên mảnh gốm tại Ba Tư',
+      'Đóng cửa tất cả các cảng biển để chấm dứt giao lưu với Ai Cập',
     ],
     correctIndex: 0,
     imageId: 'ART-ALEXANDER-GREAT',
@@ -1351,12 +1351,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Tác phẩm bích họa "Chúa Tạo dựng Adam" trên trần Nhà nguyện Sistine phản ánh tinh thần cốt lõi nào của thời kỳ Phục Hưng (Renaissance) tại Ý?',
     options: [
+      'Kỹ thuật khảm tranh kính Byzantine chỉ vẽ nhân vật đứng phẳng theo nghi thức tôn giáo',
       'Nghiên cứu chuẩn xác giải phẫu học con người, tỷ lệ phối cảnh và đề cao giá trị Nhân văn (Humanism)',
+      'Phong cách tranh thủy mặc đơn sắc chuyên vẽ sơn thủy phương Đông',
       'Tuyệt đối cấm vẽ cơ thể người và chỉ dùng họa tiết hình học trừu tượng',
-      'Kỹ thuật in ảnh kỹ thuật số phát minh vào thế kỷ XX',
-      'Nghệ thuật đúc trống đồng của cư dân Đông Sơn',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     imageId: 'ART-SISTINE-ADAM',
     backdropImageId: 'ART-EU-BAROQUE-CEILING',
     relatedImageId: 'PLATE-EU-FLORENCE',
@@ -1396,12 +1396,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       'Trong bức tranh phòng khách châu Âu thế kỷ XVIII, trào lưu triết học nào đã nảy nở mạnh mẽ tại các salon tri thức để đặt nền tảng lý luận cho Cách mạng Pháp 1789 và Tuyên ngôn Nhân quyền?',
     options: [
-      'Phong trào Triết học Ánh sáng (Enlightenment) với Montesquieu, Voltaire và Jean-Jacques Rousseau',
       'Chế độ phong kiến khép kín Sakoku thời Mạc phủ Edo Nhật Bản',
       'Học thuyết chiến tranh bằng chiến xa thời Đồ đồng',
+      'Phong trào Triết học Ánh sáng (Enlightenment) với Montesquieu, Voltaire và Jean-Jacques Rousseau',
       'Luật Hammurabi khắc trên bia đá Lưỡng Hà',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     imageId: 'ART-EU-SALON',
     backdropImageId: 'ART-NAPOLEON-EXILE',
     relatedImageId: 'ART-CLASSICAL-HERITAGE',
@@ -1428,6 +1428,636 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       sources: ['Georges Lefebvre, "The Coming of the French Revolution"'],
       followUpSuggestions: [
         'Học thuyết "Tam quyền phân lập" của Montesquieu được vận dụng thế nào trong các hiến pháp hiện đại?',
+      ],
+    },
+  },
+  {
+    id: 'q-vn-thanhgiong',
+    categoryId: 'vietnam',
+    lessonId: 'lesson-vn-dongson',
+    difficulty: 'easy',
+    eventTitle: 'Huyền sử Đánh giặc Ân · Thời Hùng Vương',
+    era: 'Thời đại Hùng Vương',
+    question:
+      'Quan sát bức tranh người anh hùng làng Phù Đổng nhổ bụi tre ngà cưỡi ngựa sắt xông trận: Truyền thuyết này phản ánh tinh thần và bước tiến văn minh nào của cư dân Việt cổ thời Hùng Vương?',
+    options: [
+      'Ưu tiên thuê quân đánh thuê bên ngoài thay vì huy động sức dân trong làng xã',
+      'Tinh thần yêu nước quật khởi, sức mạnh đoàn kết toàn dân và bước chuyển sang làm chủ kỹ nghệ rèn sắt chống ngoại xâm',
+      'Chính sách đóng cửa tuyệt đối, cấm rèn đúc nông cụ và vũ khí bằng kim loại',
+      'Quan niệm giao phó việc phòng thủ đất nước cho riêng tầng lớp thương nhân ven biển',
+    ],
+    correctIndex: 1,
+    imageId: 'ART-VN-THANHGIONG',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'PLATE-VN-DONGSON',
+    lifelines: {
+      documentClue:
+        'Chi tiết cậu bé làng Gióng lớn nhanh như thổi khi ăn cơm cà của cả làng góp lại và đòi rèn giáp sắt, ngựa sắt, roi sắt tượng trưng cho sự chung sức của cộng đồng và trình độ luyện kim.',
+      chronologyGeoHint:
+        'Thời đại Hùng Vương thứ VI tại vùng Bắc Bộ (làng Phù Đổng – núi Sóc Sơn ngày nay).',
+    },
+    shortExplanation:
+      'Hình tượng Thánh Gióng kết tinh lòng yêu nước tự nguyện của toàn dân làng xã và đánh dấu sự phát triển của kỹ nghệ luyện sắt thời dựng nước.',
+    deepDive: {
+      whyCorrect:
+        'Truyền thuyết Thánh Gióng không chỉ là câu chuyện thần kỳ mà còn lưu giữ ký ức lịch sử về việc các bộ lạc Văn Lang biết đoàn kết trước họa xâm lăng phương Bắc và sử dụng vũ khí bằng sắt bên cạnh đồng thau.',
+      wrongOptionsContrast:
+        'Nhân vật huyền sử đứng lên từ nhân dân làng quê góp gạo nuôi lớn, hoàn toàn đối lập với quân đánh thuê hay thái độ né tránh luyện kim.',
+      causalChain: {
+        cause: 'Cộng đồng cư dân sông Hồng đối mặt với mối đe dọa xâm lược quy mô lớn thời cổ đại.',
+        decisionOrTurningPoint:
+          'Toàn làng xã chung tay nuôi dưỡng lực lượng bảo vệ quê hương, kết hợp vũ khí sắt và tre ngà bản địa.',
+        longTermImpact:
+          'Trở thành biểu tượng bất tử về khí phách tuổi trẻ và tinh thần đánh giặc giữ nước của người Việt.',
+      },
+      sources: ['Lĩnh Nam chích quái', 'Hồ sơ Di sản Văn hóa Phi vật thể UNESCO Hội Gióng'],
+      followUpSuggestions: [
+        'Chi tiết cả làng góp gạo cà nuôi chú bé Gióng phản ánh điều gì về cấu trúc làng xã Việt cổ?',
+      ],
+    },
+  },
+  {
+    id: 'q-vn-lamson-leloi',
+    categoryId: 'vietnam',
+    lessonId: 'lesson-vn-dongson',
+    difficulty: 'medium',
+    eventTitle: 'Khởi nghĩa Lam Sơn (1418 – 1428)',
+    era: 'Thế kỷ XV · 1418 – 1428',
+    question:
+      'Quan sát bức tranh vị chủ tướng cầm gươm Thuận Thiên bên Rùa Vàng và đại quân dưới chân núi: Yếu tố chiến lược nào giúp nghĩa quân Lam Sơn từ lực lượng nhỏ yếu ban đầu đánh bại đạo quân xâm lược nhà Minh hùng mạnh?',
+    options: [
+      'Đánh úp thẳng vào kinh thành Bắc Kinh ngay trong năm khởi nghĩa đầu tiên',
+      'Rút toàn bộ quân dân ra đảo xa để tránh mọi cuộc giao chiến trên đất liền',
+      'Kiên trì xây dựng căn cứ rừng núi, kết hợp chiến tranh du kích với tư tưởng nhân nghĩa "tâm công" và trận vây thành diệt viện Chi Lăng – Xương Giang',
+      'Thuê hạm đội thuyền buồm Caravel từ Bồ Đào Nha tiếp tế lương thực đường biển',
+    ],
+    correctIndex: 2,
+    imageId: 'ART-VN-LELOI',
+    backdropImageId: 'BG-INK-CAVALRY',
+    relatedImageId: 'ART-VN-TRANHUNGDAO',
+    lifelines: {
+      documentClue:
+        'Bên cạnh tài cầm quân của Lê Lợi, mưu sĩ Nguyễn Trãi đã dùng ngòi bút viết thư dụ hàng làm tan rã ý chí quân Minh trong các thành bị vây.',
+      chronologyGeoHint:
+        'Giai đoạn 1418–1428, từ núi rừng Lam Sơn (Thanh Hóa) tiến vào Nghệ An rồi ra Đông Quan (Thăng Long).',
+    },
+    shortExplanation:
+      'Nghĩa quân Lam Sơn kết hợp tài trí quân sự của Lê Lợi và chiến lược nhân nghĩa – tâm công của Nguyễn Trãi, tiêu diệt viện binh Liễu Thăng ở Chi Lăng – Xương Giang để buộc Vương Thông đầu hàng.',
+    deepDive: {
+      whyCorrect:
+        'Sau những năm đầu gian khổ ở Chí Linh, nghĩa quân chuyển hướng vào Nghệ An xây dựng hậu phương rộng lớn, bao vây cô lập các thành trì giặc rồi tiêu diệt hoàn toàn 10 vạn viện binh ở Chi Lăng – Xương Giang (1427), kết thúc chiến tranh bằng Hội thề Đông Quan đầy nhân văn.',
+      wrongOptionsContrast:
+        'Tàu Caravel châu Âu xuất hiện muộn hơn vào cuối thế kỷ XV; nghĩa quân Lam Sơn chiến đấu ngay trên lãnh thổ Đại Việt chứ không rút bỏ đất nước.',
+      causalChain: {
+        cause: 'Chính sách cai trị tàn bạo và đồng hóa của nhà Minh sau khi đánh bại nhà Hồ (1407).',
+        decisionOrTurningPoint:
+          'Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn (1418), cùng Nguyễn Trãi thực thi đường lối "đem đại nghĩa để thắng hung tàn".',
+        longTermImpact:
+          'Mở ra triều đại Hậu Lê hưng thịnh và thiên cổ hùng văn Bình Ngô đại cáo (1428).',
+      },
+      sources: ['Nguyễn Trãi, "Bình Ngô đại cáo"', 'Đại Việt Sử ký Toàn thư'],
+      followUpSuggestions: [
+        'Chiến lược "vây thành diệt viện" tại ải Chi Lăng năm 1427 diễn ra quyết liệt như thế nào?',
+      ],
+    },
+  },
+  {
+    id: 'q-rev-waterloo-vienna',
+    categoryId: 'revolutions',
+    lessonId: 'lesson-revolutions-industrial',
+    difficulty: 'hard',
+    eventTitle: 'Bước ngoặt Châu Âu Năm 1815',
+    era: 'Đầu Thế kỷ XIX · 1815',
+    question:
+      'Bức tranh khắc họa cựu Hoàng đế Pháp ngồi trầm tư bên bờ biển đảo Saint Helena sau thất bại ở Waterloo (1815). Hệ thống trật tự chính trị nào được các cường quốc châu Âu dựng lên ngay sau biến cố này?',
+    options: [
+      'Thành lập Liên minh châu Âu và đồng tiền chung Euro tại Brussels',
+      'Sáp nhập toàn bộ nước Pháp vào Đế quốc Ottoman vùng Tiểu Á',
+      'Giải thể mọi biên giới quốc gia để lập nhà nước cộng hòa toàn châu Âu',
+      'Hệ thống Hội nghị Viên (1815) nhằm cân bằng quyền lực giữa các cường quốc thắng trận và khôi phục các vương triều bảo thủ',
+    ],
+    correctIndex: 3,
+    imageId: 'ART-NAPOLEON-STHELENA',
+    backdropImageId: 'BG-SEA-WAVE',
+    relatedImageId: 'ART-NAPOLEON-EXILE',
+    lifelines: {
+      documentClue:
+        'Hội nghị ngoại giao lớn diễn ra tại thủ đô nước Áo với sự tham dự của Áo, Anh, Phổ, Nga và cả đại diện nước Pháp sau khi Napoléon sụp đổ.',
+      chronologyGeoHint:
+        'Năm 1814–1815 tại thành phố Viên (Áo), chấm dứt hơn 20 năm chiến tranh Cách mạng Pháp và Chiến tranh Napoléon.',
+    },
+    shortExplanation:
+      'Sau thất bại Waterloo (1815), các cường quốc Áo, Anh, Phổ, Nga định hình Trật tự Viên nhằm kiềm chế Pháp, cân bằng lực lượng và ngăn chặn làn sóng cách mạng dân chủ lan rộng.',
+    deepDive: {
+      whyCorrect:
+        'Dưới sự điều phối của Tể tướng Áo Metternich, Hội nghị Viên vẽ lại bản đồ châu Âu theo nguyên tắc cân bằng lực lượng và tính chính danh quân chủ, giữ châu Âu tránh đại chiến quy mô lục địa trong gần một thế kỷ dù vẫn đối mặt làn sóng cách mạng 1830 và 1848.',
+      wrongOptionsContrast:
+        'Liên minh châu Âu ra đời sau Thế chiến II; Hội nghị Viên trái lại khôi phục vương triều Bourbon và các chế độ quân chủ chứ không lập cộng hòa toàn châu Âu.',
+      causalChain: {
+        cause: 'Triều đại Trăm ngày của Napoléon kết thúc bằng thất bại quyết định tại trận Waterloo (18/6/1815).',
+        decisionOrTurningPoint:
+          'Các cường quốc thắng trận hoàn tất Đạo luật cuối cùng của Hội nghị Viên và lập Liên minh Thần thánh.',
+        longTermImpact:
+          'Định hình cục diện ngoại giao châu Âu suốt thế kỷ XIX trước Thế chiến I.',
+      },
+      sources: ['Henry Kissinger, "A World Restored"', 'Andrew Roberts, "Napoleon: A Life"'],
+      followUpSuggestions: [
+        'Vì sao Trật tự Viên 1815 giữ được hòa bình giữa các cường quốc nhưng lại bị rung chuyển bởi các cuộc cách mạng năm 1848?',
+      ],
+    },
+  },
+  {
+    id: 'q-gr-socrates-method',
+    categoryId: 'greece',
+    lessonId: 'lesson-greece-athens',
+    difficulty: 'medium',
+    eventTitle: 'Phiên tòa Triết học tại Athens (399 TCN)',
+    era: 'Hy Lạp Cổ điển · 399 TCN',
+    question:
+      'Kiệt tác hội họa tái hiện khoảnh khắc triết gia Athens bình thản cầm chén độc dược vì bảo vệ tự do tư tưởng năm 399 TCN. Phương pháp truy tìm tri thức trứ danh gắn với tên tuổi ông dựa trên cách thức nào?',
+    options: [
+      'Độc thoại ban hành giáo điều và cấm học trò đặt câu hỏi phản biện',
+      'Đối thoại vấn đáp liên tiếp (phản biện – gợi mở) giúp người đối thoại tự nhận ra định kiến và khám phá chân lý',
+      'Ghi chép mọi kết luận bằng chữ tượng hình trên phiến đất sét rồi niêm phong',
+      'Bói toán qua đường bay của chim trời trước mỗi cuộc tranh luận ở Agora',
+    ],
+    correctIndex: 1,
+    imageId: 'ART-GR-SOCRATES',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'PLATE-GR-AGORA',
+    lifelines: {
+      documentClue:
+        'Học trò xuất sắc nhất của ông là Plato — người đã ghi lại các cuộc đối thoại của thầy — và tiếp nối sau đó là Aristotle.',
+      chronologyGeoHint:
+        'Năm 399 TCN tại thành bang Athens; châm ngôn nổi tiếng gắn với ông là "Hãy tự biết mình".',
+    },
+    shortExplanation:
+      'Phương pháp Socrates (Elenchus) dùng chuỗi câu hỏi sắc sảo để bóc tách giả định sai lầm và rèn luyện tư duy phản biện độc lập.',
+    deepDive: {
+      whyCorrect:
+        'Socrates không để lại sách viết mà đi khắp quảng trường Agora trò chuyện với công dân Athens. Bằng việc khiêm nhường tự nhận "ta chỉ biết một điều là ta không biết gì", ông đặt câu hỏi để đối phương tự phát hiện mâu thuẫn trong lập luận và tiến gần tới định nghĩa chuẩn xác về công lý, đức hạnh.',
+      wrongOptionsContrast:
+        'Trái ngược với việc áp đặt giáo điều hay bói toán, triết học Socrates đặt lý trí tự vấn và đối thoại cởi mở lên hàng đầu.',
+      causalChain: {
+        cause: 'Chủ nghĩa ngụy biện thế kỷ V TCN biến ngôn từ thành công cụ thắng kiện bất chấp sự thật.',
+        decisionOrTurningPoint:
+          'Socrates dùng phương pháp vấn đáp truy tìm bản chất đạo đức và chấp nhận cái chết năm 399 TCN thay vì phản bội lương tri.',
+        longTermImpact:
+          'Khai sinh truyền thống triết học đạo đức phương Tây qua dòng dõi Socrates → Plato → Aristotle.',
+      },
+      sources: ['Plato, "Apology & Crito"', 'The Metropolitan Museum of Art — Jacques-Louis David'],
+      followUpSuggestions: [
+        'Vì sao bức tranh "Cái chết của Socrates" lại truyền cảm hứng mạnh mẽ cho nghệ sĩ và nhà cách mạng châu Âu thế kỷ XVIII?',
+      ],
+    },
+  },
+  {
+    id: 'q-inv-edison-lightbulb',
+    categoryId: 'inventions',
+    lessonId: 'lesson-revolutions-industrial',
+    difficulty: 'easy',
+    eventTitle: 'Ánh sáng Điện khí hóa (Menlo Park, 1879)',
+    era: 'Cuối Thế kỷ XIX · 1879',
+    question:
+      'Quan sát nhà phát minh Mỹ trong phòng thí nghiệm Menlo Park cầm bóng đèn phát sáng: Đóng góp quyết định giúp phát minh năm 1879 của ông đi vào đời sống đại chúng là gì?',
+    options: [
+      'Phát hiện ra bức xạ tia X dùng trong chẩn đoán y khoa',
+      'Chế tạo màn hình vô tuyến màu đầu tiên truyền qua vệ tinh',
+      'Tìm ra sợi tóc carbon bền trong bóng chân không cao và xây dựng đồng bộ trạm phát điện – lưới phân phối chiếu sáng đô thị',
+      'Thiết kế lò phản ứng nhiệt hạch thu nhỏ đặt trong từng gia đình',
+    ],
+    correctIndex: 2,
+    imageId: 'ART-INV-EDISON',
+    backdropImageId: 'ART-RENAISSANCE-INDUSTRIAL',
+    relatedImageId: 'ART-INV-TESLA',
+    lifelines: {
+      documentClue:
+        'Trước năm 1879 đã có vài mẫu đèn sợi đốt thô sơ cháy đứt chỉ sau vài phút; nhóm nghiên cứu Menlo Park thử nghiệm hàng nghìn vật liệu sợi thực vật để kéo dài tuổi thọ bóng đèn hàng trăm giờ.',
+      chronologyGeoHint:
+        'Năm 1879–1882 tại bang New Jersey và nhà máy điện Phố Pearl (New York).',
+    },
+    shortExplanation:
+      'Thomas Edison tạo bước ngoặt nhờ hoàn thiện dây tóc bền trong chân không cao cùng công tắc, đui đèn và trạm phát điện Pearl Street biến chiếu sáng điện thành dịch vụ đại chúng.',
+    deepDive: {
+      whyCorrect:
+        'Edison không chỉ làm một chiếc bóng đèn đơn lẻ mà xây dựng cả "hệ sinh thái công nghiệp nghiên cứu" tại Menlo Park: từ bóng thủy tinh rút khí chân không tốt, dây tóc tre/carbon bền lâu đến máy phát, cầu chì, đồng hồ đo điện và hệ thống dây dẫn phục vụ toàn khu phố Manhattan.',
+      wrongOptionsContrast:
+        'Tia X do Wilhelm Röntgen phát hiện năm 1895; truyền hình vệ tinh và nhiệt hạch là công nghệ thế kỷ XX–XXI.',
+      causalChain: {
+        cause: 'Đèn khí đốt thế kỷ XIX gây khói, nóng và nguy cơ cháy nổ cao trong nhà máy, đô thị.',
+        decisionOrTurningPoint:
+          'Nhóm Menlo Park của Edison chuẩn hóa bóng đèn sợi đốt thương mại (1879) và khai trương nhà máy điện Phố Pearl (1882).',
+        longTermImpact:
+          'Kéo dài thời gian sinh hoạt – sản xuất ban đêm và mở ra mô hình phòng thí nghiệm R&D hiện đại.',
+      },
+      sources: ['Smithsonian National Museum of American History — Edison Papers'],
+      followUpSuggestions: [
+        'Mô hình phòng thí nghiệm Menlo Park của Edison đã thay đổi cách thức phát minh khoa học từ cá nhân sang tập thể như thế nào?',
+      ],
+    },
+  },
+  {
+    id: 'q-inv-tesla-ac',
+    categoryId: 'inventions',
+    lessonId: 'lesson-revolutions-industrial',
+    difficulty: 'medium',
+    eventTitle: 'Cuộc chiến Dòng điện · Phòng thí nghiệm Cao thế',
+    era: 'Cuối Thế kỷ XIX · 1887 – 1899',
+    question:
+      'Quan sát kỹ sư ngồi giữa những tia phóng điện cao thế từ hai trụ cuộn dây lớn: Giải pháp kỹ thuật nào do ông phát triển đã giúp điện năng truyền đi xa hàng trăm kilômét với hao phí thấp để thắp sáng các đại đô thị?',
+    options: [
+      'Hệ thống dòng điện xoay chiều (AC) đa pha kết hợp máy biến áp nâng – hạ điện áp hiệu quả',
+      'Mạng lưới ống hơi nước áp suất cao chôn ngầm dưới đại lộ',
+      'Hệ thống dây dẫn dòng điện một chiều điện áp thấp không cần trạm biến áp',
+      'Mỗi khu phố tự đặt một cối xay gió gỗ nối trực tiếp vào từng bóng đèn',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-INV-TESLA',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'ART-INV-EDISON',
+    lifelines: {
+      documentClue:
+        'Nhà máy thủy điện thác Niagara năm 1895 đã chọn công nghệ đa pha của ông để truyền điện về thành phố Buffalo cách đó hơn 35 km.',
+      chronologyGeoHint:
+        'Giai đoạn 1887–1899 tại Hoa Kỳ, gắn với tên tuổi kỹ sư người Serbia-Mỹ Nikola Tesla.',
+    },
+    shortExplanation:
+      'Dòng điện xoay chiều (AC) cho phép dễ dàng tăng áp khi truyền tải đường dài (giảm hao phí tỏa nhiệt) rồi hạ áp an toàn khi vào nhà dân — trở thành chuẩn lưới điện toàn cầu.',
+    deepDive: {
+      whyCorrect:
+        'Dòng điện một chiều (DC) thời đầu cứ vài trăm mét lại sụt áp nặng, buộc phải đặt nhà máy phát ngay trong từng khu dân cư. Động cơ cảm ứng và hệ thống xoay chiều đa pha của Nikola Tesla (hợp tác cùng George Westinghouse) cho phép truyền điện áp rất cao đi xa hàng chục đến hàng trăm km từ thủy điện thác Niagara về thành phố.',
+      wrongOptionsContrast:
+        'Dòng một chiều áp thấp không thể tải điện xa thời cuối thế kỷ XIX; ống hơi nước hay cối xay gió riêng lẻ không tạo được lưới điện quốc gia.',
+      causalChain: {
+        cause: 'Nhu cầu truyền điện từ các nguồn thủy năng xa đô thị về các trung tâm công nghiệp.',
+        decisionOrTurningPoint:
+          'Triển khai hệ thống điện xoay chiều đa pha tại Triển lãm Thế giới Chicago 1893 và nhà máy thủy điện thác Niagara 1895.',
+        longTermImpact:
+          'Định chuẩn mạng lưới truyền tải điện 50/60 Hz nuôi sống toàn bộ nền văn minh công nghiệp hiện đại.',
+      },
+      sources: ['Nikola Tesla Museum Belgrade', 'Smithsonian Institution — War of the Currents'],
+      followUpSuggestions: [
+        'Vì sao tăng điện áp khi truyền tải dòng xoay chiều lại làm giảm đáng kể tổn thất nhiệt trên đường dây?',
+      ],
+    },
+  },
+  {
+    id: 'q-sci-einstein-relativity',
+    categoryId: 'figures',
+    lessonId: 'lesson-figures-leadership',
+    difficulty: 'easy',
+    eventTitle: 'Cách mạng Vật lý Đầu Thế kỷ XX',
+    era: 'Thế kỷ XX · 1905 – 1955',
+    question:
+      'Quan sát chân dung nhà vật lý lý thuyết lừng danh thế kỷ XX: Phát kiến khoa học mang tính cách mạng nào năm 1905 và 1915 của ông đã thay đổi tận gốc hiểu biết của nhân loại về không gian, thời gian và năng lượng?',
+    options: [
+      'Định luật bảo toàn điện tích trong bình điện phân hóa học',
+      'Mô hình vũ trụ địa tâm khẳng định Mặt Trời quay quanh Trái Đất',
+      'Phát minh kính viễn vọng phản xạ đầu tiên ở thế kỷ XVII',
+      'Thuyết Tương đối hẹp và Thuyết Tương đối rộng cùng hệ thức nổi tiếng E = mc²',
+    ],
+    correctIndex: 3,
+    imageId: 'ART-SCI-EINSTEIN',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'ART-INV-TESLA',
+    lifelines: {
+      documentClue:
+        'Năm 1921, ông nhận Giải Nobel Vật lý nhờ công trình giải thích Hiệu ứng Quang điện — nền tảng cho pin mặt trời và cảm biến ảnh ngày nay.',
+      chronologyGeoHint:
+        '"Năm kỳ diệu" 1905 (Annus Mirabilis) khi Albert Einstein công bố loạt bài báo khoa học kinh điển tại Thụy Sĩ.',
+    },
+    shortExplanation:
+      'Thuyết Tương đối của Albert Einstein chứng minh thời gian và không gian co giãn theo tốc độ và trường hấp dẫn, đặt nền tảng cho vật lý thiên văn và hệ thống định vị GPS hiện đại.',
+    deepDive: {
+      whyCorrect:
+        'Công trình của Einstein cho thấy vận tốc ánh sáng là hằng số tuyệt đối, khối lượng và năng lượng có thể chuyển hóa qua E = mc², và lực hấp dẫn thực chất là độ cong của không-thời gian quanh vật thể khối lượng lớn. Không chỉ mang tính lý thuyết, cả công nghệ định vị vệ tinh GPS lẫn điện mặt trời ngày nay đều vận hành dựa trên các hiệu ứng này.',
+      wrongOptionsContrast:
+        'Mô hình địa tâm thuộc thời cổ đại Ptolemy; kính viễn vọng phản xạ là công trình của Isaac Newton ở thế kỷ XVII.',
+      causalChain: {
+        cause: 'Những nghịch lý giữa điện từ học Maxwell và cơ học cổ điển Newton cuối thế kỷ XIX.',
+        decisionOrTurningPoint:
+          'Albert Einstein công bố Thuyết Tương đối hẹp (1905), Hiệu ứng Quang điện (1905) và Thuyết Tương đối rộng (1915).',
+        longTermImpact:
+          'Mở ra kỷ nguyên vật lý hiện đại, cơ học lượng tử ứng dụng và thám hiểm vũ trụ.',
+      },
+      sources: ['Walter Isaacson, "Einstein: His Life and Universe"', 'Nobel Prize Archives 1921'],
+      followUpSuggestions: [
+        'Tại sao hệ thống định vị GPS trên điện thoại hằng ngày bắt buộc phải hiệu chỉnh sai số theo Thuyết Tương đối của Einstein?',
+      ],
+    },
+  },
+  {
+    id: 'q-vn-tuyengon-1945',
+    categoryId: 'vietnam',
+    lessonId: 'lesson-vn-dienbienphu',
+    difficulty: 'easy',
+    eventTitle: 'Lễ Độc lập tại Quảng trường Ba Đình (2/9/1945)',
+    era: 'Thế kỷ XX · 02/09/1945',
+    question:
+      'Quan sát bức ảnh lịch sử trên lễ đài Quảng trường Ba Đình chiều 2/9/1945: Để khẳng định tính chính danh quốc tế cho quyền tự do của dân tộc Việt Nam, Chủ tịch Hồ Chí Minh đã mở đầu Tuyên ngôn Độc lập bằng việc trích dẫn hai văn kiện nào?',
+    options: [
+      'Hòa ước Kadesh (1259 TCN) và Bộ luật Hammurabi cổ đại',
+      'Tuyên ngôn Độc lập của Mỹ (1776) và Tuyên ngôn Nhân quyền và Dân quyền của Cách mạng Pháp (1791)',
+      'Hiến chương Đại tự do Magna Carta (1215) và Hiệp ước Westphalia',
+      'Hiệp định Genève (1954) và Hiệp định Paris (1973)',
+    ],
+    correctIndex: 1,
+    imageId: 'ART-VN-TUYENGON1945',
+    backdropImageId: 'BG-VN-DBP',
+    relatedImageId: 'ART-VN-HANOI1954',
+    lifelines: {
+      documentClue:
+        'Người đã dùng chính những lời bất hủ về quyền bình đẳng và quyền sống từ hiến chương của nước Mỹ và nước Pháp để lập luận trước công luận quốc tế.',
+      chronologyGeoHint:
+        'Ngày 2/9/1945, ngay sau thắng lợi của Cách mạng Tháng Tám; các văn kiện 1954 và 1973 mãi về sau mới xuất hiện.',
+    },
+    shortExplanation:
+      'Việc trích dẫn Tuyên ngôn Mỹ (1776) và Tuyên ngôn Pháp (1791) thể hiện tầm nhìn pháp lý – ngoại giao sắc bén của Chủ tịch Hồ Chí Minh, đặt nền độc lập Việt Nam ngang hàng với các giá trị nhân quyền phổ quát.',
+    deepDive: {
+      whyCorrect:
+        'Bằng cách lấy chính chân lý "Tất cả mọi người đều sinh ra có quyền bình đẳng" của Mỹ và "Người ta sinh ra tự do và bình đẳng về quyền lợi" của Pháp, Chủ tịch Hồ Chí Minh đã khẳng định trước toàn thế giới: mọi dân tộc sinh ra đều có quyền tự quyết, không một cường quốc thực dân nào có quyền phủ nhận độc lập của Việt Nam.',
+      wrongOptionsContrast:
+        'Hiệp định Genève (1954) và Hiệp định Paris (1973) diễn ra sau ngày 2/9/1945 tới 9 và 28 năm.',
+      causalChain: {
+        cause: 'Cách mạng Tháng Tám 1945 lật đổ ách thống trị Nhật – Pháp, giành chính quyền trên cả nước.',
+        decisionOrTurningPoint:
+          'Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.',
+        longTermImpact:
+          'Mở ra kỷ nguyên độc lập, tự do và làm chủ vận mệnh của dân tộc Việt Nam trong thời đại mới.',
+      },
+      sources: ['Bảo tàng Hồ Chí Minh', 'Hồ Chí Minh Toàn tập — Tập 4'],
+      followUpSuggestions: [
+        'Ý nghĩa pháp lý quốc tế của câu kết: "Nước Việt Nam có quyền hưởng tự do và độc lập..." là gì?',
+      ],
+    },
+  },
+  {
+    id: 'q-figures-vonguyengiap',
+    categoryId: 'figures',
+    lessonId: 'lesson-figures-leadership',
+    difficulty: 'medium',
+    eventTitle: 'Chân dung Vị Đại tướng Huyền thoại Việt Nam',
+    era: 'Thế kỷ XX · 1911 – 2013',
+    question:
+      'Quan sát chân dung vị Tổng Tư lệnh đầu tiên của Quân đội Nhân dân Việt Nam: Trước khi bước vào binh nghiệp và chỉ huy những chiến dịch lừng danh thế kỷ XX, ông từng làm công việc gì thời trẻ?',
+    options: [
+      'Thuyền trưởng tàu viễn dương qua eo biển Malacca',
+      'Kỹ sư thiết kế cầu đường sắt tại Pháp',
+      'Thầy giáo dạy Lịch sử tại trường Tư thục Thăng Long (Hà Nội) và nhà báo yêu nước',
+      'Kiến trúc sư trưởng xây dựng hoàng thành Huế',
+    ],
+    correctIndex: 2,
+    imageId: 'ART-VN-VONGUYENGIAP',
+    backdropImageId: 'BG-VN-DBP',
+    relatedImageId: 'MAP-VN-DBP',
+    lifelines: {
+      documentClue:
+        'Nền tảng nghiên cứu lịch sử chiến tranh cổ – cận đại (từ Trần Hưng Đạo, Nguyễn Huệ đến Napoléon) trên bục giảng đã giúp ông trở thành một vị tướng tự học bậc thầy.',
+      chronologyGeoHint:
+        'Thập niên 1930 tại Hà Nội trước khi gia nhập đội Việt Nam Tuyên truyền Giải phóng quân năm 1944.',
+    },
+    shortExplanation:
+      'Từ một giáo sư dạy Sử và cử nhân Luật tại Hà Nội, Đại tướng Võ Nguyên Giáp trở thành vị Tổng Tư lệnh kiệt xuất của nghệ thuật chiến tranh nhân dân Việt Nam.',
+    deepDive: {
+      whyCorrect:
+        'Từng giảng dạy lịch sử tại trường Thăng Long và viết báo công khai thời Mặt trận Dân chủ (1936–1939), Đại tướng Võ Nguyên Giáp am hiểu sâu sắc cả lịch sử dân tộc lẫn binh pháp thế giới — nền tảng giúp ông đưa ra những quyết định chiến lược sáng suốt tại Việt Bắc, Biên giới, Điện Biên Phủ và Mùa Xuân 1975.',
+      wrongOptionsContrast:
+        'Ông xuất thân là thầy giáo dạy Sử, nhà báo và cử nhân Luật tại Đông Dương chứ không phải thuyền trưởng hay kiến trúc sư triều Nguyễn.',
+      causalChain: {
+        cause: 'Đất nước cần người tổ chức lực lượng vũ trang cách mạng vừa có tầm nhìn chính trị vừa am hiểu quân sự.',
+        decisionOrTurningPoint:
+          'Tháng 12/1944, ông được Chủ tịch Hồ Chí Minh giao thành lập Đội Việt Nam Tuyên truyền Giải phóng quân.',
+        longTermImpact:
+          'Góp phần quyết định vào thắng lợi của hai cuộc kháng chiến giải phóng dân tộc thế kỷ XX.',
+      },
+      sources: ['Bảo tàng Lịch sử Quân sự Việt Nam', 'Cecil B. Currey, "Victory at Any Cost"'],
+      followUpSuggestions: [
+        'Kiến thức lịch sử trên giảng đường đã hỗ trợ Đại tướng Võ Nguyên Giáp như thế nào khi hoạch định chiến lược Điện Biên Phủ?',
+      ],
+    },
+  },
+  {
+    id: 'q-figures-paris-1973',
+    categoryId: 'figures',
+    lessonId: 'lesson-vn-1975',
+    difficulty: 'medium',
+    eventTitle: 'Nữ Nhà ngoại giao Tại Bàn đàm phán Paris',
+    era: '1968 – 1973 · Paris, Pháp',
+    question:
+      'Quan sát bức ảnh bà Nguyễn Thị Bình trả lời báo chí quốc tế bên hàng loạt micro: Cuộc đàm phán kéo dài gần 5 năm tại Paris đã đi đến ký kết văn kiện lịch sử nào vào ngày 27/1/1973?',
+    options: [
+      'Hiệp định Sơ bộ 6/3 xác nhận quy chế tự do của miền Bắc',
+      'Hiệp ước Patenôtre thiết lập chế độ bảo hộ của Pháp',
+      'Tuyên bố Potsdam về giải giáp quân phiệt Nhật',
+      'Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam',
+    ],
+    correctIndex: 3,
+    imageId: 'ART-VN-PARIS1973',
+    backdropImageId: 'BG-DAWN-SKY',
+    relatedImageId: 'ART-VN-1975',
+    lifelines: {
+      documentClue:
+        'Bà Nguyễn Thị Bình là người phụ nữ duy nhất trực tiếp đặt bút ký văn kiện lịch sử này vào tháng 1/1973, mở đường cho quân Mỹ rút khỏi miền Nam.',
+      chronologyGeoHint:
+        'Ký ngày 27/1/1973 tại Trung tâm Hội nghị Quốc tế Kléber (Paris, Pháp).',
+    },
+    shortExplanation:
+      'Hiệp định Paris (27/1/1973) buộc Hoa Kỳ công nhận độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ Việt Nam, rút hết quân viễn chinh khỏi miền Nam.',
+    deepDive: {
+      whyCorrect:
+        'Trên mặt trận ngoại giao song hành cùng thắng lợi chiến trường (đỉnh cao là "Điện Biên Phủ trên không" tháng 12/1972), bản lĩnh sắc sảo, mềm dẻo mà kiên quyết của bà Nguyễn Thị Bình cùng phái đoàn Việt Nam tại Paris đã tranh thủ sự ủng hộ rộng rãi của nhân dân yêu chuộng hòa bình thế giới.',
+      wrongOptionsContrast:
+        'Hiệp ước Patenôtre ký năm 1884; Tuyên bố Potsdam năm 1945; Hiệp định Sơ bộ ký năm 1946.',
+      causalChain: {
+        cause: 'Thất bại chiến lược của Mỹ trên chiến trường miền Nam và trận đánh 12 ngày đêm trên bầu trời Hà Nội cuối 1972.',
+        decisionOrTurningPoint:
+          '27/1/1973: Các bên ký Hiệp định Paris gồm 9 chương 23 điều.',
+        longTermImpact:
+          'Thực hiện mục tiêu "Đánh cho Mỹ cút", tạo thế chiến lược thuận lợi tiến tới giải phóng hoàn toàn miền Nam năm 1975.',
+      },
+      sources: ['Nguyễn Thị Bình, "Gia đình, bạn bè và đất nước"', 'Lưu trữ Bộ Ngoại giao Việt Nam'],
+      followUpSuggestions: [
+        'Chiến thắng "Điện Biên Phủ trên không" tháng 12/1972 đã tác động trực tiếp thế nào tới bàn đàm phán Paris?',
+      ],
+    },
+  },
+  {
+    id: 'q-vn-hanoi-1954',
+    categoryId: 'vietnam',
+    lessonId: 'lesson-vn-dienbienphu',
+    difficulty: 'easy',
+    eventTitle: 'Hà Nội Trong Rừng Cờ Hoa Mùa Thu 1954',
+    era: '10/10/1954 · Hà Nội',
+    question:
+      'Quan sát bức ảnh đoàn xe bộ đội tiến qua phố Hàng Đào giữa hai hàng nhân dân vẫy chào rạng rỡ: Sự kiện ngày 10/10/1954 đánh dấu bước ngoặt nào đối với Thủ đô và miền Bắc Việt Nam?',
+    options: [
+      'Ngày Giải phóng Thủ đô: Quân đội Nhân dân Việt Nam chính thức tiếp quản Hà Nội sau gần một thế kỷ Pháp đặt ách thống trị',
+      'Vua Lý Công Uẩn ban Chiếu dời đô từ Hoa Lư ra thành Đại La',
+      'Chiến dịch Hồ Chí Minh toàn thắng giải phóng hoàn toàn miền Nam',
+      'Thực dân Pháp rút khỏi miền Bắc để bắt đầu cuộc xâm lược Điện Biên Phủ',
+    ],
+    correctIndex: 0,
+    imageId: 'ART-VN-HANOI1954',
+    backdropImageId: 'BG-VN-DBP',
+    relatedImageId: 'ART-VN-TUYENGON1945',
+    lifelines: {
+      documentClue:
+        'Sự kiện diễn ra 5 tháng sau chiến thắng Điện Biên Phủ và thực thi điều khoản rút quân của Hiệp định Genève.',
+      chronologyGeoHint:
+        'Sáng 10/10/1954 tại 5 cửa ô Hà Nội, Đại đoàn 308 (Quân Tiên Phong) tiến vào tiếp quản thành phố.',
+    },
+    shortExplanation:
+      'Ngày 10/10/1954, Thủ đô Hà Nội hoàn toàn sạch bóng quân xâm lược, mở ra thời kỳ hòa bình xây dựng chủ nghĩa xã hội và trở thành hậu phương lớn của cả nước.',
+    deepDive: {
+      whyCorrect:
+        'Theo Hiệp định Genève (21/7/1954), Hà Nội nằm trong khu vực tập kết 80 ngày trước khi chuyển giao. Sáng 10/10/1954, hàng vạn người dân Thủ đô đổ ra đường đón các cánh quân tiến vào tiếp quản trọn vẹn thành phố, chiều cùng ngày cử hành lễ chào cờ trang nghiêm tại sân vận động Cột Cờ.',
+      wrongOptionsContrast:
+        'Chiếu dời đô diễn ra năm 1010; Điện Biên Phủ đã thắng trước đó vào ngày 7/5/1954; chiến dịch Hồ Chí Minh diễn ra năm 1975.',
+      causalChain: {
+        cause: 'Thắng lợi Điện Biên Phủ và Hiệp định Genève năm 1954.',
+        decisionOrTurningPoint:
+          'Ngày 10/10/1954, Đại đoàn 308 cùng bộ đội địa phương tiếp quản an toàn toàn bộ Thủ đô Hà Nội.',
+        longTermImpact:
+          'Khôi phục chủ quyền trọn vẹn tại miền Bắc, tạo hậu phương vững chắc cho sự nghiệp thống nhất đất nước.',
+      },
+      sources: ['Thông tấn xã Việt Nam — Tư liệu Ngày Giải phóng Thủ đô 10/10/1954'],
+      followUpSuggestions: [
+        'Nhân dân Hà Nội đã đấu tranh bảo vệ máy móc, công sở thế nào trong 80 ngày chuyển giao trước 10/10/1954?',
+      ],
+    },
+  },
+  {
+    id: 'q-figures-vothisau',
+    categoryId: 'figures',
+    lessonId: 'lesson-figures-leadership',
+    difficulty: 'easy',
+    eventTitle: 'Nữ Anh hùng Kiên trung Miền Đất Đỏ',
+    era: 'Kháng chiến chống Pháp · 1952',
+    question:
+      'Quan sát bức tranh người thiếu nữ mặc áo bà ba trắng ngẩng cao đầu giữa hàng lính trên đảo Côn Sơn năm 1952: Cuộc đời chiến đấu anh dũng của chị Võ Thị Sáu gắn với phong trào nào?',
+    options: [
+      'Phong trào khởi nghĩa nông dân Tây Sơn chống Trịnh – Nguyễn',
+      'Cuộc kháng chiến chống thực dân Pháp ở vùng Đất Đỏ (Nam Bộ) giai đoạn 1945 – 1954',
+      'Cuộc khởi nghĩa Bãi Sậy ở đồng bằng Bắc Bộ thế kỷ XIX',
+      'Phong trào Đông Du đưa thanh niên sang Nhật Bản học tập đầu thế kỷ XX',
+    ],
+    correctIndex: 1,
+    imageId: 'ART-VN-VOTHISAU',
+    backdropImageId: 'BG-SEA-CAVE',
+    relatedImageId: 'ART-VN-HAIBATRUNG',
+    lifelines: {
+      documentClue:
+        'Tham gia Đội Công an xung phong quận Đất Đỏ từ tuổi thiếu niên, chị bị thực dân Pháp đày ra nhà tù Côn Đảo và hy sinh khi chưa tròn 20 tuổi.',
+      chronologyGeoHint:
+        'Giai đoạn 1947–1952 tại tỉnh Bà Rịa và nhà tù Côn Đảo.',
+    },
+    shortExplanation:
+      'Chị Võ Thị Sáu (1933–1952) là biểu tượng bất khuất của tuổi trẻ miền Nam trong cuộc kháng chiến chống thực dân Pháp, ngã xuống hiên ngang tại Côn Đảo.',
+    deepDive: {
+      whyCorrect:
+        'Sinh trưởng tại vùng Đất Đỏ giàu truyền thống cách mạng, Võ Thị Sáu sớm gia nhập Đội Công an xung phong làm nhiệm vụ trinh sát và trừ gian từ năm 14 tuổi. Trước khi hy sinh tại Côn Đảo tháng 1/1952, chị vẫn giữ trọn khí phách lạc quan, không khuất phục trước kẻ thù.',
+      wrongOptionsContrast:
+        'Tây Sơn thuộc thế kỷ XVIII; Bãi Sậy thuộc thế kỷ XIX; phong trào Đông Du diễn ra giai đoạn 1905–1908.',
+      causalChain: {
+        cause: 'Thực dân Pháp tái chiếm Nam Bộ từ cuối năm 1945, đàn áp khốc liệt phong trào yêu nước.',
+        decisionOrTurningPoint:
+          'Thanh thiếu niên Đất Đỏ tham gia kháng chiến từ cơ sở, giữ vững khí tiết trong nhà tù thực dân.',
+        longTermImpact:
+          'Truyền cảm hứng sâu sắc cho nhiều thế hệ thanh niên Việt Nam qua âm nhạc, văn học và lịch sử.',
+      },
+      sources: ['Bảo tàng Phụ nữ Việt Nam', 'Ban Quản lý Di tích Côn Đảo'],
+      followUpSuggestions: [
+        'Nhà tù Côn Đảo đã trở thành "trường học cách mạng" rèn luyện ý chí chiến sĩ Việt Nam như thế nào?',
+      ],
+    },
+  },
+  {
+    id: 'q-wars-ww2-pacific',
+    categoryId: 'wars',
+    lessonId: 'lesson-wars-chariots-cavalry',
+    difficulty: 'medium',
+    eventTitle: 'Mặt trận Châu Á – Thái Bình Dương (1941 – 1945)',
+    era: 'Thế chiến II · 1941 – 1945',
+    question:
+      'Quan sát ảnh tư liệu đoàn quân phát xít Nhật hành quân tại châu Á trong Thế chiến II: Việc Nhật Bản tuyên bố đầu hàng Đồng Minh vô điều kiện vào giữa tháng 8/1945 đã tạo điều kiện lịch sử trực tiếp nào ở Việt Nam?',
+    options: [
+      'Pháp ngay lập tức trao trả hoàn toàn độc lập cho Việt Nam qua Hiệp ước hòa bình',
+      'Quân đội nhà Nguyễn tiến hành cải cách Duy Tân giống Nhật Bản',
+      'Tạo ra thời cơ "ngàn năm có một" khi bộ máy thống trị Nhật tê liệt, giúp nhân dân ta tổng khởi nghĩa Cách mạng Tháng Tám thành công nhanh chóng',
+      'Mở màn cuộc Chiến tranh Lạnh bằng việc xây dựng Bức tường Berlin tại Đông Nam Á',
+    ],
+    correctIndex: 2,
+    imageId: 'ART-WW2-PACIFIC',
+    backdropImageId: 'ART-WW2-BATTLEFIELD',
+    relatedImageId: 'ART-VN-TUYENGON1945',
+    lifelines: {
+      documentClue:
+        'Sau khi Nhật đảo chính Pháp (9/3/1945) rồi đầu hàng Đồng Minh (15/8/1945), ở Việt Nam xuất hiện khoảng trống quyền lực trước khi quân Đồng Minh kịp tiến vào giải giáp.',
+      chronologyGeoHint:
+        'Tháng 8/1945 — chỉ trong vòng khoảng hai tuần (14–28/8/1945), chính quyền cách mạng được thiết lập từ Bắc chí Nam.',
+    },
+    shortExplanation:
+      'Nhật Bản đầu hàng Đồng Minh ngày 15/8/1945 làm kẻ thù trực tiếp rệu rã nhanh chóng; Đảng và Mặt trận Việt Minh kịp thời phát động Tổng khởi nghĩa giành chính quyền trước khi quân Đồng Minh vào Đông Dương.',
+    deepDive: {
+      whyCorrect:
+        'Chủ tịch Hồ Chí Minh và Trung ương Đảng đã chuẩn bị lực lượng chính trị – vũ trang suốt giai đoạn 1941–1945, nên ngay khi phát xít Nhật đầu hàng tháng 8/1945, nhân dân cả nước lập tức vùng dậy giành chính quyền ở Hà Nội (19/8), Huế (23/8) và Sài Gòn (25/8) với tổn thất rất thấp.',
+      wrongOptionsContrast:
+        'Pháp trái lại tìm cách quay trở lại tái chiếm Đông Dương cuối năm 1945; Bức tường Berlin nằm ở Đức (xây năm 1961).',
+      causalChain: {
+        cause: 'Phát xít Nhật đầu hàng Đồng Minh (8/1945) sau các chiến dịch Thái Bình Dương và đòn đánh của Liên Xô – Mỹ.',
+        decisionOrTurningPoint:
+          'Hội nghị toàn quốc của Đảng tại Tân Trào quyết định phát động Tổng khởi nghĩa giành chính quyền trước khi quân Đồng Minh vào.',
+        longTermImpact:
+          'Đưa đến thắng lợi lịch sử của Cách mạng Tháng Tám và ngày Độc lập 2/9/1945.',
+      },
+      sources: ['Lịch sử Việt Nam hiện đại — Giai đoạn 1939 – 1945'],
+      followUpSuggestions: [
+        'Vì sao thời điểm giữa tháng 8 đến đầu tháng 9/1945 lại được gọi là "thời cơ ngàn năm có một"?',
+      ],
+    },
+  },
+  {
+    id: 'q-wars-ww2-global',
+    categoryId: 'wars',
+    lessonId: 'lesson-wars-chariots-cavalry',
+    difficulty: 'medium',
+    eventTitle: 'Trật tự Thế giới Sau Năm 1945',
+    era: 'Thế kỷ XX · 1939 – 1945',
+    question:
+      'Quan sát bức ảnh chiến trường cơ giới hóa với xe tăng, không quân và bộ binh trong Chiến tranh Thế giới thứ Hai: Tổ chức quốc tế nào được thành lập ngay năm 1945 nhằm ngăn chặn thảm họa chiến tranh toàn cầu tái diễn?',
+    options: [
+      'Hội Quốc Liên (League of Nations) đặt trụ sở tại Genève năm 1919',
+      'Liên minh Thuế quan Bắc Âu thời Trung cổ',
+      'Tổ chức Thương mại Thế giới (WTO) thành lập năm 1995',
+      'Liên Hợp Quốc (United Nations) với Hiến chương ký tại San Francisco năm 1945',
+    ],
+    correctIndex: 3,
+    imageId: 'ART-WW2-BATTLEFIELD',
+    backdropImageId: 'ART-WW2-PACIFIC',
+    relatedImageId: 'ART-WW2-PACIFIC',
+    lifelines: {
+      documentClue:
+        'Cơ quan điều phối an ninh quan trọng nhất của tổ chức này là Hội đồng Bảo an gồm 5 nước ủy viên thường trực (Mỹ, Liên Xô/Nga, Anh, Pháp, Trung Quốc).',
+      chronologyGeoHint:
+        'Hiến chương được 50 quốc gia ký kết ngày 26/6/1945 và chính thức có hiệu lực ngày 24/10/1945.',
+    },
+    shortExplanation:
+      'Rút kinh nghiệm từ sự bất lực của Hội Quốc Liên trước Thế chiến II, các nước Đồng Minh sáng lập Liên Hợp Quốc năm 1945 để bảo vệ hòa bình, nhân quyền và hợp tác phát triển quốc tế.',
+    deepDive: {
+      whyCorrect:
+        'Chiến tranh Thế giới thứ Hai (1939–1945) gây ra hơn 60 triệu người thiệt mạng và tàn phá hàng loạt quốc gia. Để thiết lập cơ chế giải quyết xung đột tập thể hiệu quả hơn, Hội nghị San Francisco (4–6/1945) đã thông qua Hiến chương Liên Hợp Quốc — trụ cột của trật tự quốc tế hiện đại.',
+      wrongOptionsContrast:
+        'Hội Quốc Liên ra đời sau Thế chiến I (1919) và tan rã khi không ngăn được Thế chiến II; WTO thành lập nửa thế kỷ sau vào năm 1995.',
+      causalChain: {
+        cause: 'Tổn thất chưa từng có của nhân loại trong Chiến tranh Thế giới thứ Hai (1939–1945).',
+        decisionOrTurningPoint:
+          'Các cường quốc Đồng Minh tại Hội nghị Yalta và 50 quốc gia tại San Francisco thông qua Hiến chương Liên Hợp Quốc (1945).',
+        longTermImpact:
+          'Hình thành hệ thống luật pháp quốc tế, thúc đẩy phi thực dân hóa và hợp tác toàn cầu suốt từ 1945 tới nay.',
+      },
+      sources: ['United Nations Charter Archives (1945)', 'Antony Beevor, "The Second World War"'],
+      followUpSuggestions: [
+        'Vì sao Liên Hợp Quốc sau năm 1945 lại đóng vai trò quan trọng đối với làn sóng giành độc lập của các nước thuộc địa Á – Phi?',
       ],
     },
   },

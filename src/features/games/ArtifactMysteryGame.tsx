@@ -13,14 +13,51 @@ interface ArtifactMysteryGameProps {
   onExit: () => void;
 }
 
+function shuffleChoices(options: [string, string, string, string], correctIdx: number) {
+  const tagged = options.map((text, idx) => ({ text, isCorrect: idx === correctIdx }));
+  for (let i = tagged.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
+  }
+  return {
+    options: tagged.map((t) => t.text) as [string, string, string, string],
+    correctIndex: Math.max(0, tagged.findIndex((t) => t.isCorrect)),
+  };
+}
+
 export function ArtifactMysteryGame({ topicId, difficulty, onExit }: ArtifactMysteryGameProps) {
   const { recordGameResult } = useAuth();
+  const [replaySeed, setReplaySeed] = useState(0);
+
   const orderedArtifacts = useMemo(() => {
-    if (!topicId || topicId === 'all') return ARTIFACT_CASES;
-    const matching = ARTIFACT_CASES.filter((a) => a.categoryId === topicId);
-    const others = ARTIFACT_CASES.filter((a) => a.categoryId !== topicId);
-    return [...matching, ...others];
-  }, [topicId]);
+    const base =
+      !topicId || topicId === 'all'
+        ? ARTIFACT_CASES
+        : [
+            ...ARTIFACT_CASES.filter((a) => a.categoryId === topicId),
+            ...ARTIFACT_CASES.filter((a) => a.categoryId !== topicId),
+          ];
+    const seenImgs = new Set<string>();
+    const unique = base.filter((a) => {
+      if (seenImgs.has(a.imageId)) return false;
+      seenImgs.add(a.imageId);
+      return true;
+    });
+    return unique.map((a) => {
+      const origin = shuffleChoices(a.originOptions, a.correctOriginIndex);
+      const era = shuffleChoices(a.eraOptions, a.correctEraIndex);
+      const purpose = shuffleChoices(a.purposeOptions, a.correctPurposeIndex);
+      return {
+        ...a,
+        originOptions: origin.options,
+        correctOriginIndex: origin.correctIndex,
+        eraOptions: era.options,
+        correctEraIndex: era.correctIndex,
+        purposeOptions: purpose.options,
+        correctPurposeIndex: purpose.correctIndex,
+      };
+    });
+  }, [topicId, replaySeed]);
 
   const [caseIdx, setCaseIdx] = useState(0);
   const [originChoice, setOriginChoice] = useState<number | null>(null);
@@ -99,6 +136,7 @@ export function ArtifactMysteryGame({ topicId, difficulty, onExit }: ArtifactMys
   };
 
   const handleReplay = () => {
+    setReplaySeed((s) => s + 1);
     setCaseIdx(0);
     setOriginChoice(null);
     setEraChoice(null);
