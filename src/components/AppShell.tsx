@@ -163,14 +163,16 @@ export function AppShell() {
       <div className="relative z-20 border-b border-[#806744]/25 bg-[#0e1523]/95 px-4 sm:px-6 lg:px-8 py-2">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2.5 min-w-0">
-            <button
-              type="button"
-              onClick={handleGlobalBack}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171C29] hover:bg-[#1e2638] border border-[#C6A15B]/45 hover:border-[#C6A15B] font-semibold text-[#F0D08A] hover:text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Quay lại
-            </button>
+            {location.pathname !== '/' && (
+              <button
+                type="button"
+                onClick={handleGlobalBack}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171C29] hover:bg-[#1e2638] border border-[#C6A15B]/45 hover:border-[#C6A15B] font-semibold text-[#F0D08A] hover:text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                Quay lại
+              </button>
+            )}
 
             <div className="hidden sm:flex items-center gap-1.5 min-w-0">
               <Compass className="w-3.5 h-3.5 text-[#C6A15B] shrink-0" />

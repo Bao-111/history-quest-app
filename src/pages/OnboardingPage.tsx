@@ -250,19 +250,7 @@ export function OnboardingPage() {
           </div>
         )}
 
-        <div id="onb-submit" className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#806744]/30">
-          <button
-            type="button"
-            onClick={async () => {
-              await logout();
-              window.scrollTo(0, 0);
-              navigate('/login', { replace: true });
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#171C29] hover:bg-[#1e2638] text-[#F0D08A] border border-[#806744]/50 text-xs sm:text-sm font-semibold cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Quay lại
-          </button>
+        <div id="onb-submit" className="flex items-center justify-end pt-2 border-t border-[#806744]/30">
           <button
             type="submit"
             disabled={saving}
