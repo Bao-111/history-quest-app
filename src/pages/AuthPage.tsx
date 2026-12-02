@@ -10,9 +10,9 @@ interface AuthPageProps {
 }
 
 const BACKDROP_OPTIONS = [
-  { key: 'BG-LOGIN-SHIN', label: 'Shin-chan', cardSide: 'left' as const },
-  { key: 'BG-LOGIN-BEARS', label: 'Ba Chú Gấu', cardSide: 'left' as const },
-  { key: 'BG-LOGIN-LUFFY', label: 'Hải Trình', cardSide: 'right' as const },
+  { key: 'BG-LOGIN-SHIN', label: 'Shin-chan', flipX: false },
+  { key: 'BG-LOGIN-BEARS', label: 'Ba Chú Gấu', flipX: false },
+  { key: 'BG-LOGIN-LUFFY', label: 'Hải Trình', flipX: true },
 ] as const;
 
 const QUICK_TOPICS = [
@@ -63,8 +63,6 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
     return () => window.clearInterval(interval);
   }, [previewTopicBackdrop]);
 
-  const activeBg = BACKDROP_OPTIONS[bgIndex];
-  const cardOnRight = !previewTopicBackdrop && activeBg.cardSide === 'right';
   const selectedCategory = selectedTopic !== 'all' ? getCategoryById(selectedTopic) : undefined;
   const topicPreviewAsset = selectedCategory ? getImageAsset(selectedCategory.coverImageId) : null;
 
@@ -179,7 +177,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
             referrerPolicy="no-referrer"
             className={`absolute inset-0 w-full h-full object-cover pointer-events-none select-none transition-opacity duration-700 ${
               asset.cropBottom ? 'backdrop-crop-taskbar' : 'object-center'
-            } ${!previewTopicBackdrop && idx === bgIndex ? 'opacity-100' : 'opacity-0'}`}
+            } ${item.flipX ? '-scale-x-100' : ''} ${!previewTopicBackdrop && idx === bgIndex ? 'opacity-100' : 'opacity-0'}`}
           />
         );
       })}
@@ -196,22 +194,14 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
         />
       )}
 
-      {/* Directional Scrim: protects ONLY the side behind the form so characters (Shin-chan / Bears / Luffy) stay clear */}
+      {/* Fixed Left Scrim: keeps the stationary auth card readable while leaving right-side artwork clear */}
       <div
-        className={`absolute inset-0 transition-all duration-700 pointer-events-none ${
-          cardOnRight
-            ? 'bg-gradient-to-l from-[#0b111d]/92 via-[#0b111d]/55 to-transparent'
-            : 'bg-gradient-to-r from-[#0b111d]/92 via-[#0b111d]/55 to-transparent'
-        }`}
+        className="absolute inset-0 bg-gradient-to-r from-[#0b111d]/92 via-[#0b111d]/55 to-transparent pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* Auth Container positioned away from main character */}
-      <div
-        className={`relative z-10 w-full max-w-7xl mx-auto flex flex-col justify-center ${
-          cardOnRight ? 'lg:items-end' : 'lg:items-start'
-        }`}
-      >
+      {/* Stationary Auth Container locked cleanly in place */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col justify-center items-center lg:items-start">
         <div className="w-full max-w-[440px] rounded-2xl bg-[#101827]/93 backdrop-blur-xl border border-[#C6A15B]/55 shadow-2xl p-5 sm:p-6 space-y-4">
           {/* Compact Brand Title + Back control when not on default login */}
           <div className="flex items-start justify-between gap-3">
